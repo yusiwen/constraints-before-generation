@@ -28,6 +28,7 @@ import html
 import json
 import os
 import secrets
+import socket
 import sys
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -439,6 +440,9 @@ class Handler(BaseHTTPRequestHandler):
     # two fields per item then opens ~120 connections in a burst and some are
     # reset, silently losing saves. 1.1 keeps the socket and the client sees it.
     protocol_version = "HTTP/1.1"
+    # listen() backlog defaults to 5. A burst of 120 clicks in one page load
+    # overflows it and the refused connections look exactly like a broken save.
+    request_queue_size = 128
 
     def log_message(self, fmt: str, *args) -> None:  # quieter
         sys.stderr.write("%s - %s\n" % (self.address_string(), fmt % args))
@@ -525,27 +529,61 @@ class Handler(BaseHTTPRequestHandler):
         self._send(200, b'{"ok":true}', "application/json")
 
 
+def local_addresses() -> list[str]:
+    """Every IPv4 this host answers on, so the printed link is one the annotator
+    can actually open. Loopback is included but never printed first: the round is
+    usually run on a headless box and read from a laptop, where 127.0.0.1 is the
+    one address that cannot work."""
+    addrs: list[str] = []
+    try:
+        s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        s.connect(("192.0.2.1", 9))          # no packet is sent; this only selects a route
+        addrs.append(s.getsockname()[0])
+        s.close()
+    except OSError:
+        pass
+    try:
+        for info in socket.getaddrinfo(socket.gethostname(), None, socket.AF_INET):
+            ip = info[4][0]
+            if ip not in addrs:
+                addrs.append(ip)
+    except OSError:
+        pass
+    for ip in ("127.0.0.1", "::1"):
+        if ip not in addrs and ":" not in ip:
+            addrs.append(ip)
+    return addrs
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--annotator")
     ap.add_argument("--port", type=int, default=8787)
+    # Default to all interfaces: the annotator is normally at another machine.
+    # The token in the path is the only access control, so the link is the secret.
+    ap.add_argument("--bind", default="0.0.0.0", help="interface to bind (default 0.0.0.0)")
     ap.add_argument("--list", action="store_true")
     args = ap.parse_args()
+
+    host = local_addresses()[0] if args.bind in ("0.0.0.0", "::") else args.bind
 
     if args.list:
         for name, tok in sorted(load_tokens().items()):
             n = len(load_answers(tok))
-            print(f"{name:12} answered {n}/60  http://127.0.0.1:{args.port}/{tok}/")
+            print(f"{name:12} answered {n:2}/60  http://{host}:{args.port}/{tok}/")
         return 0
 
     if not args.annotator:
         ap.error("--annotator is required unless --list")
 
     tok = mint(args.annotator)
-    srv = ThreadingHTTPServer(("127.0.0.1", args.port), Handler)
-    print(f"annotator {args.annotator}")
-    print(f"  http://127.0.0.1:{args.port}/{tok}/")
-    print("  tell each person their own link; answers never mix")
+    srv = ThreadingHTTPServer((args.bind, args.port), Handler)
+    print(f"annotator {args.annotator}   (bound to {args.bind}:{args.port})")
+    for ip in local_addresses() if args.bind in ("0.0.0.0", "::") else [args.bind]:
+        print(f"  http://{ip}:{args.port}/{tok}/")
+    print()
+    print("  the token in the path is the only access control: treat the link as the password,")
+    print("  send it privately, and stop the server when the round is done.")
     try:
         srv.serve_forever()
     except KeyboardInterrupt:
