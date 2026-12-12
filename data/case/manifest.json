@@ -3,7 +3,7 @@
   "gleifGoldenCopyPublishDate": [
     "2026-12-12T00:00:00Z"
   ],
-  "fetchedAt": "2026-12-12T10:35:41Z",
+  "fetchedAt": "2026-12-12T11:56:30Z",
   "sources": {
     "gleif": {
       "url": "https://api.gleif.org/api/v1/lei-records",
@@ -13,18 +13,23 @@
     },
     "ofac": {
       "url": "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.CSV",
+      "urls": [
+        "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.CSV",
+        "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/ADD.CSV"
+      ],
       "license": "public domain (US government work)",
-      "note": "SDN list; names only, no addresses, no identifiers"
+      "note": "SDN names + ADD addresses; still no LEI and no registration number"
     }
   },
   "fieldsDropped": [
     "BIC/MIC/OCID/QCC/GEM/permid/openSupplyHub/spglobal cross-reference ids",
     "transliteratedOtherNames",
     "otherAddresses, eventGroups, successorEntity",
-    "OFAC address/country/date columns (the case matches names only)"
+    "OFAC vessel columns and remarks (not used by any arm)",
+    "OFAC DOB/title columns (the case has no person records on the GLEIF side)"
   ],
   "knownDefects": [
-    "OFAC has no LEI or registration number, so cross-source matching is name-only",
+    "OFAC has no LEI and no registration number; the join can rest on name, country and address, never on an identifier",
     "GLEIF does not guarantee one LEI per legal entity",
     "registration.status LAPSED coexists with entity.status ACTIVE in the slice",
     "no sanctions/adverse-media field exists in GLEIF; the two sources must be joined by name"
@@ -37,9 +42,9 @@
       "license": "CC0 1.0"
     },
     "sdn.jsonl": {
-      "sha256": "ad605b2f3518272432ab61e6dd55ff9340cb25f6ec93d0ff0722adc38e7306f3",
+      "sha256": "c491738b8263b1be8803ca3e736ee7a3810195923a34ede5dd6ffaf373ce384c",
       "rows": 19635,
-      "source": "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.CSV",
+      "source": "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.CSV + https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/ADD.CSV",
       "license": "US Government work, public domain"
     }
   }

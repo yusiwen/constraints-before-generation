@@ -43,6 +43,13 @@ PRIVATE = ANN / ".private"          # gitignored
 TOKENS = PRIVATE / "tokens.json"
 ANSWERS = PRIVATE / "answers"
 
+COUNTRY_NAME = {
+    "CN": "China",
+    "DE": "Germany",
+    "GB": "United Kingdom",
+    "RU": "Russian Federation",
+}
+
 LABELS = [
     ("SAME", "同一实体", "两侧指同一个法律实体"),
     ("DIFFERENT", "不同实体", "两侧是不同法律实体，无同一性证据"),
@@ -135,7 +142,17 @@ def side_html(side: dict, tag: str) -> str:
     rows = [f'<div class="side-name">{html.escape(side["name"])}</div>']
     meta = []
     if side.get("country"):
-        meta.append(f'国家/辖区 {html.escape(str(side["country"]))}')
+        cc = str(side["country"])
+        named = COUNTRY_NAME.get(cc)
+        # "RU" and "Russia" are the same country; showing only the code invites the
+        # annotator to score that as a mismatch.
+        meta.append(f'国家/辖区 {html.escape(cc)}' + (f'（{named}）' if named else ""))
+    if side.get("countries"):
+        meta.append("OFAC 记录的国家 " + html.escape("、".join(side["countries"])))
+    if side.get("addresses"):
+        addrs = "；".join(a for a in side["addresses"] if a)
+        if addrs:
+            meta.append("地址 " + html.escape(addrs))
     if side.get("jurisdiction"):
         meta.append(f'jurisdiction {html.escape(str(side["jurisdiction"]))}')
     if side.get("registeredAs"):
@@ -245,19 +262,19 @@ def render_page(tok: str, annotator: str, packet: list[dict], ans: dict) -> str:
 <div id="msg" role="status"></div>
 <main>
 <details class="howto" open>
-  <summary>怎么判：三步，每步只看一个问题</summary>
+  <summary>怎么判：四步，按顺序看，能停就停</summary>
   <ol>
-    <li><b>先看两边的名字是不是同一件事的两种写法。</b>语言不同、缩写、法律形式不同（GmbH / AG / Ltd / LLC / 有限责任公司）、词序不同、旧名换新名，都算「同一件事」。<br>
-        例：<code>ООО «РОМАШКА»</code> 与 <code>ROMASHKA LLC</code> —— 同一写法差异，倾向 <b>同一实体</b>。</li>
-    <li><b>再看有没有互斥证据。</b>两侧各有不同的注册号、或明确是两个不同辖区的法人，就不算同一实体——哪怕名字一模一样。<br>
-        例：<code>MERIDIAN TRADING LTD</code>（英国，注册号 01234567）与 <code>MERIDIAN TRADING LLC</code>（美国，注册号 87654321）—— 名字像，但是两家，判 <b>不同实体</b>。</li>
-    <li><b>如果名字只共享一两个词，几乎总是不同实体。</b><code>Capital</code>、<code>Group</code>、<code>International</code>、<code>Ventures</code>、<code>Trading</code> 这类词两边都满地都是，共用一个不算线索。<br>
-        例：<code>BLUE HARBOUR CAPITAL LTD</code> 与 <code>GOLDEN CAPITAL HOLDINGS</code> —— 只共享 Capital，判 <b>不同实体</b>。</li>
+    <li><b>名字是不是同一件事的两种写法。</b>换语言、换缩写、换法律形式（GmbH / AG / Ltd / LLC / 有限责任公司）、换词序、旧名换新名，都算同一件事。<br>
+        例：<code>ООО «РОМАШКА»</code> 与 <code>ROMASHKA LLC</code> —— 是同一件事的两种写法。</li>
+    <li><b>国家是否一致。</b>左边 GLEIF 用两字母代码，右边 OFAC 用英文国名，<b>RU 就是 Russia / Russian Federation</b>，别把它看成两个国家。<br>
+        国家不同，基本可以判不同实体——但先看下一步：跨国公司在好几个国家注册是常态。</li>
+    <li><b>地址是否落在同一处。</b>OFAC 的地址是它掌握的全部地址（可能好几国），所以「地址里没有那个国家」不等于「不是同一家」；但「名称不同 + 国家不同 + 地址也不同」三样对不上，就可以判不同实体了。</li>
+    <li><b>名字只共享一两个通用词，就判不同实体。</b><code>Capital</code>、<code>Group</code>、<code>International</code>、<code>Ventures</code>、<code>Trading</code>、<code>Limited Liability Company</code> 这类词两边满地都是，共用一个不算线索。</li>
   </ol>
-  <p><b>唯一需要写字的标签是「判不了」。</b>选它就在 note 里写一句「还缺什么证据」（例如：需要地址、股权、注册号）。没写这句，导出会被拦下。</p>
-  <p><b>「层级/别名陷阱」勾选</b>：这条要独立回答。凡是「看着像但不是同一家」——母子公司、伞形基金与子基金、同一品牌不同城市的两个法人、改名前后、跨语言别名——都勾「是」。它不改变主标签，只标出这一对难在哪。像与不像分不清时，勾「否」也可以，主标签自己不受影响。</p>
-  <p><b>拿不准的时候：</b>判「不同实体」。只有当两侧确实指同一个法律实体时才判「同一实体」；「判不了」留给证据本身不够的情况，不是留给「我懒得想」。</p>
-  <p class="src">左侧 GLEIF：全球法人识别编码（LEI）的登记数据，CC0。右侧 OFAC：美国财政部的制裁名单（SDN）。两侧都只看名字与标识，不看相似度分数——分数会把人带着走。</p>
+  <p><b>结论的距离。</b>两侧没有共同标识符（OFAC 没有 LEI、没有注册号），所以你能给的最强答案是「同一实体」——它表示「按现有证据，两侧指同一家」，不是数学证明。这正是第 8 章要讲的事。</p>
+  <p><b>唯一需要写字的标签是「判不了」。</b>选它就在 note 里写一句「还缺什么证据」（例如：需要注册号、需要股权）。没写这句，导出会被拦下。</p>
+  <p><b>「层级/别名陷阱」勾选</b>：独立回答，不影响主标签。凡是「看着像但不是同一家」——母子公司、伞形基金与子基金、同一品牌不同城市的两个法人、改名前后、跨语言别名——勾「是」。</p>
+  <p class="src">左侧 GLEIF：全球法人识别编码（LEI）的登记数据，CC0。右侧 OFAC：美国财政部的制裁名单（SDN）及其公布的地址。页面不给相似度分数，因为分数会把人带着走。</p>
 </details>
 {"".join(cards)}
 </main>

@@ -1,30 +1,30 @@
-{"id": "P01", "label": "SAME", "level_trap": false, "note": "OFAC 条目 aka 为同一俄文全称的转写（OBSHCHESTVO...AVIAKOMPANIIA EIRBRIDZHKARGO），两侧法定名逐字相同", "rater": "raterA"}
-{"id": "P02", "label": "SAME", "level_trap": true, "note": "两侧别名集合几乎重合（AG/LTD/SA/MKOOO 四种法律形式）；同一名称集群，别名是唯一线索", "rater": "raterA"}
-{"id": "P03", "label": "SAME", "level_trap": true, "note": "同上：两侧别名集合同为 CHLODWIG ENTERPRISES 的 AG/LTD/SA/МКООО 变体", "rater": "raterA"}
-{"id": "P04", "label": "SAME", "level_trap": true, "note": "GLEIF 别名 Sistema Public Joint Stock Financial Corporation 与 OFAC 主名逐字相同", "rater": "raterA"}
-{"id": "P05", "label": "SAME", "level_trap": true, "note": "OFAC aka PAO SEVERSTAL 与 GLEIF 别名逐字相同", "rater": "raterA"}
-{"id": "P06", "label": "SAME", "level_trap": true, "note": "OFAC aka JOINT STOCK COMPANY BYSTROBANK 与 GLEIF 别名一致；IZHLADABANK 为旧名", "rater": "raterA"}
-{"id": "P07", "label": "SAME", "level_trap": true, "note": "OFAC 主名与 GLEIF 别名 Joint Stock Company Auto Finance Bank 逐字相同；GLEIF 别名含旧名 РН Банк", "rater": "raterA"}
-{"id": "P08", "label": "SAME", "level_trap": true, "note": "OFAC aka SDM-BANK PJSC 与 GLEIF 别名逐字相同", "rater": "raterA"}
-{"id": "P09", "label": "SAME", "level_trap": true, "note": "OFAC 主名为该行全称的英文形态，GLEIF 别名给出同一全称的截断形式", "rater": "raterA"}
-{"id": "P10", "label": "SAME", "level_trap": true, "note": "GLEIF 别名含 INTERNATIONAL INVESTMENT BANK，与 OFAC 主名相同；注册号为政府间协定编号，非公司号", "rater": "raterA"}
-{"id": "P11", "label": "SAME", "level_trap": true, "note": "OFAC aka CREDIT BANK OF MOSCOW 与 GLEIF 别名逐字相同", "rater": "raterA"}
-{"id": "P12", "label": "SAME", "level_trap": true, "note": "OFAC aka SD PARTNER LLC 与 GLEIF 别名相同；主名为同一全称的英文形态", "rater": "raterA"}
-{"id": "P13", "label": "DIFFERENT", "level_trap": false, "note": "一侧为德国 GmbH（HRB 440729），另一侧为自然人 LI, Cheng Yu；名称仅共享一个人名片段", "rater": "raterA"}
-{"id": "P14", "label": "DIFFERENT", "level_trap": false, "note": "仅共享 Asset Management；LK 与 ONE 无对应关系，无隶属证据", "rater": "raterA"}
-{"id": "P15", "label": "DIFFERENT", "level_trap": false, "note": "同城同类业务（深圳供应链），但名称无共同专有词：FEIMA 对 BOSITONG", "rater": "raterA"}
-{"id": "P16", "label": "DIFFERENT", "level_trap": false, "note": "仅共享 Invest；AMD 与 A 无可比性", "rater": "raterA"}
-{"id": "P17", "label": "DIFFERENT", "level_trap": false, "note": "仅共享 Trading；LOOS 对 M AND S", "rater": "raterA"}
-{"id": "P18", "label": "DIFFERENT", "level_trap": false, "note": "仅共享 Ventures；4T 对 VEB", "rater": "raterA"}
-{"id": "P19", "label": "DIFFERENT", "level_trap": false, "note": "仅共享 Capital；MDR 对 CAPITAL S.A.L.", "rater": "raterA"}
-{"id": "P20", "label": "DIFFERENT", "level_trap": false, "note": "仅共享 Group；ABERDEEN 对 GROUP 99", "rater": "raterA"}
-{"id": "P21", "label": "DIFFERENT", "level_trap": false, "note": "仅共享 Investments；CERBERUS 对 D.G.D.", "rater": "raterA"}
-{"id": "P22", "label": "DIFFERENT", "level_trap": false, "note": "仅共享 Capital；EATON 对 DW", "rater": "raterA"}
-{"id": "P23", "label": "DIFFERENT", "level_trap": false, "note": "仅共享 Capital；HONEYBROOK 对 DW", "rater": "raterA"}
+{"id": "P01", "label": "SAME", "level_trap": false, "note": "OFAC 条目 aka 为同一俄文全称的转写（OBSHCHESTVO...AVIAKOMPANIIA EIRBRIDZHKARGO），两侧法定名逐字相同；OFAC 记录的国家 Russia，地址 D. 28B, Str. 3 Mezhdunarodnoe Sh., Moscow 141411", "rater": "raterA"}
+{"id": "P02", "label": "SAME", "level_trap": true, "note": "两侧别名集合几乎重合（AG/LTD/SA/MKOOO 四种法律形式）；同一名称集群，别名是唯一线索；OFAC 记录的国家 Russia、Switzerland，地址 Dammstrasse 19, Zug 6300", "rater": "raterA"}
+{"id": "P03", "label": "SAME", "level_trap": true, "note": "同上：两侧别名集合同为 CHLODWIG ENTERPRISES 的 AG/LTD/SA/МКООО 变体；OFAC 记录的国家 Russia、Switzerland，地址 Dammstrasse 19, Zug 6300", "rater": "raterA"}
+{"id": "P04", "label": "SAME", "level_trap": true, "note": "GLEIF 别名 Sistema Public Joint Stock Financial Corporation 与 OFAC 主名逐字相同；OFAC 记录的国家 Russia，地址 10, Leontievskiy Pereulok, Moscow 125009", "rater": "raterA"}
+{"id": "P05", "label": "SAME", "level_trap": true, "note": "OFAC aka PAO SEVERSTAL 与 GLEIF 别名逐字相同；OFAC 记录的国家 Russia，地址 30 Mira Street, Cherepovets, Vologda Region 162608", "rater": "raterA"}
+{"id": "P06", "label": "SAME", "level_trap": true, "note": "OFAC aka JOINT STOCK COMPANY BYSTROBANK 与 GLEIF 别名一致；IZHLADABANK 为旧名；OFAC 记录的国家 Russia，地址 Pushkinskaya Street 268, Izhevsk 426008", "rater": "raterA"}
+{"id": "P07", "label": "SAME", "level_trap": true, "note": "OFAC 主名与 GLEIF 别名 Joint Stock Company Auto Finance Bank 逐字相同；GLEIF 别名含旧名 РН Банк；OFAC 记录的国家 Russia，地址 29 Serebryanicheskaya nab., Moscow 109028", "rater": "raterA"}
+{"id": "P08", "label": "SAME", "level_trap": true, "note": "OFAC aka SDM-BANK PJSC 与 GLEIF 别名逐字相同；OFAC 记录的国家 Russia，地址 Sh. Volokolamskoe d. 73, Moscow 125424", "rater": "raterA"}
+{"id": "P09", "label": "SAME", "level_trap": true, "note": "OFAC 主名为该行全称的英文形态，GLEIF 别名给出同一全称的截断形式；OFAC 记录的国家 Russia，地址 St. Kirov, 48, Novosibirsk 630102", "rater": "raterA"}
+{"id": "P10", "label": "SAME", "level_trap": true, "note": "GLEIF 别名含 INTERNATIONAL INVESTMENT BANK，与 OFAC 主名相同；注册号为政府间协定编号，非公司号；OFAC 记录的国家 Hungary、Russia，地址 Vaci ut, 188, Budapest H-1138", "rater": "raterA"}
+{"id": "P11", "label": "SAME", "level_trap": true, "note": "OFAC aka CREDIT BANK OF MOSCOW 与 GLEIF 别名逐字相同；OFAC 记录的国家 Russia，地址 Lukov pereulok 2, bldg. 1, Moscow 107045", "rater": "raterA"}
+{"id": "P12", "label": "SAME", "level_trap": true, "note": "OFAC aka SD PARTNER LLC 与 GLEIF 别名相同；主名为同一全称的英文形态；OFAC 记录的国家 Russia，地址 Ul. Mashi Poryvaevoi D. 34, Moscow 107078", "rater": "raterA"}
+{"id": "P13", "label": "DIFFERENT", "level_trap": false, "note": "一侧为德国 GmbH（HRB 440729），另一侧为自然人 LI, Cheng Yu；名称仅共享一个人名片段；OFAC 记录的国家 Burma、Thailand，地址 Shan", "rater": "raterA"}
+{"id": "P14", "label": "DIFFERENT", "level_trap": false, "note": "仅共享 Asset Management；LK 与 ONE 无对应关系，无隶属证据；OFAC 记录的国家 Liechtenstein，地址 Austrasse 14, Triesen 9495", "rater": "raterA"}
+{"id": "P15", "label": "DIFFERENT", "level_trap": false, "note": "同城同类业务（深圳供应链），但名称无共同专有词：FEIMA 对 BOSITONG；OFAC 记录的国家 China，地址 No. 72, Fuzhong Road, Building A, Fuzhong Industrial Park, H", "rater": "raterA"}
+{"id": "P16", "label": "DIFFERENT", "level_trap": false, "note": "仅共享 Invest；AMD 与 A 无可比性；OFAC 记录的国家 Russia，地址 d. 3A str. 6 etazh 2 pom. 5, ul. 1-Ya Frunzenskaya, Moscow 1", "rater": "raterA"}
+{"id": "P17", "label": "DIFFERENT", "level_trap": false, "note": "仅共享 Trading；LOOS 对 M AND S；OFAC 记录的国家 China，地址 Room 14F A, Success Industrial Building, No. 17 Sheung Hei S", "rater": "raterA"}
+{"id": "P18", "label": "DIFFERENT", "level_trap": false, "note": "仅共享 Ventures；4T 对 VEB；OFAC 记录的国家 Russia，地址 D. 2 etazh 7, Ul. Bleza Paskalya Ter. Skolkovo Innovatsionno", "rater": "raterA"}
+{"id": "P19", "label": "DIFFERENT", "level_trap": false, "note": "仅共享 Capital；MDR 对 CAPITAL S.A.L.；OFAC 记录的国家 Lebanon，地址 Section 34, Block B, Chiyah", "rater": "raterA"}
+{"id": "P20", "label": "DIFFERENT", "level_trap": false, "note": "仅共享 Group；ABERDEEN 对 GROUP 99；OFAC 记录的国家 Russia，地址 57 Dubinskaya St., Bldg 3, Moscow 115054", "rater": "raterA"}
+{"id": "P21", "label": "DIFFERENT", "level_trap": false, "note": "仅共享 Investments；CERBERUS 对 D.G.D.；OFAC 记录的国家 Israel，地址 23 Tuval, Ramat Gan 5252238", "rater": "raterA"}
+{"id": "P22", "label": "DIFFERENT", "level_trap": false, "note": "仅共享 Capital；EATON 对 DW；OFAC 记录的国家 Singapore", "rater": "raterA"}
+{"id": "P23", "label": "DIFFERENT", "level_trap": false, "note": "仅共享 Capital；HONEYBROOK 对 DW；OFAC 记录的国家 Singapore", "rater": "raterA"}
 {"id": "P24", "label": "DIFFERENT", "level_trap": false, "note": "共享 AMBER，但一侧为管理公司、另一侧为 AMBER 6（船舶类条目），名称后缀即排除同一性", "rater": "raterA"}
-{"id": "P25", "label": "DIFFERENT", "level_trap": false, "note": "仅共享 Capital；COPA 对 T C CAPITAL CO", "rater": "raterA"}
-{"id": "P26", "label": "DIFFERENT", "level_trap": false, "note": "仅共享 Investments；JONAWILS 对 D.G.D.", "rater": "raterA"}
-{"id": "P27", "label": "DIFFERENT", "level_trap": false, "note": "仅共享 Limited Liability Company；GENERATSIYA 对 MV", "rater": "raterA"}
+{"id": "P25", "label": "DIFFERENT", "level_trap": false, "note": "仅共享 Capital；COPA 对 T C CAPITAL CO；OFAC 记录的国家 Cambodia，地址 Phum 6, Sangkat Buon, Mittakpheap, Preah Sihanouk 18204", "rater": "raterA"}
+{"id": "P26", "label": "DIFFERENT", "level_trap": false, "note": "仅共享 Investments；JONAWILS 对 D.G.D.；OFAC 记录的国家 Israel，地址 23 Tuval, Ramat Gan 5252238", "rater": "raterA"}
+{"id": "P27", "label": "DIFFERENT", "level_trap": false, "note": "仅共享 Limited Liability Company；GENERATSIYA 对 MV；OFAC 记录的国家 Russia，地址 ul. Lenina d. 62, Vorkuta 169908", "rater": "raterA"}
 {"id": "P28", "label": "DIFFERENT", "level_trap": true, "note": "同品牌（维美德）不同城市的两个法人，各自独立注册；无隶属证据，按优先级 2 判非同一实体", "rater": "raterA"}
 {"id": "P29", "label": "DIFFERENT", "level_trap": true, "note": "同品牌（森萨塔）不同城市的两个法人，同上", "rater": "raterA"}
 {"id": "P30", "label": "DIFFERENT", "level_trap": false, "note": "仅共享 Asset Management；中文名与 LK 无对应关系", "rater": "raterA"}
@@ -40,21 +40,21 @@
 {"id": "P40", "label": "DIFFERENT", "level_trap": false, "note": "仅共享 Group；РЕГИОН 对 RUSAL", "rater": "raterA"}
 {"id": "P41", "label": "DIFFERENT", "level_trap": false, "note": "仅共享 Group；СИСТЕМА 对 RUSAL，无隶属证据", "rater": "raterA"}
 {"id": "P42", "label": "DIFFERENT", "level_trap": true, "note": "两侧都是 GROUP PLC，名称前缀不同（EN+ 对 Aberdeen）；法律形式相同不构成同一性", "rater": "raterA"}
-{"id": "P43", "label": "DIFFERENT", "level_trap": false, "note": "仅共享 Medical；GE HANGWEI 对 GRUPO F Y F", "rater": "raterA"}
-{"id": "P44", "label": "DIFFERENT", "level_trap": false, "note": "仅共享 Trading；LONGSHAN 对 ORCHIDIA", "rater": "raterA"}
+{"id": "P43", "label": "DIFFERENT", "level_trap": false, "note": "仅共享 Medical；GE HANGWEI 对 GRUPO F Y F；OFAC 记录的国家 Mexico，地址 Mexico City, Distrito Federal", "rater": "raterA"}
+{"id": "P44", "label": "DIFFERENT", "level_trap": false, "note": "仅共享 Trading；LONGSHAN 对 ORCHIDIA；OFAC 记录的国家 Kuwait，地址 Al Farwaniyah- Jeleeb Al-Shuyoukh-'Abdullah Mutlaq al-Musayl", "rater": "raterA"}
 {"id": "P45", "label": "DIFFERENT", "level_trap": false, "note": "仅共享 International；供应链公司对武装组织，无同一性", "rater": "raterA"}
-{"id": "P46", "label": "DIFFERENT", "level_trap": false, "note": "仅共享 Invest；Mapel 对 INVEST GROUP", "rater": "raterA"}
-{"id": "P47", "label": "DIFFERENT", "level_trap": false, "note": "仅共享 Capital；MDR 对 SBERBANK CAPITAL", "rater": "raterA"}
-{"id": "P48", "label": "DIFFERENT", "level_trap": false, "note": "仅共享 International；SOCIETE GENERALE 对 POWELL", "rater": "raterA"}
-{"id": "P49", "label": "DIFFERENT", "level_trap": false, "note": "仅共享 Investments；CERBERUS 对 ALPHA TRADING", "rater": "raterA"}
-{"id": "P50", "label": "DIFFERENT", "level_trap": false, "note": "仅共享 Energy；MARKSBURY 对 PAYANDEH JAAM", "rater": "raterA"}
-{"id": "P51", "label": "DIFFERENT", "level_trap": false, "note": "仅共享 International；VOX POPS 对 PASNA", "rater": "raterA"}
-{"id": "P52", "label": "DIFFERENT", "level_trap": false, "note": "仅共享 Limited Liability Company；AIRBRIDGECARGO 对 RSB-GROUP", "rater": "raterA"}
-{"id": "P53", "label": "DIFFERENT", "level_trap": false, "note": "仅共享 Limited Liability Company；AIRBRIDGECARGO 对 GARANT", "rater": "raterA"}
-{"id": "P54", "label": "DIFFERENT", "level_trap": false, "note": "仅共享 Limited Liability Company；GENERATSIYA 对 ELGAUGOL", "rater": "raterA"}
-{"id": "P55", "label": "DIFFERENT", "level_trap": false, "note": "仅共享机构类后缀；УРАЛ РЭК 对 YAMAL 基金", "rater": "raterA"}
-{"id": "P56", "label": "DIFFERENT", "level_trap": false, "note": "仅共享 Limited Liability Company；BOSKALIS 对 LNG YAKUTIA", "rater": "raterA"}
-{"id": "P57", "label": "DIFFERENT", "level_trap": false, "note": "仅共享 Limited Liability Company；SCORE PRIORITY 对 SHUSHARY AVTO", "rater": "raterA"}
-{"id": "P58", "label": "UNKNOWN", "level_trap": false, "note": "共享 RAMAN 这一专有词，一侧为英国公司（11311521）、一侧为伊朗实体；名称不足以定案，需要地址或股权证据", "rater": "raterA"}
-{"id": "P59", "label": "DIFFERENT", "level_trap": false, "note": "名称是词序重排（GRAND RESOURCE GROUP / GROUP GRAND LIMITED），但一侧中国法人、一侧墨西哥法人，无同一性证据", "rater": "raterA"}
-{"id": "P60", "label": "DIFFERENT", "level_trap": true, "note": "同上，且 OFAC 条目别名含 GROUP GRAND LTD.——词序重排是别名陷阱的典型形态", "rater": "raterA"}
+{"id": "P46", "label": "DIFFERENT", "level_trap": false, "note": "仅共享 Invest；Mapel 对 INVEST GROUP；OFAC 记录的国家 Russia，地址 3 Perunovskiy Lane, Building 2, Floor 3, Room 17, Moscow 127", "rater": "raterA"}
+{"id": "P47", "label": "DIFFERENT", "level_trap": false, "note": "仅共享 Capital；MDR 对 SBERBANK CAPITAL；OFAC 记录的国家 Russia，地址 d.19 ul. Vavilova, Moscow 117997", "rater": "raterA"}
+{"id": "P48", "label": "DIFFERENT", "level_trap": false, "note": "仅共享 International；SOCIETE GENERALE 对 POWELL；OFAC 记录的国家 United Arab Emirates，地址 P2-Hamriyah Business Centre, Sharjah", "rater": "raterA"}
+{"id": "P49", "label": "DIFFERENT", "level_trap": false, "note": "仅共享 Investments；CERBERUS 对 ALPHA TRADING；OFAC 记录的国家 China，地址 Unit 617, 6/F, 131-132 Connaught Road West, Solo Workshops, ", "rater": "raterA"}
+{"id": "P50", "label": "DIFFERENT", "level_trap": false, "note": "仅共享 Energy；MARKSBURY 对 PAYANDEH JAAM；OFAC 记录的国家 Iran", "rater": "raterA"}
+{"id": "P51", "label": "DIFFERENT", "level_trap": false, "note": "仅共享 International；VOX POPS 对 PASNA；OFAC 记录的国家 Malaysia，地址 No. 42, Jalan Wira 4, Taman Maluri, Kuala Lumpur, Wilayah Pe", "rater": "raterA"}
+{"id": "P52", "label": "DIFFERENT", "level_trap": false, "note": "仅共享 Limited Liability Company；AIRBRIDGECARGO 对 RSB-GROUP；OFAC 记录的国家 Russia，地址 Ulitsa Krzhizhanovskogo, D. 14, K. 2, Pom I Komn 1;2, Moskva", "rater": "raterA"}
+{"id": "P53", "label": "DIFFERENT", "level_trap": false, "note": "仅共享 Limited Liability Company；AIRBRIDGECARGO 对 GARANT；OFAC 记录的国家 Russia，地址 Nab. Krasnopresnenskaya D. 8, Et. 10, Office 1032, Moscow 12", "rater": "raterA"}
+{"id": "P54", "label": "DIFFERENT", "level_trap": false, "note": "仅共享 Limited Liability Company；GENERATSIYA 对 ELGAUGOL；OFAC 记录的国家 Russia，地址 D. 3 K. 2, Ul. Luzhnikov, Neryungri 678962", "rater": "raterA"}
+{"id": "P55", "label": "DIFFERENT", "level_trap": false, "note": "仅共享机构类后缀；УРАЛ РЭК 对 YAMAL 基金；OFAC 记录的国家 Russia，地址 ul. Lenina d. 27, Salekhard 629007", "rater": "raterA"}
+{"id": "P56", "label": "DIFFERENT", "level_trap": false, "note": "仅共享 Limited Liability Company；BOSKALIS 对 LNG YAKUTIA；OFAC 记录的国家 Russia，地址 ofis 102, k. 2 d. 4 prospekt Lenina, Yakutsk 677000", "rater": "raterA"}
+{"id": "P57", "label": "DIFFERENT", "level_trap": false, "note": "仅共享 Limited Liability Company；SCORE PRIORITY 对 SHUSHARY AVTO；OFAC 记录的国家 Russia，地址 115 Sofiyskaya Street, Building A, Suite 601.224, Saint Pete", "rater": "raterA"}
+{"id": "P58", "label": "DIFFERENT", "level_trap": false, "note": "补上地址后可判：GLEIF 侧为英国公司（注册号 11311521），OFAC 侧地址在德黑兰，名称只共享 RAMAN 一词，判不同实体", "rater": "raterA"}
+{"id": "P59", "label": "DIFFERENT", "level_trap": false, "note": "名称是词序重排（GRAND RESOURCE GROUP / GROUP GRAND LIMITED），但一侧中国法人、一侧墨西哥法人，无同一性证据；OFAC 记录的国家 Mexico，地址 Mexico City", "rater": "raterA"}
+{"id": "P60", "label": "DIFFERENT", "level_trap": true, "note": "同上，且 OFAC 条目别名含 GROUP GRAND LTD.——词序重排是别名陷阱的典型形态；OFAC 记录的国家 Hong Kong，地址 Room C, 25/F Cheuk Nang Plaza, 250 Hennessy Road, Wan Chai", "rater": "raterA"}

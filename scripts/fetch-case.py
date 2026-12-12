@@ -48,6 +48,10 @@ GLEIF_PAGE = (
 )
 GLEIF_COUNTRIES = ("CN", "DE", "GB", "RU")
 OFAC_CSV = "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.CSV"
+# The address file is what makes a cross-source pair decidable at all: with names
+# alone, "is this the same company" is unanswerable for most pairs, and a gold set
+# built on names alone would only measure the matcher against itself.
+OFAC_ADD = "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/ADD.CSV"
 
 UA = "cbg-book/0.1 (book research; contact: repository owner)"
 
@@ -116,11 +120,31 @@ def fetch_gleif() -> tuple[list[dict], list[str]]:
     return rows, publish
 
 
+def fetch_ofac_addresses() -> dict[str, list[dict]]:
+    """ADD.CSV: entNum, address number, address, city/postal, country, remarks."""
+    raw = get(OFAC_ADD).decode("utf-8", "replace")
+    out: dict[str, list[dict]] = {}
+    for row in csv.reader(io.StringIO(raw)):
+        if len(row) < 5:
+            continue
+        ent = row[0].strip()
+
+        def clean(v: str) -> str | None:
+            v = v.strip()
+            return None if v in ("", "-0-") else v
+
+        addr = {"lines": [x for x in (clean(row[2]), clean(row[3])) if x], "country": clean(row[4])}
+        if addr["lines"] or addr["country"]:
+            out.setdefault(ent, []).append(addr)
+    return out
+
+
 def fetch_ofac() -> list[dict]:
-    """SDN.CSV is the classic fixed-column export: name, type, program, title,
-    and the rest per entry. Only the name-level fields are kept, because the
-    case matches names, not addresses."""
+    """SDN.CSV is the classic fixed-column export: name, type, program, title, and
+    the rest per entry. Names come from here; addresses are joined in from ADD.CSV
+    and kept, because a name-only pair is undecidable far more often than not."""
     raw = get(OFAC_CSV).decode("utf-8", "replace")
+    addresses = fetch_ofac_addresses()
     out: list[dict] = []
     for row in csv.reader(io.StringIO(raw)):
         if len(row) < 4:
@@ -128,12 +152,15 @@ def fetch_ofac() -> list[dict]:
         ent_num, name, sdn_type, program = row[0], row[1], row[2], row[3]
         if not name or name.strip() == "-0-":
             continue
+        ent = ent_num.strip()
         out.append(
             {
-                "entNum": ent_num.strip(),
+                "entNum": ent,
                 "name": name.strip(),
                 "type": sdn_type.strip(),
                 "program": program.strip(),
+                "addresses": addresses.get(ent, [])[:5],
+                "countries": sorted({a["country"] for a in addresses.get(ent, []) if a.get("country")}),
             }
         )
     return out
@@ -185,7 +212,7 @@ def main() -> int:
         "sdn.jsonl": {
             "sha256": write_jsonl(OUT / "sdn.jsonl", sdn),
             "rows": len(sdn),
-            "source": OFAC_CSV,
+            "source": OFAC_CSV + " + " + OFAC_ADD,
             "license": "US Government work, public domain",
         },
     }
@@ -205,18 +232,20 @@ def main() -> int:
             },
             "ofac": {
                 "url": OFAC_CSV,
+                "urls": [OFAC_CSV, OFAC_ADD],
                 "license": "public domain (US government work)",
-                "note": "SDN list; names only, no addresses, no identifiers",
+                "note": "SDN names + ADD addresses; still no LEI and no registration number",
             },
         },
         "fieldsDropped": [
             "BIC/MIC/OCID/QCC/GEM/permid/openSupplyHub/spglobal cross-reference ids",
             "transliteratedOtherNames",
             "otherAddresses, eventGroups, successorEntity",
-            "OFAC address/country/date columns (the case matches names only)",
+            "OFAC vessel columns and remarks (not used by any arm)",
+        "OFAC DOB/title columns (the case has no person records on the GLEIF side)",
         ],
         "knownDefects": [
-            "OFAC has no LEI or registration number, so cross-source matching is name-only",
+            "OFAC has no LEI and no registration number; the join can rest on name, country and address, never on an identifier",
             "GLEIF does not guarantee one LEI per legal entity",
             "registration.status LAPSED coexists with entity.status ACTIVE in the slice",
             "no sanctions/adverse-media field exists in GLEIF; the two sources must be joined by name",

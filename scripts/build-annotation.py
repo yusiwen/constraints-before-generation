@@ -85,6 +85,15 @@ def gleif_side(r: dict) -> dict:
 
 
 def ofac_side(entry: dict, alt: dict[str, list[str]]) -> dict:
+    """Addresses travel with the pair on purpose.
+
+    GLEIF carries a country and a registered address; OFAC carries the addresses
+    it knows about for the entry. Without them the pair is often undecidable, and
+    an undecidable gold set measures nothing. They are *evidence for the
+    annotator*, not an input the name-only matcher gets - chapter 8 uses that gap
+    as the whole point of its ablation.
+    """
+    addrs = entry.get("addresses") or []
     return {
         "kind": "ofac",
         "name": entry["name"],
@@ -92,6 +101,8 @@ def ofac_side(entry: dict, alt: dict[str, list[str]]) -> dict:
         "entNum": entry["entNum"],
         "type": entry["type"],
         "program": entry["program"],
+        "countries": entry.get("countries") or [],
+        "addresses": [", ".join(a["lines"]) if a["lines"] else "" for a in addrs][:3],
     }
 
 
@@ -259,6 +270,7 @@ def check() -> int:
     allowed_side = {
         "kind", "lei", "name", "aliases", "aliasTypes", "country", "registeredAs",
         "jurisdiction", "legalForm", "entityStatus", "entNum", "type", "program",
+        "countries", "addresses",
     }
     for item in packet:
         extra = set(item) - allowed_top

@@ -5,7 +5,7 @@
 - violations: 172 {'C5': 172}
 - listing matches visible to queries: 12
 - silent-admission share: 0.5700
-- 0.009 ms/record median, p95 0.018 ms
+- 0.009 ms/record median, p95 0.019 ms
 
 ## Ablation on injected faults
 
