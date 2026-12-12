@@ -224,6 +224,12 @@ def render_page(tok: str, annotator: str, packet: list[dict], ans: dict) -> str:
   .note input {{ width:100%; font:inherit; font-size:.85rem; padding:.35rem .5rem; border:1px solid var(--line); border-radius:6px; }}
   #msg {{ display:none; margin:.6rem 1.2rem 0; padding:.6rem .9rem; border-radius:8px; background:#fef3c7; color:#7c2d12; border:1px solid #fcd34d; }}
   #msg.show {{ display:block; }}
+  .howto {{ background:#fff; border:1px solid var(--line); border-radius:10px; padding:.7rem 1rem; margin-bottom:1.1rem; font-size:.9rem; }}
+  .howto summary {{ cursor:pointer; font-weight:600; }}
+  .howto ol {{ margin:.6rem 0 .4rem; padding-left:1.3rem; }}
+  .howto li {{ margin-bottom:.55rem; }}
+  .howto code {{ background:#f3f4f6; padding:.05rem .3rem; border-radius:4px; font-size:.86em; }}
+  .howto .src {{ color:var(--muted); font-size:.8rem; margin-bottom:0; }}
 </style>
 </head>
 <body>
@@ -237,7 +243,24 @@ def render_page(tok: str, annotator: str, packet: list[dict], ans: dict) -> str:
   <span class="prog">标注人：{html.escape(annotator)}</span>
 </header>
 <div id="msg" role="status"></div>
-<main>{"".join(cards)}</main>
+<main>
+<details class="howto" open>
+  <summary>怎么判：三步，每步只看一个问题</summary>
+  <ol>
+    <li><b>先看两边的名字是不是同一件事的两种写法。</b>语言不同、缩写、法律形式不同（GmbH / AG / Ltd / LLC / 有限责任公司）、词序不同、旧名换新名，都算「同一件事」。<br>
+        例：<code>ООО «РОМАШКА»</code> 与 <code>ROMASHKA LLC</code> —— 同一写法差异，倾向 <b>同一实体</b>。</li>
+    <li><b>再看有没有互斥证据。</b>两侧各有不同的注册号、或明确是两个不同辖区的法人，就不算同一实体——哪怕名字一模一样。<br>
+        例：<code>MERIDIAN TRADING LTD</code>（英国，注册号 01234567）与 <code>MERIDIAN TRADING LLC</code>（美国，注册号 87654321）—— 名字像，但是两家，判 <b>不同实体</b>。</li>
+    <li><b>如果名字只共享一两个词，几乎总是不同实体。</b><code>Capital</code>、<code>Group</code>、<code>International</code>、<code>Ventures</code>、<code>Trading</code> 这类词两边都满地都是，共用一个不算线索。<br>
+        例：<code>BLUE HARBOUR CAPITAL LTD</code> 与 <code>GOLDEN CAPITAL HOLDINGS</code> —— 只共享 Capital，判 <b>不同实体</b>。</li>
+  </ol>
+  <p><b>唯一需要写字的标签是「判不了」。</b>选它就在 note 里写一句「还缺什么证据」（例如：需要地址、股权、注册号）。没写这句，导出会被拦下。</p>
+  <p><b>「层级/别名陷阱」勾选</b>：这条要独立回答。凡是「看着像但不是同一家」——母子公司、伞形基金与子基金、同一品牌不同城市的两个法人、改名前后、跨语言别名——都勾「是」。它不改变主标签，只标出这一对难在哪。像与不像分不清时，勾「否」也可以，主标签自己不受影响。</p>
+  <p><b>拿不准的时候：</b>判「不同实体」。只有当两侧确实指同一个法律实体时才判「同一实体」；「判不了」留给证据本身不够的情况，不是留给「我懒得想」。</p>
+  <p class="src">左侧 GLEIF：全球法人识别编码（LEI）的登记数据，CC0。右侧 OFAC：美国财政部的制裁名单（SDN）。两侧都只看名字与标识，不看相似度分数——分数会把人带着走。</p>
+</details>
+{"".join(cards)}
+</main>
 <script>
 const TOKEN = "@@TOKEN@@";
 const TOTAL = 60;
