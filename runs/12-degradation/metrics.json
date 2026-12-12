@@ -1,0 +1,618 @@
+{
+  "grid": [
+    {
+      "on_error": "accept",
+      "on_warn": "accept",
+      "faults": {
+        "policy": {
+          "on_error": "accept",
+          "on_warn": "accept"
+        },
+        "records": 40,
+        "admitted": 40,
+        "admitted_uncertain": 0,
+        "refused": 0,
+        "dropped": 0,
+        "silent": 40,
+        "violations_by_kind": {
+          "cardinality": 8,
+          "cross-field": 8,
+          "range": 8,
+          "temporal": 8,
+          "type": 8
+        }
+      },
+      "real": {
+        "policy": {
+          "on_error": "accept",
+          "on_warn": "accept"
+        },
+        "records": 400,
+        "admitted": 400,
+        "admitted_uncertain": 0,
+        "refused": 0,
+        "dropped": 0,
+        "silent": 400,
+        "violations_by_kind": {
+          "cross-field": 172
+        }
+      }
+    },
+    {
+      "on_error": "accept",
+      "on_warn": "mark_uncertain",
+      "faults": {
+        "policy": {
+          "on_error": "accept",
+          "on_warn": "mark_uncertain"
+        },
+        "records": 40,
+        "admitted": 24,
+        "admitted_uncertain": 16,
+        "refused": 0,
+        "dropped": 0,
+        "silent": 24,
+        "violations_by_kind": {
+          "cardinality": 8,
+          "cross-field": 8,
+          "range": 8,
+          "temporal": 8,
+          "type": 8
+        }
+      },
+      "real": {
+        "policy": {
+          "on_error": "accept",
+          "on_warn": "mark_uncertain"
+        },
+        "records": 400,
+        "admitted": 228,
+        "admitted_uncertain": 172,
+        "refused": 0,
+        "dropped": 0,
+        "silent": 228,
+        "violations_by_kind": {
+          "cross-field": 172
+        }
+      }
+    },
+    {
+      "on_error": "accept",
+      "on_warn": "drop",
+      "faults": {
+        "policy": {
+          "on_error": "accept",
+          "on_warn": "drop"
+        },
+        "records": 40,
+        "admitted": 24,
+        "admitted_uncertain": 0,
+        "refused": 0,
+        "dropped": 16,
+        "silent": 40,
+        "violations_by_kind": {
+          "cardinality": 8,
+          "cross-field": 8,
+          "range": 8,
+          "temporal": 8,
+          "type": 8
+        }
+      },
+      "real": {
+        "policy": {
+          "on_error": "accept",
+          "on_warn": "drop"
+        },
+        "records": 400,
+        "admitted": 228,
+        "admitted_uncertain": 0,
+        "refused": 0,
+        "dropped": 172,
+        "silent": 400,
+        "violations_by_kind": {
+          "cross-field": 172
+        }
+      }
+    },
+    {
+      "on_error": "accept",
+      "on_warn": "refuse",
+      "faults": {
+        "policy": {
+          "on_error": "accept",
+          "on_warn": "refuse"
+        },
+        "records": 40,
+        "admitted": 24,
+        "admitted_uncertain": 0,
+        "refused": 16,
+        "dropped": 0,
+        "silent": 24,
+        "violations_by_kind": {
+          "cardinality": 8,
+          "cross-field": 8,
+          "range": 8,
+          "temporal": 8,
+          "type": 8
+        }
+      },
+      "real": {
+        "policy": {
+          "on_error": "accept",
+          "on_warn": "refuse"
+        },
+        "records": 400,
+        "admitted": 228,
+        "admitted_uncertain": 0,
+        "refused": 172,
+        "dropped": 0,
+        "silent": 228,
+        "violations_by_kind": {
+          "cross-field": 172
+        }
+      }
+    },
+    {
+      "on_error": "mark_uncertain",
+      "on_warn": "accept",
+      "faults": {
+        "policy": {
+          "on_error": "mark_uncertain",
+          "on_warn": "accept"
+        },
+        "records": 40,
+        "admitted": 16,
+        "admitted_uncertain": 0,
+        "refused": 0,
+        "dropped": 24,
+        "silent": 40,
+        "violations_by_kind": {
+          "cardinality": 8,
+          "cross-field": 8,
+          "range": 8,
+          "temporal": 8,
+          "type": 8
+        }
+      },
+      "real": {
+        "policy": {
+          "on_error": "mark_uncertain",
+          "on_warn": "accept"
+        },
+        "records": 400,
+        "admitted": 400,
+        "admitted_uncertain": 0,
+        "refused": 0,
+        "dropped": 0,
+        "silent": 400,
+        "violations_by_kind": {
+          "cross-field": 172
+        }
+      }
+    },
+    {
+      "on_error": "mark_uncertain",
+      "on_warn": "mark_uncertain",
+      "faults": {
+        "policy": {
+          "on_error": "mark_uncertain",
+          "on_warn": "mark_uncertain"
+        },
+        "records": 40,
+        "admitted": 0,
+        "admitted_uncertain": 16,
+        "refused": 0,
+        "dropped": 24,
+        "silent": 24,
+        "violations_by_kind": {
+          "cardinality": 8,
+          "cross-field": 8,
+          "range": 8,
+          "temporal": 8,
+          "type": 8
+        }
+      },
+      "real": {
+        "policy": {
+          "on_error": "mark_uncertain",
+          "on_warn": "mark_uncertain"
+        },
+        "records": 400,
+        "admitted": 228,
+        "admitted_uncertain": 172,
+        "refused": 0,
+        "dropped": 0,
+        "silent": 228,
+        "violations_by_kind": {
+          "cross-field": 172
+        }
+      }
+    },
+    {
+      "on_error": "mark_uncertain",
+      "on_warn": "drop",
+      "faults": {
+        "policy": {
+          "on_error": "mark_uncertain",
+          "on_warn": "drop"
+        },
+        "records": 40,
+        "admitted": 0,
+        "admitted_uncertain": 0,
+        "refused": 0,
+        "dropped": 40,
+        "silent": 40,
+        "violations_by_kind": {
+          "cardinality": 8,
+          "cross-field": 8,
+          "range": 8,
+          "temporal": 8,
+          "type": 8
+        }
+      },
+      "real": {
+        "policy": {
+          "on_error": "mark_uncertain",
+          "on_warn": "drop"
+        },
+        "records": 400,
+        "admitted": 228,
+        "admitted_uncertain": 0,
+        "refused": 0,
+        "dropped": 172,
+        "silent": 400,
+        "violations_by_kind": {
+          "cross-field": 172
+        }
+      }
+    },
+    {
+      "on_error": "mark_uncertain",
+      "on_warn": "refuse",
+      "faults": {
+        "policy": {
+          "on_error": "mark_uncertain",
+          "on_warn": "refuse"
+        },
+        "records": 40,
+        "admitted": 0,
+        "admitted_uncertain": 0,
+        "refused": 16,
+        "dropped": 24,
+        "silent": 24,
+        "violations_by_kind": {
+          "cardinality": 8,
+          "cross-field": 8,
+          "range": 8,
+          "temporal": 8,
+          "type": 8
+        }
+      },
+      "real": {
+        "policy": {
+          "on_error": "mark_uncertain",
+          "on_warn": "refuse"
+        },
+        "records": 400,
+        "admitted": 228,
+        "admitted_uncertain": 0,
+        "refused": 172,
+        "dropped": 0,
+        "silent": 228,
+        "violations_by_kind": {
+          "cross-field": 172
+        }
+      }
+    },
+    {
+      "on_error": "drop",
+      "on_warn": "accept",
+      "faults": {
+        "policy": {
+          "on_error": "drop",
+          "on_warn": "accept"
+        },
+        "records": 40,
+        "admitted": 16,
+        "admitted_uncertain": 0,
+        "refused": 0,
+        "dropped": 24,
+        "silent": 40,
+        "violations_by_kind": {
+          "cardinality": 8,
+          "cross-field": 8,
+          "range": 8,
+          "temporal": 8,
+          "type": 8
+        }
+      },
+      "real": {
+        "policy": {
+          "on_error": "drop",
+          "on_warn": "accept"
+        },
+        "records": 400,
+        "admitted": 400,
+        "admitted_uncertain": 0,
+        "refused": 0,
+        "dropped": 0,
+        "silent": 400,
+        "violations_by_kind": {
+          "cross-field": 172
+        }
+      }
+    },
+    {
+      "on_error": "drop",
+      "on_warn": "mark_uncertain",
+      "faults": {
+        "policy": {
+          "on_error": "drop",
+          "on_warn": "mark_uncertain"
+        },
+        "records": 40,
+        "admitted": 0,
+        "admitted_uncertain": 16,
+        "refused": 0,
+        "dropped": 24,
+        "silent": 24,
+        "violations_by_kind": {
+          "cardinality": 8,
+          "cross-field": 8,
+          "range": 8,
+          "temporal": 8,
+          "type": 8
+        }
+      },
+      "real": {
+        "policy": {
+          "on_error": "drop",
+          "on_warn": "mark_uncertain"
+        },
+        "records": 400,
+        "admitted": 228,
+        "admitted_uncertain": 172,
+        "refused": 0,
+        "dropped": 0,
+        "silent": 228,
+        "violations_by_kind": {
+          "cross-field": 172
+        }
+      }
+    },
+    {
+      "on_error": "drop",
+      "on_warn": "drop",
+      "faults": {
+        "policy": {
+          "on_error": "drop",
+          "on_warn": "drop"
+        },
+        "records": 40,
+        "admitted": 0,
+        "admitted_uncertain": 0,
+        "refused": 0,
+        "dropped": 40,
+        "silent": 40,
+        "violations_by_kind": {
+          "cardinality": 8,
+          "cross-field": 8,
+          "range": 8,
+          "temporal": 8,
+          "type": 8
+        }
+      },
+      "real": {
+        "policy": {
+          "on_error": "drop",
+          "on_warn": "drop"
+        },
+        "records": 400,
+        "admitted": 228,
+        "admitted_uncertain": 0,
+        "refused": 0,
+        "dropped": 172,
+        "silent": 400,
+        "violations_by_kind": {
+          "cross-field": 172
+        }
+      }
+    },
+    {
+      "on_error": "drop",
+      "on_warn": "refuse",
+      "faults": {
+        "policy": {
+          "on_error": "drop",
+          "on_warn": "refuse"
+        },
+        "records": 40,
+        "admitted": 0,
+        "admitted_uncertain": 0,
+        "refused": 16,
+        "dropped": 24,
+        "silent": 24,
+        "violations_by_kind": {
+          "cardinality": 8,
+          "cross-field": 8,
+          "range": 8,
+          "temporal": 8,
+          "type": 8
+        }
+      },
+      "real": {
+        "policy": {
+          "on_error": "drop",
+          "on_warn": "refuse"
+        },
+        "records": 400,
+        "admitted": 228,
+        "admitted_uncertain": 0,
+        "refused": 172,
+        "dropped": 0,
+        "silent": 228,
+        "violations_by_kind": {
+          "cross-field": 172
+        }
+      }
+    },
+    {
+      "on_error": "refuse",
+      "on_warn": "accept",
+      "faults": {
+        "policy": {
+          "on_error": "refuse",
+          "on_warn": "accept"
+        },
+        "records": 40,
+        "admitted": 16,
+        "admitted_uncertain": 0,
+        "refused": 24,
+        "dropped": 0,
+        "silent": 16,
+        "violations_by_kind": {
+          "cardinality": 8,
+          "cross-field": 8,
+          "range": 8,
+          "temporal": 8,
+          "type": 8
+        }
+      },
+      "real": {
+        "policy": {
+          "on_error": "refuse",
+          "on_warn": "accept"
+        },
+        "records": 400,
+        "admitted": 400,
+        "admitted_uncertain": 0,
+        "refused": 0,
+        "dropped": 0,
+        "silent": 400,
+        "violations_by_kind": {
+          "cross-field": 172
+        }
+      }
+    },
+    {
+      "on_error": "refuse",
+      "on_warn": "mark_uncertain",
+      "faults": {
+        "policy": {
+          "on_error": "refuse",
+          "on_warn": "mark_uncertain"
+        },
+        "records": 40,
+        "admitted": 0,
+        "admitted_uncertain": 16,
+        "refused": 24,
+        "dropped": 0,
+        "silent": 0,
+        "violations_by_kind": {
+          "cardinality": 8,
+          "cross-field": 8,
+          "range": 8,
+          "temporal": 8,
+          "type": 8
+        }
+      },
+      "real": {
+        "policy": {
+          "on_error": "refuse",
+          "on_warn": "mark_uncertain"
+        },
+        "records": 400,
+        "admitted": 228,
+        "admitted_uncertain": 172,
+        "refused": 0,
+        "dropped": 0,
+        "silent": 228,
+        "violations_by_kind": {
+          "cross-field": 172
+        }
+      }
+    },
+    {
+      "on_error": "refuse",
+      "on_warn": "drop",
+      "faults": {
+        "policy": {
+          "on_error": "refuse",
+          "on_warn": "drop"
+        },
+        "records": 40,
+        "admitted": 0,
+        "admitted_uncertain": 0,
+        "refused": 24,
+        "dropped": 16,
+        "silent": 16,
+        "violations_by_kind": {
+          "cardinality": 8,
+          "cross-field": 8,
+          "range": 8,
+          "temporal": 8,
+          "type": 8
+        }
+      },
+      "real": {
+        "policy": {
+          "on_error": "refuse",
+          "on_warn": "drop"
+        },
+        "records": 400,
+        "admitted": 228,
+        "admitted_uncertain": 0,
+        "refused": 0,
+        "dropped": 172,
+        "silent": 400,
+        "violations_by_kind": {
+          "cross-field": 172
+        }
+      }
+    },
+    {
+      "on_error": "refuse",
+      "on_warn": "refuse",
+      "faults": {
+        "policy": {
+          "on_error": "refuse",
+          "on_warn": "refuse"
+        },
+        "records": 40,
+        "admitted": 0,
+        "admitted_uncertain": 0,
+        "refused": 40,
+        "dropped": 0,
+        "silent": 0,
+        "violations_by_kind": {
+          "cardinality": 8,
+          "cross-field": 8,
+          "range": 8,
+          "temporal": 8,
+          "type": 8
+        }
+      },
+      "real": {
+        "policy": {
+          "on_error": "refuse",
+          "on_warn": "refuse"
+        },
+        "records": 400,
+        "admitted": 228,
+        "admitted_uncertain": 0,
+        "refused": 172,
+        "dropped": 0,
+        "silent": 228,
+        "violations_by_kind": {
+          "cross-field": 172
+        }
+      }
+    }
+  ],
+  "inputs": {
+    "records": 400,
+    "faults": 40,
+    "faults_error_severity": 24,
+    "real_violations": 172
+  }
+}
