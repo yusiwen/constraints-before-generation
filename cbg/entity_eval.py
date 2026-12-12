@@ -35,7 +35,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from . import extract
-from .lei import normalize_name, normalize_v2
+from .lei import normalize_name, normalize_v2, normalize_v3
 
 ROOT = Path(__file__).resolve().parent.parent
 CYRILLIC = re.compile(r"[\u0400-\u04FF]")
@@ -58,6 +58,10 @@ def norm(text: str) -> str:
     return normalize_v2(text)
 
 
+def tokens_v3(text: str) -> set[str]:
+    return set(TOKEN.findall(normalize_v3(text)))
+
+
 def tokens(text: str) -> set[str]:
     return set(TOKEN.findall(norm(text)))
 
@@ -75,6 +79,8 @@ ARMS = {
     "jaccard_0.9": lambda a, b: jaccard(tokens(a), tokens(b)) >= 0.9,
     "jaccard_0.7": lambda a, b: jaccard(tokens(a), tokens(b)) >= 0.7,
     "jaccard_0.5": lambda a, b: jaccard(tokens(a), tokens(b)) >= 0.5,
+    "exact_v3": lambda a, b: normalize_v3(a) == normalize_v3(b),
+    "jaccard_0.5_v3": lambda a, b: jaccard(tokens_v3(a), tokens_v3(b)) >= 0.5,
 }
 
 

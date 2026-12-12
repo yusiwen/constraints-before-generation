@@ -76,3 +76,28 @@ def normalize_v2(name: str) -> str:
     s = re.sub(CYR_FORMS, " ", s)
     s = re.sub(CN_FORMS, " ", s)
     return re.sub(r"\s+", " ", s).strip()
+
+
+def normalize_v3(name: str) -> str:
+    """Third generation: strip legal forms BEFORE folding accents.
+
+    v2 folds first, and folding is lossy for the very patterns it needs to match:
+    NFKD turns Cyrillic й into и + a combining breve, so "ограниченной" becomes
+    "ограниченнои" and no longer matches the legal-form pattern, which was written
+    with й. The suffix survives as ordinary tokens, and two unrelated Russian LLCs
+    then share "ограниченнои" and "с" - enough for a 0.5 Jaccard threshold to call
+    them the same company.
+
+    Order here is: casefold, strip legal forms on the unfolded string, then fold,
+    then strip punctuation. The measurement in runs/8-entity-resolution keeps v1, v2
+    and v3 side by side, because the difference between v2 and v3 is exactly the
+    false-positive rate and nothing else.
+    """
+    s = name.casefold().replace("&", " and ")
+    s = re.sub(LEGAL_FORMS, " ", s)
+    s = re.sub(CYR_FORMS, " ", s)
+    s = re.sub(CN_FORMS, " ", s)
+    s = unicodedata.normalize("NFKD", s)
+    s = "".join(c for c in s if not unicodedata.combining(c))
+    s = re.sub(r"[^0-9a-z\u00c0-\u024f\u0400-\u04ff\u4e00-\u9fff]+", " ", s)
+    return re.sub(r"\s+", " ", s).strip()

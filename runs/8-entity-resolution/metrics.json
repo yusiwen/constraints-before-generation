@@ -460,6 +460,132 @@
           ]
         }
       ]
+    },
+    "exact_v3": {
+      "tp": 27,
+      "fp": 0,
+      "fn": 212,
+      "tn": 300,
+      "precision": 1.0,
+      "recall": 0.113,
+      "f1": 0.203,
+      "false_positive_rate": 0.0,
+      "recall_by_script": {
+        "cjk": 0.0,
+        "cyrillic": 0.1282,
+        "latin": 0.0769
+      },
+      "positives_by_script": {
+        "cjk": 18,
+        "cyrillic": 195,
+        "latin": 26
+      },
+      "misses": [
+        {
+          "left": "百思德投资有限责任公司",
+          "right": "100 SIDE INVESTMENT LIMITED LIABILITY COMPANY",
+          "script": "cjk"
+        },
+        {
+          "left": "摩根全球新兴市场混合型证券投资基金(QDII)",
+          "right": "JPMorgan Global Emerging Markets Hybrid Fund (QDII)",
+          "script": "cjk"
+        },
+        {
+          "left": "摩根全球新兴市场混合型证券投资基金(QDII)",
+          "right": "CIFM GLOBAL EMERGING MARKETS FUND",
+          "script": "cjk"
+        },
+        {
+          "left": "TAI AN TANG GROUP CO., LTD.",
+          "right": "太安堂集团有限公司",
+          "script": "cjk"
+        },
+        {
+          "left": "BEIJING ZHOUYU ENERGY TECHNOLOGY CO LTD",
+          "right": "北京洲裕能源科技有限责任公司",
+          "script": "cjk"
+        },
+        {
+          "left": "中国石油化工集团有限公司",
+          "right": "SINOPEC GROUP",
+          "script": "cjk"
+        },
+        {
+          "left": "安本思远私募基金管理（上海）有限公司",
+          "right": "安本标准海外投资基金管理（上海）有限公司",
+          "script": "cjk"
+        },
+        {
+          "left": "中信保诚人寿保险有限公司",
+          "right": "信诚人寿保险有限公司",
+          "script": "cjk"
+        }
+      ],
+      "false_positives": []
+    },
+    "jaccard_0.5_v3": {
+      "tp": 73,
+      "fp": 0,
+      "fn": 166,
+      "tn": 300,
+      "precision": 1.0,
+      "recall": 0.3054,
+      "f1": 0.4679,
+      "false_positive_rate": 0.0,
+      "recall_by_script": {
+        "cjk": 0.0,
+        "cyrillic": 0.3179,
+        "latin": 0.4231
+      },
+      "positives_by_script": {
+        "cjk": 18,
+        "cyrillic": 195,
+        "latin": 26
+      },
+      "misses": [
+        {
+          "left": "百思德投资有限责任公司",
+          "right": "100 SIDE INVESTMENT LIMITED LIABILITY COMPANY",
+          "script": "cjk"
+        },
+        {
+          "left": "摩根全球新兴市场混合型证券投资基金(QDII)",
+          "right": "JPMorgan Global Emerging Markets Hybrid Fund (QDII)",
+          "script": "cjk"
+        },
+        {
+          "left": "摩根全球新兴市场混合型证券投资基金(QDII)",
+          "right": "CIFM GLOBAL EMERGING MARKETS FUND",
+          "script": "cjk"
+        },
+        {
+          "left": "TAI AN TANG GROUP CO., LTD.",
+          "right": "太安堂集团有限公司",
+          "script": "cjk"
+        },
+        {
+          "left": "BEIJING ZHOUYU ENERGY TECHNOLOGY CO LTD",
+          "right": "北京洲裕能源科技有限责任公司",
+          "script": "cjk"
+        },
+        {
+          "left": "中国石油化工集团有限公司",
+          "right": "SINOPEC GROUP",
+          "script": "cjk"
+        },
+        {
+          "left": "安本思远私募基金管理（上海）有限公司",
+          "right": "安本标准海外投资基金管理（上海）有限公司",
+          "script": "cjk"
+        },
+        {
+          "left": "中信保诚人寿保险有限公司",
+          "right": "信诚人寿保险有限公司",
+          "script": "cjk"
+        }
+      ],
+      "false_positives": []
     }
   }
 }

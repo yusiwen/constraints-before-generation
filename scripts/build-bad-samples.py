@@ -248,13 +248,20 @@ add(
         "chapters": [8, 9],
         "title": f"{r['legalName']} ↔ {r['otherNames'][0]['name']}",
         "evidence": f"data/case/lei.jsonl，lei={r['lei']}，otherNames[0].type={r['otherNames'][0]['type']}",
-        "diagnosis": "一个是子基金，一个是伞形基金的登记口径。归一化后字符串不同，"
-                     "而语义上它们是「同一只基金的两个层级」。反过来，两个不同辖区同名的公司会归一化成同一个串。"
-                     "相似度算不出层级，只有本体能。",
+        "diagnosis": "这一对看起来像「母基金 vs 子基金」，登记机构给的关系其实是改名：旧法定名里嵌着伞形基金的名字。"
+                     "相似度看到的是层级差异，登记制度说的是同一实体的两个时间。关系类型不由字符串决定——"
+                     "这正是「相似度算不出层级」的反向版本：它连错的方向，不是漏连。",
         "verify": "python3 -c \"import json;print([json.loads(l)['legalName'] for l in open('data/case/lei.jsonl') if 'Fidelity Sterling' in l])\"",
     },
     "Institutional Funds" in r["otherNames"][0]["name"],
-    "expected the alias to name the umbrella fund",
+    "expected the umbrella-fund-looking token to be in the alias",
+)
+# The pair looks like a fund hierarchy and is a rename. Assert the relation type,
+# not the substring: a substring check passes for either reading, which is how the
+# first version of this sample survived while saying the wrong thing.
+assert r["otherNames"][0]["type"] == "PREVIOUS_LEGAL_NAME", (
+    f"C-UMBRELLA: registry says {r['otherNames'][0]['type']}, so the sample must be "
+    "written as a rename, not as a sub-fund of an umbrella fund"
 )
 
 r = find("TAYSIDE PENSION FUND")

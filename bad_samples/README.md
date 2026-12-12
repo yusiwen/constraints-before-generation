@@ -135,7 +135,7 @@
 
 - 类：`level_confusion`　用到它的章节：8, 9
 - 证据：data/case/lei.jsonl，lei=0XWDNLFYQWKBG0I2K420，otherNames[0].type=PREVIOUS_LEGAL_NAME
-- 诊断：一个是子基金，一个是伞形基金的登记口径。归一化后字符串不同，而语义上它们是「同一只基金的两个层级」。反过来，两个不同辖区同名的公司会归一化成同一个串。相似度算不出层级，只有本体能。
+- 诊断：这一对看起来像「母基金 vs 子基金」，登记机构给的关系其实是改名：旧法定名里嵌着伞形基金的名字。相似度看到的是层级差异，登记制度说的是同一实体的两个时间。关系类型不由字符串决定——这正是「相似度算不出层级」的反向版本：它连错的方向，不是漏连。
 - 复核：`python3 -c "import json;print([json.loads(l)['legalName'] for l in open('data/case/lei.jsonl') if 'Fidelity Sterling' in l])"`
 
 ### C-PREVIOUS-NAME · TAYSIDE PENSION FUND ↔ TAYSIDE SUPERANNUATION FUND（PREVIOUS_LEGAL_NAME）
