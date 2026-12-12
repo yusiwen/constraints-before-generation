@@ -1,0 +1,56 @@
+# cbg-book
+
+**《约束先于生成：大模型应用中的本体、校验与退出条件》**
+*Constraints Before Generation: Ontologies, Verification, and Exit Criteria for LLM Systems*
+
+一本双语书，一个仓库。中文版是源，英文版是改写而不是译文；两棵树共用同一份图、同一个门禁、同一套术语。
+
+## 这本书主张什么
+
+> 本体在 LLM 应用里是**契约层**，不是知识源。它把不可复现的模型输出，变成可交付、可审计、可回滚的工程件。
+> 推论：本体的价值只能在任务评估里被证明；没有评估的本体是负债。
+
+20 章 5 部：判据 → 作用机制 → 工程 → 评估与运营 → 边界。**不写**哲学史、OWL 语法全集、工具横评、prompt 技巧集。
+
+## 为什么是两棵源码树
+
+mdBook 没有内建的多语言内容支持（`book.language` 只管界面文案和 `<html lang>`；`multilingual` 字段从未实现，0.5.3 起直接报错）。可选的只有「同文件混排」和「两份构建」。选后者，因为：
+
+- 读者要的是一份干净的英文页面和一份英文搜索索引，不是逐段对照；
+- 两棵树各自独立成文，英文版可以有自己的句法与例子；
+- 结构对齐可以机器检查，见 `scripts/gate.py`。
+
+代价是正文改动要写两遍——这是明码标价的选择，不是疏忽。
+
+## 快速开始
+
+```bash
+nix develop                       # mdBook 0.5.4 + python3
+bash scripts/verify.sh            # 门禁自检 + 门禁 + 两版构建 + 构建断言
+bash scripts/serve.sh             # http://localhost:8080/zh/ 与 /en/，顶栏可切语言
+```
+
+没有 nix 时，`scripts/md.sh` 会退回 PATH 上的 `mdbook`。
+
+## 目录
+
+```
+src/zh/  src/en/            两棵镜像源码树，目录名（slug）必须逐字相同
+  SUMMARY.md                各自的结构；门禁比对两者的链接序列
+  NN-slug/index.md          一章一目录
+figures/                    图的唯一真相源，构建前由 scripts/sync-assets.py 分发到两棵树
+theme/lang.js|css           语言按钮；用 additional-js 注入，不覆盖 index.hbs
+data/terms.tsv              术语对，门禁要求两版附录 A 都出现
+scripts/gate.py             结构门禁（--selftest 证明它还能失败）
+scripts/build.sh            两版构建；英文版的六个覆盖项只在这里
+```
+
+## 门禁守什么，不守什么
+
+守：章目录成对、编号连续、SUMMARY 序列一致、代码块逐字节相同、图引用集合相同、图表副本哈希一致、术语双向出现在附录 A、字数落在各自语言的带宽内。
+
+不守：语义等价。英文版是不是在论证同一件事，只能人读——见 `REVIEW.md`。
+
+## 状态
+
+26 页（前言 + 20 章 + 5 附录）全部为**提纲**，每页带 `<!-- status: outline -->` 与本章论点。字数带只在 `draft` 及以后生效。

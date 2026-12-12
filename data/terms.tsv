@@ -1,0 +1,15 @@
+# zh<TAB>en  -- one pair per line; both must appear in their appendix page
+契约层	contract layer
+本体	ontology
+术语层	TBox
+断言层	ABox
+受控词表	controlled vocabulary
+分类法	taxonomy
+约束	constraint
+校验	verification
+抽取	extraction
+来源跨度	source span
+实体解析	entity resolution
+消融	ablation
+拒答	refusal
+退出条件	exit criteria

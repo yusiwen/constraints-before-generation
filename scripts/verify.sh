@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+# The book's only entry point for verification. Non-zero on any failure.
+#   bash scripts/verify.sh    gate selftest + gate + both builds + build assertions
+set -uo pipefail
+cd "$(dirname "$0")/.." || exit 1
+
+FAIL=0
+FAILED=""
+
+run() {
+  local name="$1"; shift
+  echo
+  echo "== ${name} =="
+  if "$@"; then return 0; fi
+  echo "[FAIL] ${name}"
+  FAIL=1
+  FAILED="${FAILED}${name}; "
+}
+
+# The selftest runs first: a checker that has quietly stopped being able to fail
+# reports success for every step after it.
+run "gate selftest"  env -u PYTHONPATH python3 scripts/gate.py --selftest
+run "gate"           env -u PYTHONPATH python3 scripts/gate.py --quiet
+run "build"          bash scripts/build.sh
+
+echo
+echo "== build assertions =="
+assert() {
+  if eval "$1"; then echo "ok   $2"; else echo "[FAIL] $2"; FAIL=1; FAILED="${FAILED}$2; "; fi
+}
+assert "test -f book/zh/index.html && test -f book/en/index.html" "both editions built"
+assert "grep -q 'theme/lang' book/zh/01-anatomy-of-a-failure/index.html" "zh page loads the switcher"
+assert "grep -q 'theme/lang' book/en/01-anatomy-of-a-failure/index.html" "en page loads the switcher"
+assert "grep -q '"zh"' theme/lang.js && grep -q '"en"' theme/lang.js" "switcher knows both languages"
+assert "diff <(ls book/zh/*/index.html | wc -l) <(ls book/en/*/index.html | wc -l)" "same page count in both builds"
+
+echo
+if [ "$FAIL" -ne 0 ]; then
+  echo "verify: FAILED -> ${FAILED}"
+  exit 1
+fi
+echo "verify: all checks passed"
