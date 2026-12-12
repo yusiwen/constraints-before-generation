@@ -1,0 +1,56 @@
+{
+  "seed": 20261212,
+  "s1_coverage_gap": {
+    "written_faults": 40,
+    "written_faults_caught": 40,
+    "unanticipated_faults": 227,
+    "unanticipated_faults_caught": 0,
+    "reading": "the five kinds are caught because they were written as the complement of the five constraints; a wrong-but-well-formed name is caught by nothing, and that is the class that reaches production."
+  },
+  "s2_collateral": {
+    "records": 400,
+    "c5_as_error_refused": 172,
+    "c5_share": 0.43,
+    "renewal_rule_refused": 168,
+    "renewal_share": 0.42,
+    "reading": "both rules are defensible and both condemn records that are legal: an unrenewed registration and a renewal deadline in the past are facts. Strictness buys nothing except a smaller denominator."
+  },
+  "s3_denominators": {
+    "faults_blocked": 40,
+    "faults_total": 40,
+    "faults_silently_admitted": 0,
+    "real_refused": 0,
+    "real_flagged": 172,
+    "real_records": 400,
+    "faults_as_share_of_records": 0.1,
+    "reading": "'40/40 blocked' and '0 refusals on real data' are both true of this system. Picking one is how a report becomes a claim."
+  },
+  "s4_silent_infra": {
+    "records": 400,
+    "empty_after_v1": 91,
+    "empty_after_v3": 0,
+    "records_that_would_match_a_single_empty_listing": 91,
+    "listings_with_empty_normalised_name": 0,
+    "reading": "v1 turns 91 names into the empty string; the only reason that did not become 91 false matches is that the other side happens to contain no empty name. Safety by coincidence does not survive the next source."
+  },
+  "s5_gold_dependent": {
+    "pairs": 60,
+    "against_rater_a": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 11,
+      "tn": 48,
+      "precision": 1.0,
+      "recall": 0.0833
+    },
+    "against_self_derived_gold": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "tn": 59,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "reading": "identical code, identical data: 1.000 precision against a gold set copied from itself, and a very different number against someone else's labels. A gold set is a claim, not a source of truth."
+  }
+}
