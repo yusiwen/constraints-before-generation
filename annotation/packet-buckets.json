@@ -1,0 +1,9 @@
+{
+  "note": "kept out of packet.jsonl on purpose: the bucket is the matcher's opinion",
+  "buckets": {
+    "exact": 12,
+    "internal": 15,
+    "negative": 15,
+    "token": 18
+  }
+}

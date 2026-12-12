@@ -23,6 +23,7 @@ run "gate selftest"     env -u PYTHONPATH python3 scripts/gate.py --selftest
 run "gate"              env -u PYTHONPATH python3 scripts/gate.py --quiet
 run "case data"         env -u PYTHONPATH python3 scripts/fetch-case.py --check
 run "bad samples"       env -u PYTHONPATH python3 scripts/build-bad-samples.py --check
+run "annotation packet" env -u PYTHONPATH python3 scripts/build-annotation.py --check
 # The committed runs/ artefacts are a record of one run, not a build output;
 # verify writes to tmp/ so a passing check does not dirty the tree.
 run "case run"          env -u PYTHONPATH python3 -m cbg.run --quiet --out tmp/verify-run

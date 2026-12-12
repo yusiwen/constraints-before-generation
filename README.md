@@ -56,6 +56,7 @@ scripts/build.sh            两版构建；英文版的六个覆盖项只在这�
 - **书**：26 页（前言 + 20 章 + 5 附录）全部为**提纲**，每页带 `<!-- status: outline -->` 与本章论点。字数带只在 `draft` 及以后生效。
 - **底座（批次 0 已完成）**：`data/case/` 两个公开来源的真实切片（GLEIF CC0 + OFAC 公有领域，400 条法人 / 19,635 条名单）、`bad_samples/` 30 条逐条断言的坏样本、`cbg/` 五类约束的最小实现与消融开关。
 - **第一批数字**：见 `runs/0-batch0/report.md`——无本体臂 40/40 故障被静默接纳，有本体臂 0/40，其中 24 条被拒、16 条仅标记。
+- **标注轮次（rater A 已判完）**：`annotation/` 有 60 对跨源候选对、标注手册、逐人 token 的服务端与 kappa 脚本。rater A 判完 60 条（SAME 12 / DIFFERENT 47 / UNKNOWN 1），三道闸门已在真浏览器里验过。等第二个标注人。
 
 ## 复算
 
@@ -63,5 +64,8 @@ scripts/build.sh            两版构建；英文版的六个覆盖项只在这�
 python3 scripts/case-stats.py            # 案例数据的每一个数字
 python3 scripts/build-bad-samples.py     # 重建并断言 30 条坏样本
 python3 -m cbg.run                       # 跑一遍并写 runs/0-batch0/
+
+python3 scripts/annotate-server.py --annotator raterB --port 8787   # 标注轮次
+python3 scripts/kappa.py annotation/labels-raterA.jsonl annotation/labels-raterB.jsonl
 ```
 

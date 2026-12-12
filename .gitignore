@@ -6,3 +6,5 @@ result
 *.sqlite
 __pycache__/
 *.pyc
+annotation/.private/
+annotation/.private-server.log
