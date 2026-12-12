@@ -1,0 +1,465 @@
+{
+  "gold": {
+    "positives": 239,
+    "negatives": 300,
+    "negatives_hard": 150,
+    "positives_by_alias_type": {
+      "TRADING_OR_OPERATING_NAME": 93,
+      "ALTERNATIVE_LANGUAGE_LEGAL_NAME": 99,
+      "PREVIOUS_LEGAL_NAME": 47
+    },
+    "positives_by_script": {
+      "cjk": 18,
+      "latin": 26,
+      "cyrillic": 195
+    },
+    "source": "GLEIF otherNames: the registry states these names denote the same entity",
+    "normaliser": "exact_v1 is the batch-0 baseline (drops Cyrillic, splits accented Latin); the rest use v2"
+  },
+  "negative_policy": "different registeredAs and different LEI; half share at least one token",
+  "arms": {
+    "exact_v1": {
+      "tp": 92,
+      "fp": 106,
+      "fn": 147,
+      "tn": 194,
+      "precision": 0.4646,
+      "recall": 0.3849,
+      "f1": 0.4211,
+      "false_positive_rate": 0.3533,
+      "recall_by_script": {
+        "cjk": 0.0,
+        "cyrillic": 0.4615,
+        "latin": 0.0769
+      },
+      "positives_by_script": {
+        "cjk": 18,
+        "cyrillic": 195,
+        "latin": 26
+      },
+      "misses": [
+        {
+          "left": "百思德投资有限责任公司",
+          "right": "100 SIDE INVESTMENT LIMITED LIABILITY COMPANY",
+          "script": "cjk"
+        },
+        {
+          "left": "摩根全球新兴市场混合型证券投资基金(QDII)",
+          "right": "JPMorgan Global Emerging Markets Hybrid Fund (QDII)",
+          "script": "cjk"
+        },
+        {
+          "left": "摩根全球新兴市场混合型证券投资基金(QDII)",
+          "right": "CIFM GLOBAL EMERGING MARKETS FUND",
+          "script": "cjk"
+        },
+        {
+          "left": "TAI AN TANG GROUP CO., LTD.",
+          "right": "太安堂集团有限公司",
+          "script": "cjk"
+        },
+        {
+          "left": "BEIJING ZHOUYU ENERGY TECHNOLOGY CO LTD",
+          "right": "北京洲裕能源科技有限责任公司",
+          "script": "cjk"
+        },
+        {
+          "left": "中国石油化工集团有限公司",
+          "right": "SINOPEC GROUP",
+          "script": "cjk"
+        },
+        {
+          "left": "安本思远私募基金管理（上海）有限公司",
+          "right": "安本标准海外投资基金管理（上海）有限公司",
+          "script": "cjk"
+        },
+        {
+          "left": "中信保诚人寿保险有限公司",
+          "right": "信诚人寿保险有限公司",
+          "script": "cjk"
+        }
+      ],
+      "false_positives": [
+        {
+          "left": "МЕЖДУНАРОДНАЯ КОМПАНИЯ С ОГРАНИЧЕННОЙ ОТВЕТСТВЕННОСТЬЮ «ХЛОД",
+          "right": "Общество с ограниченной ответственностью коммерческий банк \"",
+          "shared_tokens": [
+            "ограниченнои",
+            "с"
+          ]
+        },
+        {
+          "left": "ОБЩЕСТВО С ОГРАНИЧЕННОЙ ОТВЕТСТВЕННОСТЬЮ \"ЛИДЕР-КОНСАЛТИНГ\"",
+          "right": "Общество с ограниченной ответственностью \"ЭнергоХолдинг\"",
+          "shared_tokens": [
+            "ограниченнои",
+            "с"
+          ]
+        },
+        {
+          "left": "ОБЩЕСТВО С ОГРАНИЧЕННОЙ ОТВЕТСТВЕННОСТЬЮ \"ОСТИСИ - АТОН\"",
+          "right": "Общество с ограниченной ответственностью \"ТИТАН ТРЕЙД\"",
+          "shared_tokens": [
+            "ограниченнои",
+            "с"
+          ]
+        },
+        {
+          "left": "ОБЩЕСТВО С ОГРАНИЧЕННОЙ ОТВЕТСТВЕННОСТЬЮ \"АТЛАНТ\"",
+          "right": "Общество с ограниченной ответственностью \"НЕО КОРТЕКС\"",
+          "shared_tokens": [
+            "ограниченнои",
+            "с"
+          ]
+        },
+        {
+          "left": "ОБЩЕСТВО С ОГРАНИЧЕННОЙ ОТВЕТСТВЕННОСТЬЮ \"ШАРП ЭЛЕКТРОНИКС Р",
+          "right": "ОБЩЕСТВО С ОГРАНИЧЕННОЙ ОТВЕТСТВЕННОСТЬЮ \"ТТБ ИНВЕСТ ПРОДАКШ",
+          "shared_tokens": [
+            "ограниченнои",
+            "с"
+          ]
+        },
+        {
+          "left": "Публичное акционерное общество \"ИНВЕСТИЦИОННАЯ КОМПАНИЯ ИК Р",
+          "right": "Общество с ограниченной ответственностью \"Анкор Инвест\"",
+          "shared_tokens": [
+            "инвест"
+          ]
+        },
+        {
+          "left": "Общество с ограниченной ответственностью \"БКС Холдинг\"",
+          "right": "Общество с ограниченной ответственностью \"Гарден Форевер\"",
+          "shared_tokens": [
+            "ограниченнои",
+            "с"
+          ]
+        },
+        {
+          "left": "Ростовский-на-Дону акционерный коммерческий банк \"Капиталбан",
+          "right": "\"МЕЖДУНАРОДНЫЙ ИНВЕСТИЦИОННЫЙ БАНК\"",
+          "shared_tokens": [
+            "банк"
+          ]
+        }
+      ]
+    },
+    "exact": {
+      "tp": 27,
+      "fp": 0,
+      "fn": 212,
+      "tn": 300,
+      "precision": 1.0,
+      "recall": 0.113,
+      "f1": 0.203,
+      "false_positive_rate": 0.0,
+      "recall_by_script": {
+        "cjk": 0.0,
+        "cyrillic": 0.1282,
+        "latin": 0.0769
+      },
+      "positives_by_script": {
+        "cjk": 18,
+        "cyrillic": 195,
+        "latin": 26
+      },
+      "misses": [
+        {
+          "left": "百思德投资有限责任公司",
+          "right": "100 SIDE INVESTMENT LIMITED LIABILITY COMPANY",
+          "script": "cjk"
+        },
+        {
+          "left": "摩根全球新兴市场混合型证券投资基金(QDII)",
+          "right": "JPMorgan Global Emerging Markets Hybrid Fund (QDII)",
+          "script": "cjk"
+        },
+        {
+          "left": "摩根全球新兴市场混合型证券投资基金(QDII)",
+          "right": "CIFM GLOBAL EMERGING MARKETS FUND",
+          "script": "cjk"
+        },
+        {
+          "left": "TAI AN TANG GROUP CO., LTD.",
+          "right": "太安堂集团有限公司",
+          "script": "cjk"
+        },
+        {
+          "left": "BEIJING ZHOUYU ENERGY TECHNOLOGY CO LTD",
+          "right": "北京洲裕能源科技有限责任公司",
+          "script": "cjk"
+        },
+        {
+          "left": "中国石油化工集团有限公司",
+          "right": "SINOPEC GROUP",
+          "script": "cjk"
+        },
+        {
+          "left": "安本思远私募基金管理（上海）有限公司",
+          "right": "安本标准海外投资基金管理（上海）有限公司",
+          "script": "cjk"
+        },
+        {
+          "left": "中信保诚人寿保险有限公司",
+          "right": "信诚人寿保险有限公司",
+          "script": "cjk"
+        }
+      ],
+      "false_positives": []
+    },
+    "jaccard_0.9": {
+      "tp": 27,
+      "fp": 0,
+      "fn": 212,
+      "tn": 300,
+      "precision": 1.0,
+      "recall": 0.113,
+      "f1": 0.203,
+      "false_positive_rate": 0.0,
+      "recall_by_script": {
+        "cjk": 0.0,
+        "cyrillic": 0.1282,
+        "latin": 0.0769
+      },
+      "positives_by_script": {
+        "cjk": 18,
+        "cyrillic": 195,
+        "latin": 26
+      },
+      "misses": [
+        {
+          "left": "百思德投资有限责任公司",
+          "right": "100 SIDE INVESTMENT LIMITED LIABILITY COMPANY",
+          "script": "cjk"
+        },
+        {
+          "left": "摩根全球新兴市场混合型证券投资基金(QDII)",
+          "right": "JPMorgan Global Emerging Markets Hybrid Fund (QDII)",
+          "script": "cjk"
+        },
+        {
+          "left": "摩根全球新兴市场混合型证券投资基金(QDII)",
+          "right": "CIFM GLOBAL EMERGING MARKETS FUND",
+          "script": "cjk"
+        },
+        {
+          "left": "TAI AN TANG GROUP CO., LTD.",
+          "right": "太安堂集团有限公司",
+          "script": "cjk"
+        },
+        {
+          "left": "BEIJING ZHOUYU ENERGY TECHNOLOGY CO LTD",
+          "right": "北京洲裕能源科技有限责任公司",
+          "script": "cjk"
+        },
+        {
+          "left": "中国石油化工集团有限公司",
+          "right": "SINOPEC GROUP",
+          "script": "cjk"
+        },
+        {
+          "left": "安本思远私募基金管理（上海）有限公司",
+          "right": "安本标准海外投资基金管理（上海）有限公司",
+          "script": "cjk"
+        },
+        {
+          "left": "中信保诚人寿保险有限公司",
+          "right": "信诚人寿保险有限公司",
+          "script": "cjk"
+        }
+      ],
+      "false_positives": []
+    },
+    "jaccard_0.7": {
+      "tp": 33,
+      "fp": 0,
+      "fn": 206,
+      "tn": 300,
+      "precision": 1.0,
+      "recall": 0.1381,
+      "f1": 0.2426,
+      "false_positive_rate": 0.0,
+      "recall_by_script": {
+        "cjk": 0.0,
+        "cyrillic": 0.1333,
+        "latin": 0.2692
+      },
+      "positives_by_script": {
+        "cjk": 18,
+        "cyrillic": 195,
+        "latin": 26
+      },
+      "misses": [
+        {
+          "left": "百思德投资有限责任公司",
+          "right": "100 SIDE INVESTMENT LIMITED LIABILITY COMPANY",
+          "script": "cjk"
+        },
+        {
+          "left": "摩根全球新兴市场混合型证券投资基金(QDII)",
+          "right": "JPMorgan Global Emerging Markets Hybrid Fund (QDII)",
+          "script": "cjk"
+        },
+        {
+          "left": "摩根全球新兴市场混合型证券投资基金(QDII)",
+          "right": "CIFM GLOBAL EMERGING MARKETS FUND",
+          "script": "cjk"
+        },
+        {
+          "left": "TAI AN TANG GROUP CO., LTD.",
+          "right": "太安堂集团有限公司",
+          "script": "cjk"
+        },
+        {
+          "left": "BEIJING ZHOUYU ENERGY TECHNOLOGY CO LTD",
+          "right": "北京洲裕能源科技有限责任公司",
+          "script": "cjk"
+        },
+        {
+          "left": "中国石油化工集团有限公司",
+          "right": "SINOPEC GROUP",
+          "script": "cjk"
+        },
+        {
+          "left": "安本思远私募基金管理（上海）有限公司",
+          "right": "安本标准海外投资基金管理（上海）有限公司",
+          "script": "cjk"
+        },
+        {
+          "left": "中信保诚人寿保险有限公司",
+          "right": "信诚人寿保险有限公司",
+          "script": "cjk"
+        }
+      ],
+      "false_positives": []
+    },
+    "jaccard_0.5": {
+      "tp": 67,
+      "fp": 9,
+      "fn": 172,
+      "tn": 291,
+      "precision": 0.8816,
+      "recall": 0.2803,
+      "f1": 0.4254,
+      "false_positive_rate": 0.03,
+      "recall_by_script": {
+        "cjk": 0.0,
+        "cyrillic": 0.2872,
+        "latin": 0.4231
+      },
+      "positives_by_script": {
+        "cjk": 18,
+        "cyrillic": 195,
+        "latin": 26
+      },
+      "misses": [
+        {
+          "left": "百思德投资有限责任公司",
+          "right": "100 SIDE INVESTMENT LIMITED LIABILITY COMPANY",
+          "script": "cjk"
+        },
+        {
+          "left": "摩根全球新兴市场混合型证券投资基金(QDII)",
+          "right": "JPMorgan Global Emerging Markets Hybrid Fund (QDII)",
+          "script": "cjk"
+        },
+        {
+          "left": "摩根全球新兴市场混合型证券投资基金(QDII)",
+          "right": "CIFM GLOBAL EMERGING MARKETS FUND",
+          "script": "cjk"
+        },
+        {
+          "left": "TAI AN TANG GROUP CO., LTD.",
+          "right": "太安堂集团有限公司",
+          "script": "cjk"
+        },
+        {
+          "left": "BEIJING ZHOUYU ENERGY TECHNOLOGY CO LTD",
+          "right": "北京洲裕能源科技有限责任公司",
+          "script": "cjk"
+        },
+        {
+          "left": "中国石油化工集团有限公司",
+          "right": "SINOPEC GROUP",
+          "script": "cjk"
+        },
+        {
+          "left": "安本思远私募基金管理（上海）有限公司",
+          "right": "安本标准海外投资基金管理（上海）有限公司",
+          "script": "cjk"
+        },
+        {
+          "left": "中信保诚人寿保险有限公司",
+          "right": "信诚人寿保险有限公司",
+          "script": "cjk"
+        }
+      ],
+      "false_positives": [
+        {
+          "left": "МЕЖДУНАРОДНАЯ КОМПАНИЯ С ОГРАНИЧЕННОЙ ОТВЕТСТВЕННОСТЬЮ «АДОР",
+          "right": "Общество с ограниченной ответственностью \"ПродМир\"",
+          "shared_tokens": [
+            "ограниченнои",
+            "с"
+          ]
+        },
+        {
+          "left": "ОБЩЕСТВО С ОГРАНИЧЕННОЙ ОТВЕТСТВЕННОСТЬЮ \"КИТ\"",
+          "right": "Общество с ограниченной ответственностью \"ЭнергоХолдинг\"",
+          "shared_tokens": [
+            "ограниченнои",
+            "с"
+          ]
+        },
+        {
+          "left": "ОБЩЕСТВО С ОГРАНИЧЕННОЙ ОТВЕТСТВЕННОСТЬЮ \"НОРД\"",
+          "right": "Общество с ограниченной ответственностью \"ПродМир\"",
+          "shared_tokens": [
+            "ограниченнои",
+            "с"
+          ]
+        },
+        {
+          "left": "МЕЖДУНАРОДНАЯ КОМПАНИЯ С ОГРАНИЧЕННОЙ ОТВЕТСТВЕННОСТЬЮ «АДОР",
+          "right": "ОБЩЕСТВО С ОГРАНИЧЕННОЙ ОТВЕТСТВЕННОСТЬЮ \"ЭНЕРГОМАШ\"",
+          "shared_tokens": [
+            "ограниченнои",
+            "с"
+          ]
+        },
+        {
+          "left": "ОБЩЕСТВО С ОГРАНИЧЕННОЙ ОТВЕТСТВЕННОСТЬЮ \"ЯРРЕНИНВЕСТ",
+          "right": "Общество с ограниченной ответственностью \"Лорикар\"",
+          "shared_tokens": [
+            "ограниченнои",
+            "с"
+          ]
+        },
+        {
+          "left": "ОБЩЕСТВО С ОГРАНИЧЕННОЙ ОТВЕТСТВЕННОСТЬЮ \"НОРД\"",
+          "right": "ОБЩЕСТВО С ОГРАНИЧЕННОЙ ОТВЕТСТВЕННОСТЬЮ \"ГРАНДИНЖИНИРИНГ\"",
+          "shared_tokens": [
+            "ограниченнои",
+            "с"
+          ]
+        },
+        {
+          "left": "МЕЖДУНАРОДНАЯ КОМПАНИЯ С ОГРАНИЧЕННОЙ ОТВЕТСТВЕННОСТЬЮ «АДОР",
+          "right": "Общество с ограниченной ответственностью \"Лорикар\"",
+          "shared_tokens": [
+            "ограниченнои",
+            "с"
+          ]
+        },
+        {
+          "left": "ОБЩЕСТВО С ОГРАНИЧЕННОЙ ОТВЕТСТВЕННОСТЬЮ \"АТЛАНТ\"",
+          "right": "Общество с ограниченной ответственностью \"ФОРПОСТ\"",
+          "shared_tokens": [
+            "ограниченнои",
+            "с"
+          ]
+        }
+      ]
+    }
+  }
+}
