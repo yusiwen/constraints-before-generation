@@ -1,0 +1,60 @@
+{
+  "samples": 30,
+  "by_attribution": {
+    "data": 7,
+    "ontology": 17,
+    "implementation": 6,
+    "model": 0
+  },
+  "by_class": {
+    "baseline_bug": 6,
+    "constraint_coverage": 3,
+    "cross_source_match": 8,
+    "level_confusion": 6,
+    "real_data_defect": 7
+  },
+  "chapter_spread": {
+    "data": {
+      "1": 5,
+      "8": 1,
+      "12": 2,
+      "14": 1,
+      "16": 1,
+      "17": 4
+    },
+    "implementation": {
+      "1": 1,
+      "2": 1,
+      "6": 1,
+      "8": 2,
+      "12": 4,
+      "16": 2,
+      "17": 1
+    },
+    "ontology": {
+      "1": 8,
+      "2": 2,
+      "3": 1,
+      "8": 14,
+      "9": 1,
+      "12": 1,
+      "13": 1,
+      "14": 1,
+      "16": 4,
+      "17": 1
+    }
+  },
+  "rubric": {
+    "data": "the record is like this in the source; handling it as an error would damage legal records. The system was right or the data cannot be right.",
+    "ontology": "the contract does not represent a distinction the case needs (alias kind, fund level, name period, verification level).",
+    "implementation": "the contract is right and the code does not honour it: normaliser, checksum, cardinality, flag handling.",
+    "model": "an LLM stage produced an output the contract cannot constrain or verify. Requires a measured model stage to attribute anything here."
+  },
+  "metric_definitions": {
+    "violation_rate": "violations / records, split by severity. Refusals are a different number and must never be merged into it.",
+    "extraction_accuracy": "correct fields / extracted fields, against a labelled sample. Not measured this round: there is no model stage, and counting structural JSON parsing as extraction would inflate it.",
+    "alignment_accuracy": "precision/recall on a stated gold set. Measured on 239 registry-stated alias pairs; cross-source alignment is not measurable here.",
+    "refusal_rate": "refusals / requests, always paired with 'should have refused but did not', because either number alone can be gamed."
+  },
+  "model_stage_present": false
+}
