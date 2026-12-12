@@ -1,0 +1,217 @@
+{
+  "arm": "with_ontology",
+  "source": {
+    "case": "supplier master data + sanctions listing",
+    "gleifGoldenCopyPublishDate": [
+      "2026-12-12T00:00:00Z"
+    ],
+    "fetchedAt": "2026-12-12T10:35:41Z",
+    "sources": {
+      "gleif": {
+        "url": "https://api.gleif.org/api/v1/lei-records",
+        "license": "CC0 1.0",
+        "licenseSource": "https://www.gleif.org/en/meta/lei-data-terms-of-use (II.3)",
+        "note": "LEI reference data; accessed through the documented Access Service only"
+      },
+      "ofac": {
+        "url": "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.CSV",
+        "license": "public domain (US government work)",
+        "note": "SDN list; names only, no addresses, no identifiers"
+      }
+    },
+    "fieldsDropped": [
+      "BIC/MIC/OCID/QCC/GEM/permid/openSupplyHub/spglobal cross-reference ids",
+      "transliteratedOtherNames",
+      "otherAddresses, eventGroups, successorEntity",
+      "OFAC address/country/date columns (the case matches names only)"
+    ],
+    "knownDefects": [
+      "OFAC has no LEI or registration number, so cross-source matching is name-only",
+      "GLEIF does not guarantee one LEI per legal entity",
+      "registration.status LAPSED coexists with entity.status ACTIVE in the slice",
+      "no sanctions/adverse-media field exists in GLEIF; the two sources must be joined by name"
+    ],
+    "files": {
+      "lei.jsonl": {
+        "sha256": "34df1255b9f1fd1beae3818f49a1e684fc9c82862899814bc56908c0d2dcdb63",
+        "rows": 400,
+        "source": "https://api.gleif.org/api/v1/lei-records?page%5Bsize%5D=100&page%5Bnumber%5D=1&filter%5Bentity.status%5D=ACTIVE&filter%5Bentity.legalAddress.country%5D=CN|DE|GB|RU&sort=lei",
+        "license": "CC0 1.0"
+      },
+      "sdn.jsonl": {
+        "sha256": "ad605b2f3518272432ab61e6dd55ff9340cb25f6ec93d0ff0722adc38e7306f3",
+        "rows": 19635,
+        "source": "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.CSV",
+        "license": "US Government work, public domain"
+      }
+    }
+  },
+  "run": {
+    "use_ontology": true,
+    "policy": {
+      "on_error": "refuse",
+      "on_warn": "mark_uncertain"
+    },
+    "records": 400,
+    "admitted": 228,
+    "admitted_uncertain": 172,
+    "refused": 0,
+    "dropped": 0,
+    "violations": 172,
+    "violations_by_constraint": {
+      "C5": 172
+    },
+    "violations_by_kind": {
+      "cross-field": 172
+    },
+    "listing_matches_visible": 12,
+    "elapsed_s": 0.004,
+    "ms_per_record_median": 0.009,
+    "ms_per_record_p95": 0.018,
+    "share_silently_admitted": 0.57
+  },
+  "ablation": {
+    "seed": 20261212,
+    "faults_per_kind": 8,
+    "arms": {
+      "without_ontology": {
+        "faults": 40,
+        "silently_admitted": 40,
+        "refused_or_dropped": 0,
+        "flagged": 0,
+        "per_kind": {
+          "cardinality": {
+            "silent": 8,
+            "refused": 0,
+            "flagged": 0,
+            "n": 8
+          },
+          "cross-field": {
+            "silent": 8,
+            "refused": 0,
+            "flagged": 0,
+            "n": 8
+          },
+          "range": {
+            "silent": 8,
+            "refused": 0,
+            "flagged": 0,
+            "n": 8
+          },
+          "temporal": {
+            "silent": 8,
+            "refused": 0,
+            "flagged": 0,
+            "n": 8
+          },
+          "type": {
+            "silent": 8,
+            "refused": 0,
+            "flagged": 0,
+            "n": 8
+          }
+        },
+        "on_real_data": {
+          "use_ontology": false,
+          "policy": {
+            "on_error": "refuse",
+            "on_warn": "mark_uncertain"
+          },
+          "records": 400,
+          "admitted": 400,
+          "admitted_uncertain": 0,
+          "refused": 0,
+          "dropped": 0,
+          "violations": 0,
+          "violations_by_constraint": {},
+          "violations_by_kind": {},
+          "listing_matches_visible": 12,
+          "elapsed_s": 0.002,
+          "ms_per_record_median": 0.003,
+          "ms_per_record_p95": 0.008,
+          "share_silently_admitted": 1.0
+        }
+      },
+      "with_ontology": {
+        "faults": 40,
+        "silently_admitted": 0,
+        "refused_or_dropped": 24,
+        "flagged": 16,
+        "per_kind": {
+          "cardinality": {
+            "silent": 0,
+            "refused": 8,
+            "flagged": 0,
+            "n": 8
+          },
+          "cross-field": {
+            "silent": 0,
+            "refused": 0,
+            "flagged": 8,
+            "n": 8
+          },
+          "range": {
+            "silent": 0,
+            "refused": 8,
+            "flagged": 0,
+            "n": 8
+          },
+          "temporal": {
+            "silent": 0,
+            "refused": 0,
+            "flagged": 8,
+            "n": 8
+          },
+          "type": {
+            "silent": 0,
+            "refused": 8,
+            "flagged": 0,
+            "n": 8
+          }
+        },
+        "on_real_data": {
+          "use_ontology": true,
+          "policy": {
+            "on_error": "refuse",
+            "on_warn": "mark_uncertain"
+          },
+          "records": 400,
+          "admitted": 228,
+          "admitted_uncertain": 172,
+          "refused": 0,
+          "dropped": 0,
+          "violations": 172,
+          "violations_by_constraint": {
+            "C5": 172
+          },
+          "violations_by_kind": {
+            "cross-field": 172
+          },
+          "listing_matches_visible": 12,
+          "elapsed_s": 0.003,
+          "ms_per_record_median": 0.006,
+          "ms_per_record_p95": 0.011,
+          "share_silently_admitted": 0.57
+        }
+      }
+    },
+    "faults_no_constraint_noticed": 0,
+    "real_violations": {
+      "records": 400,
+      "violations": 172,
+      "by_constraint": {
+        "C5": 172
+      },
+      "by_kind": {
+        "cross-field": 172
+      },
+      "examples": {
+        "C5": {
+          "lei": "2138003KKUDFEUMQUR07",
+          "detail": "entity ACTIVE but registration LAPSED",
+          "field": "registrationStatus"
+        }
+      }
+    }
+  }
+}

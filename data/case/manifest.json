@@ -1,0 +1,46 @@
+{
+  "case": "supplier master data + sanctions listing",
+  "gleifGoldenCopyPublishDate": [
+    "2026-12-12T00:00:00Z"
+  ],
+  "fetchedAt": "2026-12-12T10:35:41Z",
+  "sources": {
+    "gleif": {
+      "url": "https://api.gleif.org/api/v1/lei-records",
+      "license": "CC0 1.0",
+      "licenseSource": "https://www.gleif.org/en/meta/lei-data-terms-of-use (II.3)",
+      "note": "LEI reference data; accessed through the documented Access Service only"
+    },
+    "ofac": {
+      "url": "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.CSV",
+      "license": "public domain (US government work)",
+      "note": "SDN list; names only, no addresses, no identifiers"
+    }
+  },
+  "fieldsDropped": [
+    "BIC/MIC/OCID/QCC/GEM/permid/openSupplyHub/spglobal cross-reference ids",
+    "transliteratedOtherNames",
+    "otherAddresses, eventGroups, successorEntity",
+    "OFAC address/country/date columns (the case matches names only)"
+  ],
+  "knownDefects": [
+    "OFAC has no LEI or registration number, so cross-source matching is name-only",
+    "GLEIF does not guarantee one LEI per legal entity",
+    "registration.status LAPSED coexists with entity.status ACTIVE in the slice",
+    "no sanctions/adverse-media field exists in GLEIF; the two sources must be joined by name"
+  ],
+  "files": {
+    "lei.jsonl": {
+      "sha256": "34df1255b9f1fd1beae3818f49a1e684fc9c82862899814bc56908c0d2dcdb63",
+      "rows": 400,
+      "source": "https://api.gleif.org/api/v1/lei-records?page%5Bsize%5D=100&page%5Bnumber%5D=1&filter%5Bentity.status%5D=ACTIVE&filter%5Bentity.legalAddress.country%5D=CN|DE|GB|RU&sort=lei",
+      "license": "CC0 1.0"
+    },
+    "sdn.jsonl": {
+      "sha256": "ad605b2f3518272432ab61e6dd55ff9340cb25f6ec93d0ff0722adc38e7306f3",
+      "rows": 19635,
+      "source": "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.CSV",
+      "license": "US Government work, public domain"
+    }
+  }
+}

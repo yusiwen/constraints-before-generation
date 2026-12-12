@@ -3,3 +3,6 @@ tmp/
 result
 .direnv
 .DS_Store
+*.sqlite
+__pycache__/
+*.pyc

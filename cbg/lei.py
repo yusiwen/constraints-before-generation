@@ -1,0 +1,47 @@
+"""LEI and name handling.
+
+The LEI check digits are ISO 17442 mod-97-10: letters map to 10..35, the whole
+string is followed by "00", and the result modulo 97 must be 1. This is the one
+constraint in the book that a regex cannot express and a validator can, which is
+why it opens the constraint chapter.
+"""
+
+from __future__ import annotations
+
+import re
+import unicodedata
+
+LEI_SHAPE = re.compile(r"^[A-Z0-9]{20}$")
+
+
+def lei_checksum_ok(lei: str) -> bool:
+    """ISO 17442 mod-97-10: letters become 10..35, the whole 20-character string
+    must be congruent to 1 modulo 97.
+
+    Note what is *not* here: the IBAN-style rotation (move the first four
+    characters to the end). That is the version most people reach for, and it
+    rejects every valid LEI - the batch-0 run refused 400 of 400 records on it,
+    which is indistinguishable from "the data is all bad". The check that looks
+    stricter is the one that is wrong.
+    """
+    if not isinstance(lei, str) or not LEI_SHAPE.match(lei):
+        return False
+    digits = "".join(str(ord(c) - 55) if c.isalpha() else c for c in lei)
+    return int(digits) % 97 == 1
+
+
+def normalize_name(name: str) -> str:
+    """Deliberately naive: NFKC, casefold, strip punctuation and legal suffixes.
+
+    Naive on purpose. Chapter 8 shows this function is where level confusion
+    starts: "Fidelity Advisor Series I - X Fund" and "Fidelity Advisor Leveraged
+    Company Stock Fund" normalise to different strings although one is the
+    umbrella and the other the sub-fund, while "ACME CO., LTD." and
+    "Acme Co Ltd" normalise to the same string although they may be two
+    different companies in two jurisdictions.
+    """
+    s = unicodedata.normalize("NFKC", name).casefold()
+    s = s.replace("&", " and ")
+    s = re.sub(r"[^0-9a-z\u4e00-\u9fff]+", " ", s)
+    s = re.sub(r"\b(co|company|corp|corporation|inc|incorporated|ltd|limited|llc|plc|gmbh|ag|sa|nv|bv|oy|ab|as|spa|srl|kk|pte|pty|holdings?)\b", " ", s)
+    return re.sub(r"\s+", " ", s).strip()
