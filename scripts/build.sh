@@ -29,15 +29,40 @@ MDBOOK_OUTPUT__HTML__SITE_URL="$BASE/en/" \
 cat > book/index.html <<'HTML'
 <!DOCTYPE html>
 <meta charset="utf-8">
-<title>Constraints Before Generation</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<body style="font-family:system-ui,sans-serif;padding:3rem;line-height:1.8">
+<title>约束先于生成 · Constraints Before Generation</title>
+<style>
+  body { font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans CJK SC", sans-serif;
+         max-width: 46rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; line-height: 1.75; }
+  h1 { font-size: 1.9rem; margin: 0 0 .25rem; }
+  .sub { color: #666; margin: 0 0 2rem; }
+  ul.editions { list-style: none; padding: 0; font-size: 1.15rem; }
+  ul.editions li { margin: .4rem 0; }
+  footer { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid #ddd;
+           font-size: .875rem; color: #555; }
+  code { background: #f4f4f4; padding: .1rem .3rem; border-radius: 3px; }
+</style>
+<body>
 <h1>约束先于生成</h1>
-<p>Constraints Before Generation</p>
-<ul>
+<p class="sub">大模型应用中的本体、校验与退出条件<br>
+<em>Constraints Before Generation: Ontologies, Verification, and Exit Criteria for LLM Systems</em></p>
+
+<p>本体在 LLM 应用里是契约层，不是知识源。推论：本体的价值只能在任务评估里被证明；没有评估的本体是负债。</p>
+
+<ul class="editions">
   <li><a href="zh/">中文版</a></li>
   <li><a href="en/">English edition</a></li>
 </ul>
+
+<footer>
+<p>书里的每个数字都能用仓库里的命令复算；正文贴出的代码由门禁对着模块逐字节校验。<br>
+Every number is recomputable from the repository, and every pasted code block is checked against the module it came from.</p>
+<p>正文 <a href="https://github.com/yusiwen/constraints-before-generation">CC BY-NC-SA 4.0</a>；
+配套代码 <a href="https://github.com/yusiwen/constraints-before-generation/blob/main/LICENSE">Apache-2.0</a>；
+案例数据另计（GLEIF CC0 1.0、OFAC 美国政府作品），见附录 D。<br>
+Prose CC BY-NC-SA 4.0 · code Apache-2.0 · data under neither (GLEIF CC0 1.0, OFAC as a work of the U.S. government).</p>
+<p><a href="https://github.com/yusiwen/constraints-before-generation">源码与问题追踪 / source and issues</a></p>
+</footer>
 </body>
 HTML
 

@@ -44,6 +44,7 @@ assert "test -f book/zh/index.html && test -f book/en/index.html" "both editions
 assert "grep -q 'theme/lang' book/zh/01-anatomy-of-a-failure/index.html" "zh page loads the switcher"
 assert "grep -q 'theme/lang' book/en/01-anatomy-of-a-failure/index.html" "en page loads the switcher"
 assert "grep -q '"zh"' theme/lang.js && grep -q '"en"' theme/lang.js" "switcher knows both languages"
+assert "grep -q 'CC BY-NC-SA' book/index.html && grep -q 'Apache-2.0' book/index.html" "landing page states both licences"
 assert "diff <(ls book/zh/*/index.html | wc -l) <(ls book/en/*/index.html | wc -l)" "same page count in both builds"
 
 echo
