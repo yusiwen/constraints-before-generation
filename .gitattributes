@@ -1,0 +1,5 @@
+# OFAC's exports are CRLF and their sha256 is recorded in data/case/manifest.json.
+# Any end-of-line conversion makes every fresh clone fail the hash check, so these
+# files are stored byte-for-byte.
+data/case/*.csv -text
+data/case/*.jsonl -text

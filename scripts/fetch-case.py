@@ -52,6 +52,10 @@ OFAC_CSV = "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/e
 # alone, "is this the same company" is unanswerable for most pairs, and a gold set
 # built on names alone would only measure the matcher against itself.
 OFAC_ADD = "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/ADD.CSV"
+# The alternate-identity file is what the annotation packet pairs on: an entity that
+# is listed under a second spelling is the only place a public source states "these
+# two names are one organisation". Kept as the verbatim export.
+OFAC_ALT = "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/ALT.CSV"
 
 UA = "cbg-book/0.1 (book research; contact: repository owner)"
 
@@ -166,6 +170,23 @@ def fetch_ofac() -> list[dict]:
     return out
 
 
+def write_alt() -> dict:
+    """ALT.CSV verbatim, plus the count. The packet builder parses it itself; this
+    side only guarantees the bytes are the ones the manifest names."""
+    raw = get(OFAC_ALT)
+    path = OUT / "alt.csv"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(raw)
+    rows = sum(1 for _ in csv.reader(io.StringIO(raw.decode("utf-8", "replace"))))
+    return {
+        "sha256": sha256(raw),
+        "rows": rows,
+        "source": OFAC_ALT,
+        "license": "US Government work, public domain",
+        "note": "alternate identities (entNum, altNum, type, name); consumed by build-annotation.py",
+    }
+
+
 def write_jsonl(path: Path, rows: list[dict]) -> str:
     body = "".join(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n" for r in rows)
     data = body.encode("utf-8")
@@ -177,6 +198,11 @@ def write_jsonl(path: Path, rows: list[dict]) -> str:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true", help="verify committed files against the manifest")
+    ap.add_argument(
+        "--alt-only",
+        action="store_true",
+        help="refresh only data/case/alt.csv and its manifest entry, leaving the sampled slices untouched",
+    )
     args = ap.parse_args()
 
     manifest_path = OUT / "manifest.json"
@@ -198,6 +224,19 @@ def main() -> int:
                 bad += 1
         print("fetch-case --check: ok" if not bad else f"fetch-case --check: {bad} problem(s)")
         return 0 if not bad else 1
+
+    if args.alt_only:
+        # Re-fetching GLEIF would move the sample under the chapters' feet; the
+        # alternate-identity file is the one artefact that can be refreshed alone.
+        if not manifest_path.is_file():
+            print("fetch-case: data/case/manifest.json is missing; run a full fetch first")
+            return 1
+        man = json.loads(manifest_path.read_text(encoding="utf-8"))
+        meta = write_alt()
+        man["files"]["alt.csv"] = meta
+        manifest_path.write_text(json.dumps(man, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        print(f"alt.csv    {meta['rows']} rows (manifest updated, sampled slices untouched)")
+        return 0
 
     lei, publish = fetch_gleif()
     sdn = fetch_ofac()

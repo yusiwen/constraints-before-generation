@@ -46,6 +46,13 @@
       "rows": 19635,
       "source": "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.CSV + https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/ADD.CSV",
       "license": "US Government work, public domain"
+    },
+    "alt.csv": {
+      "sha256": "3403eb8de4b8e0d1918925252483a036666594c95b37494d778670b1851264b2",
+      "rows": 20233,
+      "source": "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/ALT.CSV",
+      "license": "US Government work, public domain",
+      "note": "alternate identities (entNum, altNum, type, name); consumed by build-annotation.py"
     }
   }
 }

@@ -25,6 +25,7 @@ from __future__ import annotations
 import argparse
 import collections
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -36,7 +37,9 @@ from cbg import extract  # noqa: E402
 from cbg.lei import normalize_name  # noqa: E402
 
 OUT = ROOT / "annotation"
-OFAC_ALT = Path("ROOT / "data" / "case" / "alt.csv"")
+# Repo-relative, fetched by scripts/fetch-case.py --alt-only. Any absolute path here
+# would make the packet depend on one machine's cache directory.
+OFAC_ALT = Path(os.environ.get("CBG_ALT_CSV", ROOT / "data" / "case" / "alt.csv"))
 SEED_ROTATION = 3  # any fixed constant; the draw must be reproducible, not random-feeling
 
 PER_BUCKET = {"exact": 15, "token": 15, "internal": 15, "negative": 15}
@@ -60,7 +63,11 @@ def load_alt() -> dict[str, list[str]]:
     addresses), so a pair cannot be decided by information the matcher lacks."""
     out: dict[str, list[str]] = collections.defaultdict(list)
     if not OFAC_ALT.is_file():
-        return out
+        raise SystemExit(
+            f"build-annotation: {OFAC_ALT} is missing.\n"
+            "  the packet pairs GLEIF aliases against OFAC alternate identities, which lives\n"
+            "  in ALT.CSV. Fetch it with:  python3 scripts/fetch-case.py --alt-only"
+        )
     import csv
 
     for row in csv.reader(OFAC_ALT.open(encoding="utf-8", errors="replace")):
