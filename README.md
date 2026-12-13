@@ -5,10 +5,10 @@
 
 一本双语书，一个仓库。中文版是源，英文版是改写而不是译文；两棵树共用同一份图、同一个门禁、同一套术语。
 
-- 中文版：https://yusiwen.github.io/constraints-before-generation/zh/
-- English edition: https://yusiwen.github.io/constraints-before-generation/en/
+- 中文版：https://yusiwen.cn/constraints-before-generation/zh/
+- English edition: https://yusiwen.cn/constraints-before-generation/en/
 
-站点由 `.github/workflows/pages.yml` 在每次 push 时构建：它跑的就是 `scripts/verify.sh`，所以线上那棵树与通过门禁的那棵树是同一棵。
+站点的根是语言选择页，两版分别在 `/zh/` 与 `/en/`。构建由 `.github/workflows/pages.yml` 在每次 push 时执行：它跑的就是 `scripts/verify.sh`，所以线上那棵树与通过门禁的那棵树是同一棵。
 
 ## 这本书主张什么
 
