@@ -69,3 +69,16 @@ python3 scripts/annotate-server.py --annotator raterB --port 8787   # 标注轮�
 python3 scripts/kappa.py annotation/labels-raterA.jsonl annotation/labels-raterB.jsonl
 ```
 
+## 许可
+
+代码与正文分开授权，按路径划，不按约定：
+
+| 内容 | 路径 | 许可 |
+|---|---|---|
+| 代码 | `cbg/`、`scripts/` | Apache-2.0（`LICENSE`） |
+| 正文、图、主题 | `src/`、`figures/`、`theme/` | CC BY-NC-SA 4.0（`LICENSE-BOOK`） |
+| 案例数据 | `data/case/` | 不在此二者之内——GLEIF 为 CC0 1.0，OFAC 为美国政府作品 |
+
+这个不对称是有意的：正文可以读、可以引、可以翻译、可以拿去讲课，但不能拿去卖；里面的代码可以直接进商业系统。
+
+安装是可选的。`pyproject.toml` 只是为了 `pip install -e .` 能给一个 `cbg-run` 命令；六条复算命令都不需要安装。

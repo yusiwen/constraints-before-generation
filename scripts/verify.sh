@@ -32,6 +32,7 @@ run "chapter 12 policy"  env -u PYTHONPATH python3 -m cbg.degradation --quiet --
 run "chapter 17 attrib"  env -u PYTHONPATH python3 -m cbg.attribution --quiet --out tmp/verify-ch17
 run "chapter 19 anti"    env -u PYTHONPATH python3 -m cbg.antipatterns --quiet --out tmp/verify-ch19
 run "pasted code"        python3 scripts/check-pasted-code.py --quiet
+run "licences"           python3 scripts/check-licences.py --quiet
 run "build"             bash scripts/build.sh
 
 echo

@@ -82,6 +82,10 @@ Each chapter's hands-on exercise names a file: chapter 1 changes the normaliser 
 
 Then run `bash scripts/verify.sh`. It walks the assertions, the word bands, the code-block equality and both builds, and when something breaks it tells you which class: `structure`, `code`, `length` or `terms`.
 
+## It can also be installed, but it does not need to be
+
+`pyproject.toml` declares no runtime dependencies, so `pip install -e .` buys you exactly one thing: a `cbg-run` command. The six commands above work as `python3 -m cbg.xxx`, and on a machine where installing is impossible (offline, locked down) the book loses nothing.
+
 ## The pasted code is checked, not copied
 
 Each of six chapters quotes one key function in full (chapter 1's `normalize_name`, chapter 8's `normalize_v3`, chapter 12's `decide`, chapter 16's `build_faults`, chapter 17's `load_samples`, chapter 19's `s4_silent_infra`). They are not copied in by hand: every block carries a locator above it, of the form

@@ -8,3 +8,8 @@ __pycache__/
 *.pyc
 annotation/.private/
 annotation/.private-server.log
+*.egg-info/
+dist/
+build/
+.venv/
+.ruff_cache/

@@ -82,6 +82,10 @@ env -u PYTHONPATH python3 -m cbg.run --out runs/0-batch0
 
 改完跑 `bash scripts/verify.sh`。它会把断言、字数带宽、代码块一致性与两版构建全部过一遍——写坏了哪一条，它直接告诉你是哪一类：`structure` / `code` / `length` / `terms`。
 
+## 也可以装成包，但不是必须
+
+`pyproject.toml` 里没有任何运行时依赖，`pip install -e .` 只会多给你一个 `cbg-run` 命令与一条 `runs/0-batch0` 的入口。六条复算命令用 `python3 -m cbg.xxx` 就够了；如果你的机器上装不了包（离线、受限），这本书一行都不缺。
+
 ## 正文里贴的代码是被校验过的
 
 六章正文里各贴了一个关键函数的全文（第 1 章的 `normalize_name`、第 8 章的 `normalize_v3`、第 12 章的 `decide`、第 16 章的 `build_faults`、第 17 章的 `load_samples`、第 19 章的 `s4_silent_infra`）。它们不是抄进去的：每个代码块上方有一个定位标记，形如

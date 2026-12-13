@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cbg"
+version = "0.1.0"
+description = "Companion code to Constraints Before Generation: five constraint classes, degradation policies, entity-resolution arms, attribution and antipattern reproductions"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+authors = [{ name = "Siwen Yu", email = "yusiwen@users.noreply.github.com" }]
+keywords = ["ontology", "validation", "llm", "entity-resolution", "evaluation"]
+classifiers = [
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Operating System :: OS Independent",
+]
+
+# No runtime dependencies. This is a constraint, not an oversight: the book argues
+# that a claim you cannot recompute is a claim you cannot check, and a reader who
+# has to resolve a dependency tree before the first chapter is a reader who stops.
+dependencies = []
+
+[project.scripts]
+cbg-run = "cbg.run:main"
+
+[tool.setuptools]
+packages = ["cbg"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
