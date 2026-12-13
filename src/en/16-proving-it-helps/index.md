@@ -44,9 +44,11 @@ A real control has one requirement: **everything except the removed component is
 
 The apparatus was built in chapter 1; here both arms are run:
 
+(Environment and expected numbers: appendix F.)
+
 ```bash
-env -u PYTHONPATH python3 -m cbg.run --out runs/0-batch0
-env -u PYTHONPATH python3 -m cbg.run --out runs/0-batch0-wo --without-ontology
+python3 -m cbg.run --out runs/0-batch0
+python3 -m cbg.run --out runs/0-batch0-wo --without-ontology
 ```
 
 Five fault kinds, eight each, every one produced by a single explicit mutation:

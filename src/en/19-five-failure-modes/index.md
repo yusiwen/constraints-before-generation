@@ -12,8 +12,10 @@ Eighteen chapters have argued how to build the layer and how to prove it helps. 
 
 It needs its own chapter because this method's failures are quiet. A mis-written constraint still runs. A constraint written too wide makes the report look better. An unjudgeable gold set still produces a number. All five shapes below actually occurred inside this book's apparatus, each reproduces in one command, and each looked entirely normal at the time.
 
+(Environment and expected numbers: appendix F.)
+
 ```bash
-env -u PYTHONPATH python3 -m cbg.antipatterns --out runs/19-antipatterns
+python3 -m cbg.antipatterns --out runs/19-antipatterns
 ```
 
 Each section follows the same structure: **shape → minimal reproduction (real numbers) → early signal → exit plan.** The signal and the exit matter more than the shape: you will read the shape once, and the signal is what saves you later.

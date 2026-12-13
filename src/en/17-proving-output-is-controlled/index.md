@@ -14,8 +14,10 @@ One number is not enough, and four numbers are not enough either — each must c
 
 All of the numbers come from one command:
 
+(Environment and expected numbers: appendix F.)
+
 ```bash
-env -u PYTHONPATH python3 -m cbg.attribution --out runs/17-attribution
+python3 -m cbg.attribution --out runs/17-attribution
 ```
 
 ## Four metrics, each with its denominator

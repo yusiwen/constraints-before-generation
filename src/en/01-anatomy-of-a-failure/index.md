@@ -76,8 +76,10 @@ Enough abstraction. This section gives a minimal experiment you can run and reco
 
 The apparatus is small: 400 registration records, 19,635 sanctions entries, five constraints (type, cardinality, range, temporal, cross-field), and two arms — one with the constraints, one without. Then 40 faults are injected, each corresponding to a way real data breaks, split evenly across five kinds.
 
+(Environment, data provenance and the numbers that prove you ran it: appendix F.)
+
 ```bash
-env -u PYTHONPATH python3 -m cbg.run --out runs/0-batch0
+python3 -m cbg.run --out runs/0-batch0
 ```
 
 | arm | faults | silently admitted | refused | flagged |

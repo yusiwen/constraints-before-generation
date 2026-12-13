@@ -30,3 +30,4 @@
 [附录 C 评测表与归因表模板](appendix-c-eval-templates/index.md)
 [附录 D 案例数据集与许可](appendix-d-dataset/index.md)
 [附录 E 标准与工具清单](appendix-e-standards/index.md)
+[附录 F 怎么跑这本书的代码](appendix-f-running-the-code/index.md)

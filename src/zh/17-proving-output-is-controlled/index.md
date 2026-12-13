@@ -14,8 +14,10 @@
 
 这一章的数字全部来自一条命令：
 
+（环境与对照数字见附录 F。）
+
 ```bash
-env -u PYTHONPATH python3 -m cbg.attribution --out runs/17-attribution
+python3 -m cbg.attribution --out runs/17-attribution
 ```
 
 ## 四个指标，各自的分母

@@ -96,8 +96,10 @@ Where our five land: C1, C2 and C3 push down completely to DDL (`CHECK` regex, `
 
 This is the chapter's central measurement: same records, only the policy changes.
 
+(Environment and expected numbers: appendix F.)
+
 ```bash
-env -u PYTHONPATH python3 -m cbg.degradation --out runs/12-degradation
+python3 -m cbg.degradation --out runs/12-degradation
 ```
 
 First the 40 injected faults — 24 error-level, 16 warn-level — with the warn path fixed at `mark_uncertain`:

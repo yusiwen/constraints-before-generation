@@ -22,8 +22,10 @@ GLEIF states which names denote the same entity: `PREVIOUS_LEGAL_NAME`, `ALTERNA
 
 Negatives come from "different registration number and different LEI", which in this slice means different entities: 300 pairs, **150 of them sharing at least one token**. Hard negatives are not optional — build a negative set from names that obviously differ and every matcher scores perfectly.
 
+(Environment and expected numbers: appendix F.)
+
 ```bash
-env -u PYTHONPATH python3 -m cbg.entity_eval --out runs/8-entity-resolution
+python3 -m cbg.entity_eval --out runs/8-entity-resolution
 ```
 
 ## Three generations of normalisation, each forced by the last one's bug

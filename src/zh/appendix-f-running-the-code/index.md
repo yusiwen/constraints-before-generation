@@ -1,0 +1,89 @@
+<!-- status: draft -->
+
+# 附录 F　怎么跑这本书的代码
+
+> **论点**：书里的每个数字都能用一条命令复算，读者不该为了跑一个函数去装十个包。
+>
+> **本附录交付**：一套环境说明、一张命令对照表、一份「跑对了没有」的数字清单
+
+## 你不需要装任何东西
+
+全部代码只依赖 Python 标准库，Python 3.11 以上即可（本机实测 3.14.9）。没有 numpy、没有 pandas、没有 ORM、没有模型客户端。这不是洁癖，是为了让「复算」这件事的门槛低到任何人十分钟内能做完。
+
+唯一的外部依赖是数据，而数据已经在仓库里。
+
+## 目录地图
+
+| 路径 | 里面是什么 |
+|---|---|
+| `cbg/` | 可运行的包：约束、策略、消融、匹配评测、降级矩阵、归因、反例复现 |
+| `scripts/` | 数据抓取、坏样本构建、标注服务、门禁与校验脚本 |
+| `data/case/` | 案例切片：`lei.jsonl`（400 条）、`sdn.jsonl`（19,635 条）、`manifest.json` |
+| `bad_samples/` | 30 条坏样本，每条带诊断、证据与断言 |
+| `runs/` | 每章的实测产物：`metrics.json` 与 `report.md` |
+| `src/zh/`、`src/en/` | 书稿正文，一章一个目录 |
+| `annotation/` | 人工标注轮的候选对与手册（备好未执行） |
+
+## 六条命令，对应六章
+
+| 章 | 命令 | 产物 |
+|---|---|---|
+| 1 | `python3 -m cbg.run --out runs/0-batch0` | 准入/标记/拒绝分布与消融表 |
+| 8 | `python3 -m cbg.entity_eval --out runs/8-entity-resolution` | 239 正例 / 300 负例的四条判据 |
+| 12 | `python3 -m cbg.degradation --out runs/12-degradation` | 四种降级策略的代价矩阵 |
+| 16 | `python3 -m cbg.run --out runs/0-batch0-wo --without-ontology` | 摘掉约束的那条臂 |
+| 17 | `python3 -m cbg.attribution --out runs/17-attribution` | 30 条坏样本的归因分布 |
+| 19 | `python3 -m cbg.antipatterns --out runs/19-antipatterns` | 五个反例的复现数字 |
+
+一条命令跑完全部（含双语门禁与两版构建）：
+
+```bash
+bash scripts/verify.sh
+```
+
+## 数据从哪来
+
+`data/case/` 里的两个文件已经随仓库提交，克隆下来就能跑。它们来自两个公开源：GLEIF 的法人登记（CC0 1.0）与美国财政部的制裁名单（美国政府作品）。抽样与字段处理写在 `data/case/README.md` 与附录 D 里。
+
+要自己重抓一遍（会覆盖 `data/case/`，需要网络）：
+
+```bash
+python3 scripts/fetch-case.py
+```
+
+它做两件事：按 CN/DE/GB/RU 各取 100 条 LEI 记录；下载 SDN、ALT、ADD 三张表并按 `ent_num` 合并地址。重抓之后数字可能变（源在更新），所以书里所有数字都注明了来自哪一次运行。
+
+## 怎么确认你跑对了
+
+不要求逐字节一致（时间戳与毫秒数会变），但这几个数字必须对上，它们分别来自不同章节：
+
+| 数字 | 来自 | 含义 |
+|---|---|---|
+| 40 → 0 | `runs/0-batch0/metrics.json` | 注入故障被静默接纳的条数，两条臂 |
+| 228 / 172 / 0 | 同上 | 真实数据的准入 / 标记 / 拒绝 |
+| 0.305 | `runs/8-entity-resolution/metrics.json` | 别名解析最好一档的召回 |
+| 227 / 0 | `runs/19-antipatterns/metrics.json` | 没预料到的故障条数 / 被约束抓到的条数 |
+
+对不上，通常不是代码坏了，而是数据换了或工作目录不对——所有命令都假定你在仓库根目录执行。
+
+## 一个环境坑（作者机器上出现过）
+
+如果你的 `PYTHONPATH` 指向了另一个 Python 版本的 `site-packages`，`python3 -m cbg.run` 可能报 `ModuleNotFoundError` 或导入到错误的编译产物。绕法是临时清掉这个变量：
+
+```bash
+env -u PYTHONPATH python3 -m cbg.run --out runs/0-batch0
+```
+
+正文里的命令一律写成不带前缀的普通形式。写完这一页我把六条命令里的前缀全部删掉重跑了一遍，全部通过——纯标准库的模块不受 `PYTHONPATH` 影响，那个前缀只在导入第三方包（比如图像库、模型客户端）时才真正需要。它是本机环境的历史遗留，不该出现在教材里。
+
+## 练习题要怎么跑
+
+每章的动手练习会指向具体文件：第 1 章改 `cbg/lei.py` 的归一化，第 12 章给 `cbg/schema.py` 加第六条约束，第 16 章给 `cbg/experiments.py` 加第六类故障，第 17 章改 `cbg/attribution.py` 的归因映射，第 19 章给 `cbg/antipatterns.py` 加第六个复现。
+
+改完跑 `bash scripts/verify.sh`。它会把断言、字数带宽、代码块一致性与两版构建全部过一遍——写坏了哪一条，它直接告诉你是哪一类：`structure` / `code` / `length` / `terms`。
+
+## 这一页为什么值得单独存在
+
+因为「代码在仓库里」和「读者能跑起来」是两件事。前者只要求文件存在，后者要求：知道装什么（这里是不用装）、知道数据在哪（仓库里）、知道跑哪条命令（六条）、知道跑对了没有（四个数字）、知道坏了怎么查（`verify.sh` 的分类报错）。
+
+这五件事缺任何一件，读者就会在第一步停下，然后相信你的数字。这是我最不想要的结果。

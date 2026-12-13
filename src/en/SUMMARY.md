@@ -30,3 +30,4 @@
 [Appendix C Evaluation and Attribution Templates](appendix-c-eval-templates/index.md)
 [Appendix D The Running Case Dataset and Its License](appendix-d-dataset/index.md)
 [Appendix E Standards and Tools](appendix-e-standards/index.md)
+[Appendix F Running the Code](appendix-f-running-the-code/index.md)

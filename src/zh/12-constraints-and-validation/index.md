@@ -96,8 +96,10 @@
 
 这是本章的核心测量。同一批记录，只改策略，看四种产品各长什么样。
 
+（环境与对照数字见附录 F。）
+
 ```bash
-env -u PYTHONPATH python3 -m cbg.degradation --out runs/12-degradation
+python3 -m cbg.degradation --out runs/12-degradation
 ```
 
 先是 40 条注入故障，其中 24 条 error 级、16 条 warn 级，warn 路径固定为「标不确定」：

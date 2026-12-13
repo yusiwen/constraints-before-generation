@@ -44,9 +44,11 @@
 
 装置在第 1 章已经建好，这里只是把两条臂都跑一遍：
 
+（环境与对照数字见附录 F。）
+
 ```bash
-env -u PYTHONPATH python3 -m cbg.run --out runs/0-batch0
-env -u PYTHONPATH python3 -m cbg.run --out runs/0-batch0-wo --without-ontology
+python3 -m cbg.run --out runs/0-batch0
+python3 -m cbg.run --out runs/0-batch0-wo --without-ontology
 ```
 
 五类故障，每类 8 条，各自由一个明确的破坏动作生成：

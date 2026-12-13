@@ -22,8 +22,10 @@ GLEIF 自己会声明哪些名字指同一实体：`PREVIOUS_LEGAL_NAME`（旧�
 
 负例来自「不同注册号 + 不同 LEI」，这在本轮数据里就意味着不同实体：共抽 300 对，其中 150 对**共享至少一个词**。硬负例是必须的——只用一眼就能看出不同的名字做负例，任何匹配器都能得满分。
 
+（环境与对照数字见附录 F。）
+
 ```bash
-env -u PYTHONPATH python3 -m cbg.entity_eval --out runs/8-entity-resolution
+python3 -m cbg.entity_eval --out runs/8-entity-resolution
 ```
 
 ## 归一化的三代，每一代都是被上一代的错误逼出来的
