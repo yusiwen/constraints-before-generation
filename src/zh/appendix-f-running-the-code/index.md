@@ -82,6 +82,16 @@ env -u PYTHONPATH python3 -m cbg.run --out runs/0-batch0
 
 改完跑 `bash scripts/verify.sh`。它会把断言、字数带宽、代码块一致性与两版构建全部过一遍——写坏了哪一条，它直接告诉你是哪一类：`structure` / `code` / `length` / `terms`。
 
+## 正文里贴的代码是被校验过的
+
+六章正文里各贴了一个关键函数的全文（第 1 章的 `normalize_name`、第 8 章的 `normalize_v3`、第 12 章的 `decide`、第 16 章的 `build_faults`、第 17 章的 `load_samples`、第 19 章的 `s4_silent_infra`）。它们不是抄进去的：每个代码块上方有一个定位标记，形如
+
+```text
+<!-- code: cbg/validate.py#decide -->
+```
+
+`scripts/check-pasted-code.py` 会导入那个对象、取它的源码、与代码块逐字节比对，并检查两版书贴的是同一组函数。一共 12 块（6 个函数 × 2 语种），任何一块漂移都会让 `verify.sh` 变红。这条检查是这本书对自己的第 1 章要求的同一件事：**带出处的结论才可复核。**
+
 ## 这一页为什么值得单独存在
 
 因为「代码在仓库里」和「读者能跑起来」是两件事。前者只要求文件存在，后者要求：知道装什么（这里是不用装）、知道数据在哪（仓库里）、知道跑哪条命令（六条）、知道跑对了没有（四个数字）、知道坏了怎么查（`verify.sh` 的分类报错）。

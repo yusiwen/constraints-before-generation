@@ -125,6 +125,41 @@ Without chapter 16's ablation, "completeness illusion" reads as somebody else's 
 
 That is also why I would not put this chapter in front of the book. It reads fast and changes no decisions. What changes decisions is running the 227/0 yourself and remembering the week you reported "100% coverage".
 
+## Key implementation: two counts, one of them counterfactual
+
+The two numbers in this section come from different places: one is an observation, the other a counterfactual. Confusing them turns luck into design.
+
+<!-- code: cbg/antipatterns.py#s4_silent_infra -->
+```python
+def s4_silent_infra(records: list[dict], listings: list[dict]) -> dict:
+    """The empty string, and the ordering bug, both look like 'no result'."""
+    empty_v1 = sum(1 for r in records if normalize_name(r["legalName"]) == "")
+    empty_v3 = sum(1 for r in records if normalize_v3(r["legalName"]) == "")
+    # If the other side had a single empty name, every empty record would match it.
+    collided = sum(
+        1
+        for r in records
+        if normalize_name(r["legalName"]) == "" and normalize_name("") == ""
+    )
+    empty_listing_names = sum(1 for l in listings if normalize_name(l["name"]) == "")
+    return {
+        "records": len(records),
+        "empty_after_v1": empty_v1,
+        "empty_after_v3": empty_v3,
+        "records_that_would_match_a_single_empty_listing": collided,
+        "listings_with_empty_normalised_name": empty_listing_names,
+        "reading": "v1 turns 91 names into the empty string; the only reason that "
+        "did not become 91 false matches is that the other side happens to contain "
+        "no empty name. Safety by coincidence does not survive the next source.",
+    }
+```
+
+`empty_v1` and `empty_v3` are observations: 91 and 0, straight from the data. `collided` is a counterfactual — how many records would match if the other side contained one name that normalises to empty. That number can never appear in a "current state" report, and it is the only basis for judging whether this normaliser is safe.
+
+`empty_listing_names` is the actual count on the other side, zero this round, and it is what kept the counterfactual from becoming a fact. Only the three together make the statement complete: **91 is a defect, 0 hits is luck, and luck does not carry over to the next source.**
+
+`normalize_name("") == ""` is always true, and it sits there not as a check but so a reader can see the "empty matches empty" path. Useful while debugging, deletable in production — kept here because this section is about that path.
+
 ## Chapter summary
 
 1. Completeness illusion: 40 written faults all caught, 227 unanticipated ones not caught at all; a 100% score usually means the test was written from the implementation.

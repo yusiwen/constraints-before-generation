@@ -121,6 +121,43 @@ v3 把顺序改成「先剥法律形式，再折叠」，两个共享壳词的�
 
 所以本章的数字只能这样引用：「在同源、由登记机构声明的 239 对别名上，字符串判据最好的一档精确率 1.000、召回 0.305、中文召回 0.000。」不能引成「实体解析准确率 30%」，更不能引成「跨源对齐准确率 30%」。
 
+第 8 章那张表里 v2 与 v3 的差别是误报率 0.030 对 0.000。这个差别来自下面这 23 行里两处语句的顺序，不来自任何算法改动。
+
+## 关键实现：v3 只是换了两个动作的顺序
+
+第 8 章那张表里 v2 与 v3 的差别是误报率 0.030 对 0.000。这个差别来自下面 23 行里两处语句的顺序，不来自任何算法改动。
+
+<!-- code: cbg/lei.py#normalize_v3 -->
+```python
+def normalize_v3(name: str) -> str:
+    """Third generation: strip legal forms BEFORE folding accents.
+
+    v2 folds first, and folding is lossy for the very patterns it needs to match:
+    NFKD turns Cyrillic й into и + a combining breve, so "ограниченной" becomes
+    "ограниченнои" and no longer matches the legal-form pattern, which was written
+    with й. The suffix survives as ordinary tokens, and two unrelated Russian LLCs
+    then share "ограниченнои" and "с" - enough for a 0.5 Jaccard threshold to call
+    them the same company.
+
+    Order here is: casefold, strip legal forms on the unfolded string, then fold,
+    then strip punctuation. The measurement in runs/8-entity-resolution keeps v1, v2
+    and v3 side by side, because the difference between v2 and v3 is exactly the
+    false-positive rate and nothing else.
+    """
+    s = name.casefold().replace("&", " and ")
+    s = re.sub(LEGAL_FORMS, " ", s)
+    s = re.sub(CYR_FORMS, " ", s)
+    s = re.sub(CN_FORMS, " ", s)
+    s = unicodedata.normalize("NFKD", s)
+    s = "".join(c for c in s if not unicodedata.combining(c))
+    s = re.sub(r"[^0-9a-z\u00c0-\u024f\u0400-\u04ff\u4e00-\u9fff]+", " ", s)
+    return re.sub(r"\s+", " ", s).strip()
+```
+
+看 `re.sub(CYR_FORMS, ...)` 与上面 `unicodedata.normalize("NFKD", ...)` 的位置关系：先剥法律形式，再折叠变音。v2 写反了，而 NFKD 把 `й` 拆成 `и` 加组合符，于是按 `й` 拼写的模式匹配不上，壳词留在名字里，两家无关的俄罗斯有限责任公司共享了 `ограниченнои` 和 `с`。
+
+这段代码值得读第二遍的地方是它**什么都没做**：没有相似度、没有阈值、没有词典。它全部的工作是把「什么算同一个字符串」定义清楚——第 8 章的两个失败方向都在这条定义里。
+
 ## 本章小结
 
 1. 相似度能到的地方比想象的窄：239 对登记机构声明的别名里，最好的字符串判据召回 0.305，中文召回 0。

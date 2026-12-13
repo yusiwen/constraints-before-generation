@@ -146,6 +146,30 @@ Three comparisons do not hold without extra work:
 
 To report a trend you must pin the slice, the seed and the criterion, and write all three into section one. Without that, "43% this week, 41% last week" carries less information than "172/400 this week", because it implies a comparability that does not exist.
 
+## Key implementation: a new class cannot silently default to a bin
+
+The easiest way to break attribution is for tomorrow's bad sample to arrive with no bin assigned and quietly count toward an existing one. Four of the twelve lines below prevent that.
+
+<!-- code: cbg/attribution.py#load_samples -->
+```python
+def load_samples() -> list[dict]:
+    path = ROOT / "bad_samples" / "samples.jsonl"
+    rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    unknown = sorted({r["class"] for r in rows} - set(CLASS_TO_ATTRIBUTION))
+    if unknown:
+        raise SystemExit(
+            f"classes with no attribution: {unknown}. Add them to the rubric; do not "
+            "let a new class default to a category."
+        )
+    for r in rows:
+        r["attribution"] = CLASS_TO_ATTRIBUTION[r["class"]]
+    return rows
+```
+
+`unknown = sorted(...)` finds classes with no attribution; if any exist the script exits, and the message tells the next person what to do. That is an assertion rather than a convention — conventions get forgotten, assertions turn the build red.
+
+Then the last line: attribution is a rule over **classes**, not a per-sample judgement. Per-sample judgement means re-arguing the taxonomy for every new sample; a rule means the argument happens once, when a class is added.
+
 ## Chapter summary
 
 1. Four metrics, each with a denominator: violation 172/400, refusal 0/400, alignment 1.000/0.305 on 239 alias pairs, extraction unmeasured with the reason stated.

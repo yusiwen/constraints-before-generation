@@ -167,6 +167,39 @@ python3 -m cbg.degradation --out runs/12-degradation
 
 第一个防造假，第二个防误伤，第三个防「标记了但没人看」。违约率本身不是不能看，但它只能当诊断的入口，不能当成绩单。
 
+第 12 章那两张表的全部内容，都由下面这 19 行决定。没有别的分支，也没有修复路径。
+
+## 关键实现：四种策略的全部逻辑
+
+第 12 章那两张表的全部内容，都由下面 19 行决定。没有别的分支，也没有修复路径。
+
+<!-- code: cbg/validate.py#decide -->
+```python
+def decide(record: dict, violations: list[Violation], policy: Policy) -> Decision:
+    errors = [v for v in violations if v.severity == "error"]
+    warns = [v for v in violations if v.severity == "warn"]
+
+    if errors:
+        strategy = policy.on_error
+        if strategy == "accept":
+            return Decision(True, "admitted_uncertain" if warns else "admitted", violations)
+        return Decision(False, "refused" if strategy == "refuse" else "dropped", violations)
+
+    if warns:
+        strategy = policy.on_warn
+        if strategy == "accept":
+            return Decision(True, "admitted", violations)
+        if strategy in ("refuse", "drop"):
+            return Decision(False, "refused" if strategy == "refuse" else "dropped", violations)
+        return Decision(True, "admitted_uncertain", violations)
+
+    return Decision(True, "admitted", violations)
+```
+
+第一，`errors` 先于 `warns` 判断，所以一条记录只要有一个 error 级违规，它的 warn 级违规就再也不会影响结果——这正是 C5（warn）在数据上从不导致拒绝的机制。第二，`accept` 分支返回 `admitted_uncertain`（若同时有 warn）：接受不等于假装没看见，它把不确定性留在状态里。第三，没有任何一处尝试修复记录——修好它就等于毁掉证据。
+
+还有一个后果：因为检查与决策分离，同一批记录可以用不同策略重放，才有那两张表。如果 `decide` 顺手把值改对了，就再也测不出「拒绝」和「标记」哪个更贵。
+
 ## 本章小结
 
 1. 五类约束各管一类失效，类别比条数重要：它告诉你买到的是哪一类保护。

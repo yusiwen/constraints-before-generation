@@ -31,6 +31,7 @@ run "chapter 8 arms"    env -u PYTHONPATH python3 -m cbg.entity_eval --quiet --o
 run "chapter 12 policy"  env -u PYTHONPATH python3 -m cbg.degradation --quiet --out tmp/verify-ch12
 run "chapter 17 attrib"  env -u PYTHONPATH python3 -m cbg.attribution --quiet --out tmp/verify-ch17
 run "chapter 19 anti"    env -u PYTHONPATH python3 -m cbg.antipatterns --quiet --out tmp/verify-ch19
+run "pasted code"        python3 scripts/check-pasted-code.py --quiet
 run "build"             bash scripts/build.sh
 
 echo

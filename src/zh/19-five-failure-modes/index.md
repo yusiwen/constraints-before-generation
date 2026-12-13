@@ -125,6 +125,41 @@ python3 -m cbg.antipatterns --out runs/19-antipatterns
 
 这也是我不建议把这一章当前置阅读的原因：反例读起来很快，但它不会改变任何决定。真正会改变决定的，是你在自己的数据上跑出那个 227/0，然后发现自己也写过「覆盖率 100%」的周报。
 
+## 关键实现：反例四里的两个计数
+
+这一节的两个数字，一个来自观测，一个来自反事实。混为一谈就会把运气读成设计。
+
+<!-- code: cbg/antipatterns.py#s4_silent_infra -->
+```python
+def s4_silent_infra(records: list[dict], listings: list[dict]) -> dict:
+    """The empty string, and the ordering bug, both look like 'no result'."""
+    empty_v1 = sum(1 for r in records if normalize_name(r["legalName"]) == "")
+    empty_v3 = sum(1 for r in records if normalize_v3(r["legalName"]) == "")
+    # If the other side had a single empty name, every empty record would match it.
+    collided = sum(
+        1
+        for r in records
+        if normalize_name(r["legalName"]) == "" and normalize_name("") == ""
+    )
+    empty_listing_names = sum(1 for l in listings if normalize_name(l["name"]) == "")
+    return {
+        "records": len(records),
+        "empty_after_v1": empty_v1,
+        "empty_after_v3": empty_v3,
+        "records_that_would_match_a_single_empty_listing": collided,
+        "listings_with_empty_normalised_name": empty_listing_names,
+        "reading": "v1 turns 91 names into the empty string; the only reason that "
+        "did not become 91 false matches is that the other side happens to contain "
+        "no empty name. Safety by coincidence does not survive the next source.",
+    }
+```
+
+`empty_v1` 与 `empty_v3` 是观测：91 与 0，直接来自数据。`collided` 是反事实——它问「如果对面存在一条归一化后为空的名字，会有多少条记录命中它」。这个数不能出现在「当前状态」的报表里，但它是判断这套归一化安不安全的唯一依据。
+
+`empty_listing_names` 是对面的实际计数，本轮为 0，正是它让反事实没有变成事实。三个数放一起才构成完整陈述：**91 条是缺陷，0 条命中是运气，而运气不随下一个数据源延续。**
+
+`normalize_name("") == ""` 永远为真，写在那里不是判断，是为了让读代码的人看见「空串匹配空串」这条路径。这种写法在调试期有用，正式代码里应删掉——本书保留它，因为这一节讲的就是这条路径。
+
 ## 本章小结
 
 1. 完备性幻觉：写出来的 40 条故障全被抓到，没预料到的 227 条一条也抓不到；100% 覆盖通常说明测试是照着实现写的。

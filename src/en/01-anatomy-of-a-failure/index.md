@@ -111,6 +111,35 @@ Here is what one looks like. The sample "normalisation collapses 91 names to the
 
 `python3 scripts/build-bad-samples.py` rebuilds and re-asserts every sample; breaking one fails the run. Later chapters keep citing them: chapter 8 uses the eight cross-source pairs, chapter 12 the three coverage limits, and chapter 17 the six self-inflicted bugs — the hardest errors to admit are the ones you wrote yourself.
 
+What matters here is not that normalisation is hard but that **the defect is a single character class**. The function quoted most often in this book is below: fifteen lines, six of them doing anything.
+
+## Key implementation: the line that collapses 91 names to the empty string
+
+What matters here is not that normalisation is hard but that **the defect is a single character class**. The function quoted most often in this book is below: fifteen lines, six of them doing anything.
+
+<!-- code: cbg/lei.py#normalize_name -->
+```python
+def normalize_name(name: str) -> str:
+    """Deliberately naive: NFKC, casefold, strip punctuation and legal suffixes.
+
+    Naive on purpose. Chapter 8 shows this function is where level confusion
+    starts: "Fidelity Advisor Series I - X Fund" and "Fidelity Advisor Leveraged
+    Company Stock Fund" normalise to different strings although one is the
+    umbrella and the other the sub-fund, while "ACME CO., LTD." and
+    "Acme Co Ltd" normalise to the same string although they may be two
+    different companies in two jurisdictions.
+    """
+    s = unicodedata.normalize("NFKC", name).casefold()
+    s = s.replace("&", " and ")
+    s = re.sub(r"[^0-9a-z\u4e00-\u9fff]+", " ", s)
+    s = re.sub(r"\b(co|company|corp|corporation|inc|incorporated|ltd|limited|llc|plc|gmbh|ag|sa|nv|bv|oy|ab|as|spa|srl|kk|pte|pty|holdings?)\b", " ", s)
+    return re.sub(r"\s+", " ", s).strip()
+```
+
+The character class `[^0-9a-z\u4e00-\u9fff]+` is the whole error: it keeps Latin letters, digits and Chinese, and **replaces every Cyrillic character with a space**. So `Публичное акционерное общество "Северсталь"` is chopped into blanks, the last line strips the legal-form leftovers, and the result is the empty string.
+
+Nowhere does it "decide to drop Cyrillic" — it simply fails to mention it. That is the signature of the class: no exception, no warning, a legal return value, and downstream it reads as "no match".
+
 ## Chapter summary
 
 1. One entity with several spellings is normal registry practice, not a data defect: 202 of 400 names are non-ASCII, and 11 of 12 cross-source pairs connect only through an alias.

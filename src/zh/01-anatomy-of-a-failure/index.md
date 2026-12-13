@@ -111,6 +111,35 @@ python3 -m cbg.run --out runs/0-batch0
 
 运行 `python3 scripts/build-bad-samples.py` 会逐条重建并校验断言，任何一条被破坏都会直接失败。这本书后面每一章都会引用其中几条——第 8 章用跨源同名那 8 条，第 12 章用约束那 3 条，第 17 章用「我方 bug」那 6 条，因为最难承认的错误是自己写出来的。
 
+这一节要看的不是「归一化很难」，而是**缺陷只有一个字符类**。整本书里被引用最多的那个函数就在下面，全文 15 行，有效逻辑 6 行。
+
+## 关键实现：把 91 个名字压成空串的那一行
+
+这一节要看的不是「归一化很难」，而是**缺陷只有一个字符类**。全书被引用最多的那个函数就在下面，15 行，有效逻辑 6 行。
+
+<!-- code: cbg/lei.py#normalize_name -->
+```python
+def normalize_name(name: str) -> str:
+    """Deliberately naive: NFKC, casefold, strip punctuation and legal suffixes.
+
+    Naive on purpose. Chapter 8 shows this function is where level confusion
+    starts: "Fidelity Advisor Series I - X Fund" and "Fidelity Advisor Leveraged
+    Company Stock Fund" normalise to different strings although one is the
+    umbrella and the other the sub-fund, while "ACME CO., LTD." and
+    "Acme Co Ltd" normalise to the same string although they may be two
+    different companies in two jurisdictions.
+    """
+    s = unicodedata.normalize("NFKC", name).casefold()
+    s = s.replace("&", " and ")
+    s = re.sub(r"[^0-9a-z\u4e00-\u9fff]+", " ", s)
+    s = re.sub(r"\b(co|company|corp|corporation|inc|incorporated|ltd|limited|llc|plc|gmbh|ag|sa|nv|bv|oy|ab|as|spa|srl|kk|pte|pty|holdings?)\b", " ", s)
+    return re.sub(r"\s+", " ", s).strip()
+```
+
+字符类 `[^0-9a-z\u4e00-\u9fff]+` 是全部的错：它保留拉丁字母、数字和中文，**西里尔整段被替换成空格**。于是 `Публичное акционерное общество "Северсталь"` 先被切成几个空格，再由最后一行剥掉法律形式后缀，剩下空字符串。
+
+它没有任何地方「决定丢掉西里尔」——只是没写上。这类缺陷的特征都在这行里：不报错、不抛异常、返回值看起来完全合法（一个字符串），而下游把它当作「没有匹配」。
+
 ## 本章小结
 
 1. 同一个实体有多种写法不是数据缺陷，是登记制度的常态：400 条里 202 条含非 ASCII 字符，12 对跨源命中里 11 对靠别名。

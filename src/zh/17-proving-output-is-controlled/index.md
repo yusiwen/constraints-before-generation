@@ -146,6 +146,30 @@ python3 -m cbg.attribution --out runs/17-attribution
 
 要报趋势，必须先固定切片、固定种子、固定判据，并且把这三样写进报告第 1 节。做不到这三样，报「本周 43%，上周 41%」比报「本周 172/400」信息量更低，因为前者暗示了一个不存在的可比性。
 
+## 关键实现：让新类别不能默认落到某一类
+
+归因这一章最容易被破坏的地方是：明天新增一类坏样本，没人给它定归因，于是它默默算进了某个已有类别。防这件事的是下面 12 行里的 4 行。
+
+<!-- code: cbg/attribution.py#load_samples -->
+```python
+def load_samples() -> list[dict]:
+    path = ROOT / "bad_samples" / "samples.jsonl"
+    rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    unknown = sorted({r["class"] for r in rows} - set(CLASS_TO_ATTRIBUTION))
+    if unknown:
+        raise SystemExit(
+            f"classes with no attribution: {unknown}. Add them to the rubric; do not "
+            "let a new class default to a category."
+        )
+    for r in rows:
+        r["attribution"] = CLASS_TO_ATTRIBUTION[r["class"]]
+    return rows
+```
+
+`unknown = sorted(...)` 算出没有归因的类别；非空就 `SystemExit`，错误信息直接告诉后来的人该做什么（「加进规则，不要让新类别默认成某一类」）。这是断言，不是约定——约定会被忘，断言会让构建变红。
+
+再看最后一行：归因是按**类别**规则映射，不是逐条人工判断。逐条判断意味着每加一条样本都要重新讨论一次归因；规则映射意味着讨论只发生在「新增一个类别」时。
+
 ## 本章小结
 
 1. 四个指标各自带分母：违反率 172/400、拒绝率 0/400、对齐 1.000/0.305（239 对别名）、抽取准确率未测且写明原因。

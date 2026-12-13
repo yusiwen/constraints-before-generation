@@ -82,6 +82,16 @@ Each chapter's hands-on exercise names a file: chapter 1 changes the normaliser 
 
 Then run `bash scripts/verify.sh`. It walks the assertions, the word bands, the code-block equality and both builds, and when something breaks it tells you which class: `structure`, `code`, `length` or `terms`.
 
+## The pasted code is checked, not copied
+
+Each of six chapters quotes one key function in full (chapter 1's `normalize_name`, chapter 8's `normalize_v3`, chapter 12's `decide`, chapter 16's `build_faults`, chapter 17's `load_samples`, chapter 19's `s4_silent_infra`). They are not copied in by hand: every block carries a locator above it, of the form
+
+```text
+<!-- code: cbg/validate.py#decide -->
+```
+
+`scripts/check-pasted-code.py` imports that object, takes its source, compares it byte-for-byte with the block, and checks that both editions paste the same set of functions. Twelve blocks in all (six functions, two languages); any drift turns `verify.sh` red. The check is the same demand chapter 1 makes of claims: **a conclusion with provenance can be re-checked.**
+
 ## Why this page exists
 
 "The code is in the repository" and "the reader can run it" are different claims. The first needs files to exist. The second needs five things: what to install (nothing), where the data is (in the repo), which command to run (six of them), whether it worked (four numbers), and what to do when it breaks (`verify.sh`'s error classes).

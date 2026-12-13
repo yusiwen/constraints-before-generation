@@ -140,6 +140,44 @@ python3 -m cbg.run --out runs/0-batch0-wo --without-ontology
 
 第 5 条最容易漏。这一轮的 40 条故障全被至少一条约束注意到（漏网 0），这个结果本身可疑：它说明故障集的生成方式和约束集同构。一个真能证明东西的故障集，必须包含现在的约束**注定抓不到**的样本——第 19 章的五个失败模式就是为此准备的。
 
+## 关键实现：故障是怎么造的
+
+第 16 章那 40 条故障不是手写的样本，而是由下面这段生成的：每类一个 mutator，每次只破坏一件事。
+
+<!-- code: cbg/experiments.py#build_faults -->
+```python
+def build_faults(records: list[dict], *, seed: int = 20261212, per_kind: int = FAULTS_PER_KIND) -> list[dict]:
+    """Break `per_kind` records per constraint kind, deterministically."""
+    clean = [r for r in records if not schema.check(r)]
+    rng = random.Random(seed)
+    rng.shuffle(clean)
+    faults: list[dict] = []
+    cursor = 0
+    for kind, mutate in FAULT_FOR_KIND.items():
+        for _ in range(per_kind):
+            if cursor >= len(clean):
+                break
+            base = clean[cursor]
+            cursor += 1
+            broken = mutate(base)
+            fired = {v.constraint for v in schema.check(broken)}
+            # A fault that no constraint notices is itself a finding, not an error
+            # in the experiment: it is recorded so the book can report the gap.
+            faults.append(
+                {
+                    "kind": kind,
+                    "lei": base.get("lei"),
+                    "record": broken,
+                    "expected_constraints": sorted(fired),
+                }
+            )
+    return faults
+```
+
+两处细节值得看清。第一行 `clean = [r for r in records if not schema.check(r)]` 先筛掉真实数据里已有违规的记录，否则一条故障会叠加在两处违规上，差值就归因不清。`expected_constraints` 记录的是**实际触发的约束**，所以它的空列表就是「没有约束注意到这条故障」——第 19 章反例一里那 227 条，走的就是这条路径被记录下来，而不是被静默忽略。
+
+`seed` 固定为 20261212，`shuffle` 用的是它。这两行让整个实验可复算；没有它们，书里每一个数字都会变成「我跑的时候是这样」。
+
 ## 这一章的账
 
 - 消融在注入故障上给出 40 → 0 的静默接纳差值，其中 24 条可拒、16 条只能标记。

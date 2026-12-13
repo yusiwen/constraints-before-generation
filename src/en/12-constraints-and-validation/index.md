@@ -167,6 +167,39 @@ Three metrics are harder to game:
 
 The first resists fabrication, the second resists collateral damage, the third resists "flagged and ignored". The violation rate can stay as a diagnostic entry point; it cannot be the scorecard.
 
+Everything in chapter 12's two tables is decided by the 19 lines below. No other branch, and no repair path.
+
+## Key implementation: the entire logic of four strategies
+
+Everything in chapter 12's two tables is decided by the 19 lines below. No other branch, and no repair path.
+
+<!-- code: cbg/validate.py#decide -->
+```python
+def decide(record: dict, violations: list[Violation], policy: Policy) -> Decision:
+    errors = [v for v in violations if v.severity == "error"]
+    warns = [v for v in violations if v.severity == "warn"]
+
+    if errors:
+        strategy = policy.on_error
+        if strategy == "accept":
+            return Decision(True, "admitted_uncertain" if warns else "admitted", violations)
+        return Decision(False, "refused" if strategy == "refuse" else "dropped", violations)
+
+    if warns:
+        strategy = policy.on_warn
+        if strategy == "accept":
+            return Decision(True, "admitted", violations)
+        if strategy in ("refuse", "drop"):
+            return Decision(False, "refused" if strategy == "refuse" else "dropped", violations)
+        return Decision(True, "admitted_uncertain", violations)
+
+    return Decision(True, "admitted", violations)
+```
+
+First, `errors` is tested before `warns`, so once a record carries one error-level violation its warnings never affect the outcome — the mechanism by which C5 (a warn) never refuses anything. Second, the `accept` branch returns `admitted_uncertain` when warnings are present: accepting does not mean pretending nothing happened, it leaves the uncertainty in the state. Third, nothing here repairs a record; repairing it would destroy the evidence.
+
+There is also a consequence: because checking and deciding are separate, the same records can be replayed under different policies, which is the only reason both tables exist. Had `decide` quietly fixed values, the price of refusing versus flagging could never have been measured.
+
 ## Chapter summary
 
 1. Each of the five kinds covers one class of failure; the kind matters more than the count, because it tells you what protection you bought.
