@@ -9,13 +9,19 @@ MD=scripts/md.sh
 
 python3 scripts/sync-assets.py
 
-"$MD" build
+# GitHub Pages serves a project site under /<repo>/, so both editions need to know
+# their base path. Empty locally: relative links keep working from any directory,
+# which is what `python3 -m http.server --directory book` relies on.
+BASE="${SITE_BASE:-}"
+
+MDBOOK_OUTPUT__HTML__SITE_URL="$BASE/" "$MD" build
 
 MDBOOK_BOOK__TITLE="Constraints Before Generation" \
 MDBOOK_BOOK__DESCRIPTION="Ontologies, Verification, and Exit Criteria for LLM Systems" \
 MDBOOK_BOOK__LANGUAGE="en" \
 MDBOOK_BOOK__SRC="src/en" \
 MDBOOK_BUILD__BUILD_DIR="book/en" \
+MDBOOK_OUTPUT__HTML__SITE_URL="$BASE/en/" \
   "$MD" build
 
 # Landing page so opening book/index.html does the obvious thing. The language

@@ -43,20 +43,20 @@ def check() -> list[str]:
             if marker not in text:
                 errs.append(f"licence: LICENSE lacks the clause {marker!r}")
 
-    cc = ROOT / "LICENSE-BOOK"
+    cc = ROOT / "LICENSE-BOOK.md"
     if not cc.exists():
-        errs.append("licence: LICENSE-BOOK is missing (prose is CC BY-NC-SA 4.0)")
+        errs.append("licence: LICENSE-BOOK.md is missing (prose is CC BY-NC-SA 4.0)")
     else:
         text = cc.read_text(encoding="utf-8")
         for marker in CC_MARKERS:
             if marker not in text:
-                errs.append(f"licence: LICENSE-BOOK lacks {marker!r}")
+                errs.append(f"licence: LICENSE-BOOK.md lacks {marker!r}")
         if "CC BY-NC-SA 4.0" not in text:
-            errs.append("licence: LICENSE-BOOK does not name its own licence")
+            errs.append("licence: LICENSE-BOOK.md does not name its own licence")
         # The scope table has to stay honest: these are the paths it promises.
         for scope in ("cbg/", "scripts/", "src/", "data/case/"):
             if scope not in text:
-                errs.append(f"licence: LICENSE-BOOK does not state the scope of {scope}")
+                errs.append(f"licence: LICENSE-BOOK.md does not state the scope of {scope}")
 
     pyproject = ROOT / "pyproject.toml"
     if not pyproject.exists():
@@ -77,7 +77,7 @@ def check() -> list[str]:
             errs.append(f"licence: pyproject.toml requires-python is {req!r}, appendix F states >=3.11")
 
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    for needle in ("LICENSE", "LICENSE-BOOK", "Apache-2.0", "CC BY-NC-SA 4.0"):
+    for needle in ("LICENSE", "LICENSE-BOOK.md", "Apache-2.0", "CC BY-NC-SA 4.0"):
         if needle not in readme:
             errs.append(f"licence: README does not mention {needle}")
     return errs

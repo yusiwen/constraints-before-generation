@@ -6,7 +6,7 @@
 // whole page losing its markup.
 //
 // The language lives in the first path segment that is exactly "zh" or "en":
-//   published:  /cbg/zh/01-anatomy-of-a-failure/   ->  /cbg/en/01-anatomy-of-a-failure/
+//   published:  /<repo>/zh/01-anatomy-of-a-failure/ ->  /<repo>/en/01-anatomy-of-a-failure/
 //   local:      /zh/01-anatomy-of-a-failure/       ->  /en/01-anatomy-of-a-failure/
 // Same code in both cases, which is why scripts/serve.sh serves book/ and not book/zh/.
 (function () {
