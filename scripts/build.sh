@@ -5,24 +5,43 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-MD=scripts/md.sh
+# One build at a time. Two builds write the same directories (book/, and the shared
+# src trees via sync-assets), and the symptom was an occasional red build that went
+# green on a rerun - the kind of failure that teaches everyone to rerun instead of
+# read. Re-exec once under the lock so every line below is serialised, including the
+# asset sync.
+if [ -z "${CBG_BUILD_LOCKED:-}" ]; then
+  exec env CBG_BUILD_LOCKED=1 python3 scripts/hold-lock.py -- bash "$0" "$@"
+fi
 
-python3 scripts/sync-assets.py
+MD=scripts/md.sh
+STAGE=book.staging
 
 # GitHub Pages serves a project site under /<repo>/, so both editions need to know
 # their base path. Empty locally: relative links keep working from any directory,
 # which is what `python3 -m http.server --directory book` relies on.
 BASE="${SITE_BASE:-}"
 
-MDBOOK_OUTPUT__HTML__SITE_URL="$BASE/" "$MD" build
+# Build into a staging directory and swap at the end. A build that dies halfway (a
+# broken chapter, a killed process) then leaves the previous book/ intact, instead of
+# a half-written site whose remaining pages the gate's assertions would happily pass.
+rm -rf "$STAGE"
+
+python3 scripts/sync-assets.py
+
+MDBOOK_OUTPUT__HTML__SITE_URL="$BASE/" "$MD" build --dest-dir "$STAGE/zh"
 
 MDBOOK_BOOK__TITLE="Constraints Before Generation" \
 MDBOOK_BOOK__DESCRIPTION="Ontologies, Verification, and Exit Criteria for LLM Systems" \
 MDBOOK_BOOK__LANGUAGE="en" \
 MDBOOK_BOOK__SRC="src/en" \
-MDBOOK_BUILD__BUILD_DIR="book/en" \
 MDBOOK_OUTPUT__HTML__SITE_URL="$BASE/en/" \
-  "$MD" build
+  "$MD" build --dest-dir "$STAGE/en"
+
+mkdir -p book
+rm -rf book/zh book/en
+mv "$STAGE/zh" book/zh
+mv "$STAGE/en" book/en
 
 # Landing page so opening book/index.html does the obvious thing. The language
 # switcher needs /zh/ or /en/ in the path, which book/ root gives it.
@@ -66,4 +85,5 @@ Prose CC BY-NC-SA 4.0 · code Apache-2.0 · data under neither (GLEIF CC0 1.0, O
 </body>
 HTML
 
+rm -rf "$STAGE"
 echo "built: book/zh (中文) and book/en (English)"
