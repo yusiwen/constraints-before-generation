@@ -1,0 +1,49 @@
+{
+  "records": 400,
+  "constraint": "lastUpdateDate <= nextRenewalDate",
+  "expressions": {
+    "pydantic": {
+      "lines": 15,
+      "runnable_here": false,
+      "how": "delegated",
+      "flags": null
+    },
+    "jsonschema": {
+      "lines": 15,
+      "runnable_here": true,
+      "how": "impossible",
+      "flags": 0
+    },
+    "shacl": {
+      "lines": 19,
+      "runnable_here": false,
+      "how": "delegated",
+      "flags": null
+    },
+    "owl": {
+      "lines": 18,
+      "runnable_here": false,
+      "how": "impossible",
+      "flags": null
+    },
+    "cypher": {
+      "lines": 3,
+      "runnable_here": false,
+      "how": "native",
+      "flags": null
+    }
+  },
+  "agreement": {
+    "python_flags": 168,
+    "json_schema_flags": 0,
+    "identical": false,
+    "note": "JSON Schema reports 0 because draft 2020-12 has no keyword that compares two fields; it is not reporting a clean dataset, it is reporting nothing"
+  },
+  "cannot_express": {
+    "case": "ISO 17442 check digits (C1)",
+    "mutated_lei": "08J21IH6Q4W00ZCQXZ20",
+    "python_violations": 1,
+    "json_schema_pattern_only_verdict": "accept",
+    "why": "no schema language has a modulus operator; pattern matching checks shape only"
+  }
+}

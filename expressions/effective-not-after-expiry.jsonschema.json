@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["lei", "lastUpdateDate", "nextRenewalDate"],
+  "properties": {
+    "lastUpdateDate": { "type": "string", "format": "date-time" },
+    "nextRenewalDate": { "type": "string", "format": "date-time" }
+  },
+  "allOf": [
+    {
+      "if":   { "required": ["lastUpdateDate", "nextRenewalDate"] },
+      "then": { "$comment": "no comparison primitive exists; see shacl/cypher arms" }
+    }
+  ]
+}

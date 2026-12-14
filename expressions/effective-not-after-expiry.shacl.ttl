@@ -1,0 +1,19 @@
+@prefix sh:  <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex:  <https://example.org/cbg#> .
+
+ex:EffectiveNotAfterExpiry
+    a sh:NodeShape ;
+    sh:targetClass ex:Registration ;
+    sh:sparql [
+        sh:message "lastUpdateDate is later than nextRenewalDate" ;
+        sh:prefixes ex: ;
+        sh:select """
+            SELECT $this ?lastUpdate
+            WHERE {
+                $this ex:lastUpdateDate   ?lastUpdate .
+                $this ex:nextRenewalDate ?nextRenewal .
+                FILTER ( ?lastUpdate > ?nextRenewal )
+            }
+        """ ;
+    ] .

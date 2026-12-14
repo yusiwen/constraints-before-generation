@@ -1,0 +1,18 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex:  <https://example.org/cbg#> .
+
+# OWL 2 DL cannot compare two properties. The nearest thing is a SWRL rule, and SWRL is
+# not OWL DL - it is a separate layer that most reasoners do not implement.
+ex:Registration
+    a owl:Class ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty ex:lastUpdateDate ;
+        owl:cardinality "1"^^xsd:nonNegativeInteger
+    ] .
+
+# SWRL (outside OWL DL, listed for completeness, not executed here):
+#   Registration(?r) ^ lastUpdateDate(?r, ?a) ^ nextRenewalDate(?r, ?b) ^
+#   swrlb:greaterThan(?a, ?b) -> ex:EffectiveAfterExpiry(?r)

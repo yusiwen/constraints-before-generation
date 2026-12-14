@@ -24,7 +24,7 @@ The only external dependency is data, and the data ships with the repository.
 | `src/zh/`, `src/en/` | the manuscript, one directory per chapter |
 | `annotation/` | the human-annotation round's pairs and codebook (prepared, not run) |
 
-## Fourteen commands, fifteen chapters
+## Fifteen commands, fifteen chapters and appendix B
 
 | chapter | command | artefact |
 |---|---|---|
@@ -36,6 +36,7 @@ The only external dependency is data, and the data ships with the repository.
 | 9 | `python3 -m cbg.graph_query --out runs/9-graph-query` | four questions x three implementations, answers and costs |
 | 13 | `python3 -m cbg.drift --out runs/13-drift` | drift between two batches, migration full vs incremental |
 | 15 | `python3 -m cbg.ledger --out runs/15-ledger` | thirteen ledger lines: latency, throughput, review load, storage |
+| B | `python3 -m cbg.expressions --out runs/B-expressions` | five expressions plus the difference table (JSON Schema flags 0, Python 168) |
 | 11 | `python3 -m cbg.extraction --out runs/11-extraction` | structural loss in two formats, span verification rate |
 | 8 | `python3 -m cbg.entity_eval --out runs/8-entity-resolution` | four decision rules over 239 positives and 300 negatives |
 | 12 | `python3 -m cbg.degradation --out runs/12-degradation` | the cost matrix of four degradation strategies |
@@ -92,7 +93,7 @@ Then run `bash scripts/verify.sh`. It walks the assertions, the word bands, the 
 
 ## It can also be installed, but it does not need to be
 
-`pyproject.toml` declares no runtime dependencies, so `pip install -e .` buys you exactly one thing: a `cbg-run` command. The fourteen commands above work as `python3 -m cbg.xxx`, and on a machine where installing is impossible (offline, locked down) the book loses nothing.
+`pyproject.toml` declares no runtime dependencies, so `pip install -e .` buys you exactly one thing: a `cbg-run` command. The fifteen commands above work as `python3 -m cbg.xxx`, and on a machine where installing is impossible (offline, locked down) the book loses nothing.
 
 ## The pasted code is checked, not copied
 
