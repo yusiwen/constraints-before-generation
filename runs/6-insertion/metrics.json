@@ -1,0 +1,48 @@
+{
+  "records": 400,
+  "faults": 40,
+  "layers": {
+    "prompt_only": {
+      "detector": "none - an instruction is not an enforcement mechanism",
+      "faults_caught_of_40": 0,
+      "real_records_flagged": 0,
+      "leaked_fault_kinds": [
+        "cardinality",
+        "cross-field",
+        "range",
+        "temporal",
+        "type"
+      ],
+      "measurable_here": false,
+      "note": "a prompt's leak rate needs a model; this repository has no model client, so the layer is reported as zero enforcement rather than given a fake number"
+    },
+    "decoding": {
+      "detector": "shape and closed sets on the string form",
+      "faults_caught_of_40": 24,
+      "real_records_flagged": 0,
+      "leaked_fault_kinds": [
+        "cross-field",
+        "temporal"
+      ],
+      "measurable_here": true
+    },
+    "post_validation": {
+      "detector": "the five constraints in schema.py",
+      "faults_caught_of_40": 40,
+      "real_records_flagged": 172,
+      "leaked_fault_kinds": [],
+      "measurable_here": true
+    }
+  },
+  "with_lossy_extraction": {
+    "records_in": 400,
+    "records_out": 391,
+    "records_missing": 9,
+    "flagged_before": 172,
+    "flagged_after": 166,
+    "flagged_records_lost": 6,
+    "post_validation_noticed": 0,
+    "counter_noticed": 9,
+    "note": "post-validation sees only what arrives: its flagged count falls from 172 to 166 and no check fails"
+  }
+}
