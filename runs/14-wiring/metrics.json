@@ -1,0 +1,98 @@
+{
+  "stores": {
+    "relational": {
+      "entity_rows": 400,
+      "name_rows": 240
+    },
+    "similarity": {
+      "entries": 640
+    },
+    "graph": {
+      "name_nodes": 453,
+      "edges": 545
+    }
+  },
+  "tenants": {
+    "a": 300,
+    "b": 100,
+    "b_jurisdiction": "DE"
+  },
+  "listings_loaded": 19635,
+  "isolation": {
+    "probe_name": "100 SIDE INVESTMENT LIMITED LIABILITY COMPANY",
+    "probe_owner": "1NCHD9OXATJCZ2ACYD05",
+    "probe_owner_tenant": "a",
+    "naive_leaks": {
+      "Relational": 1,
+      "Similarity": 1,
+      "Graph": 1
+    },
+    "scoped_leaks": {
+      "Relational": 0,
+      "Similarity": 0,
+      "Graph": 0
+    }
+  },
+  "normalization": {
+    "similarity_entries": 640,
+    "empty_key_entries": 183,
+    "empty_key_entities": 93,
+    "graph_empty_key_edges": 93,
+    "lookup_empty_unfiltered": 93,
+    "lookup_empty_tenant_b": 1
+  },
+  "delta": {
+    "status_change": {
+      "lei": "2138003KKUDFEUMQUR07",
+      "relational_touched": 1,
+      "similarity_touched": 0,
+      "graph_touched": 0
+    },
+    "rename": {
+      "lei": "21380022TACOY72IBX08",
+      "from": "JPMorgan Global Emerging Markets Hybrid Fund (QDII)",
+      "to": "JPMorgan Global Emerging Markets Hybrid Fund (QDII) HOLDING",
+      "relational_touched": 2,
+      "similarity_touched": 2,
+      "graph_touched": 2
+    }
+  },
+  "delete": {
+    "target_lei": "21380052EDE2C3IEYR60",
+    "target_names": 5,
+    "probe": "BCS Holding, Limited Liability Company",
+    "naive": {
+      "rows_deleted": 5,
+      "residuals": {
+        "relational": 0,
+        "similarity": 1,
+        "graph": 1
+      },
+      "audit_rows": 0
+    },
+    "propagated": {
+      "rows_deleted": 13,
+      "breakdown": {
+        "relational": 5,
+        "similarity": 5,
+        "graph": 3
+      },
+      "residuals": {
+        "relational": 0,
+        "similarity": 0,
+        "graph": 0
+      },
+      "audit_rows": 1
+    },
+    "rebuild": {
+      "residuals": {
+        "similarity": 0,
+        "graph": 0,
+        "rows_reindexed": 1177
+      }
+    }
+  },
+  "timing": {
+    "build_all_three_ms": 4.261
+  }
+}

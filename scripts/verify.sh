@@ -36,6 +36,7 @@ run "chapter 9 graph"   env -u PYTHONPATH python3 -m cbg.graph_query --quiet --o
 run "chapter 11 extraction" env -u PYTHONPATH python3 -m cbg.extraction --quiet --out tmp/verify-ch11
 run "chapter 12 policy"  env -u PYTHONPATH python3 -m cbg.degradation --quiet --out tmp/verify-ch12
 run "chapter 13 drift"   env -u PYTHONPATH python3 -m cbg.drift --quiet --out tmp/verify-ch13
+run "chapter 14 wiring"  env -u PYTHONPATH python3 -m cbg.wiring --quiet --out tmp/verify-ch14
 run "chapter 15 ledger"  env -u PYTHONPATH python3 -m cbg.ledger --quiet --out tmp/verify-ch15
 run "appendix B expressions" env -u PYTHONPATH python3 -m cbg.expressions --quiet --out tmp/verify-expB
 run "appendix C linter"  env -u PYTHONPATH python3 -m cbg.evallint --quiet --out tmp/verify-expC
