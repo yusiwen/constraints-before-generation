@@ -57,6 +57,21 @@ assert "grep -q '"zh"' theme/lang.js && grep -q '"en"' theme/lang.js" "switcher 
 assert "grep -q 'CC BY-NC-SA' book/index.html && grep -q 'Apache-2.0' book/index.html" "landing page states both licences"
 assert "diff <(ls book/zh/*/index.html | wc -l) <(ls book/en/*/index.html | wc -l)" "same page count in both builds"
 
+# Every page SUMMARY promises must reach disk. A summary entry that mdBook silently drops
+# (a top-level link after a list, for instance) leaves an empty directory and a 404 on the
+# published site - which is exactly how the appendices went missing until chapter 22 of the
+# build log was read. Parse the summary, check the artefact.
+missing=""
+for lang in zh en; do
+  while read -r rel; do
+    [ -z "$rel" ] && continue
+    page="${rel%.md}"
+    page="${page%index}"
+    [ -f "book/$lang/${page}index.html" ] || missing="$missing $lang:$rel"
+  done < <(grep -o '([^)]*\.md)' "src/$lang/SUMMARY.md" | tr -d '()')
+done
+assert "[ -z \"$missing\" ]" "every summary page rendered (${missing:-all present})"
+
 echo
 if [ "$FAIL" -ne 0 ]; then
   echo "verify: FAILED -> ${FAILED}"
