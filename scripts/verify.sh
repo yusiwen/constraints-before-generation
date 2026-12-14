@@ -32,6 +32,7 @@ run "chapter 5 cost"      env -u PYTHONPATH python3 -m cbg.cost --quiet --out tm
 run "chapter 6 insertion" env -u PYTHONPATH python3 -m cbg.insertion --quiet --out tmp/verify-ch6
 run "chapter 7 gate"     env -u PYTHONPATH python3 -m cbg.builder_gate --quiet --out tmp/verify-ch7
 run "chapter 8 arms"    env -u PYTHONPATH python3 -m cbg.entity_eval --quiet --out tmp/verify-ch8
+run "chapter 9 graph"   env -u PYTHONPATH python3 -m cbg.graph_query --quiet --out tmp/verify-ch9
 run "chapter 11 extraction" env -u PYTHONPATH python3 -m cbg.extraction --quiet --out tmp/verify-ch11
 run "chapter 12 policy"  env -u PYTHONPATH python3 -m cbg.degradation --quiet --out tmp/verify-ch12
 run "chapter 17 attrib"  env -u PYTHONPATH python3 -m cbg.attribution --quiet --out tmp/verify-ch17

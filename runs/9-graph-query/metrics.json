@@ -1,0 +1,82 @@
+{
+  "aliases_normalising_to_nothing": 92,
+  "corpus": {
+    "entities": 400,
+    "listings": 19635,
+    "aliases": 240
+  },
+  "queries": {
+    "Q1_single_node": {
+      "description": "aliases of one entity",
+      "naive_join": {
+        "answers": 1,
+        "work": 400,
+        "ms": 0.076
+      },
+      "indexed_join": {
+        "answers": 1,
+        "work": 1,
+        "ms": 0.002
+      },
+      "graph_walk": {
+        "answers": 1,
+        "work": 2,
+        "ms": 0.002
+      }
+    },
+    "Q2_one_hop": {
+      "description": "entity behind one alias",
+      "naive_join": {
+        "answers": 1,
+        "work": 400,
+        "ms": 1.208
+      },
+      "indexed_join": {
+        "answers": 1,
+        "work": 1,
+        "ms": 0.005
+      },
+      "graph_walk": {
+        "answers": 1,
+        "work": 1,
+        "ms": 0.005
+      }
+    },
+    "Q3_three_hops": {
+      "description": "alias that resolves to two entities",
+      "naive_join": {
+        "answers": 0,
+        "work": 59200,
+        "ms": 166.744
+      },
+      "indexed_join": {
+        "answers": 0,
+        "work": 148,
+        "ms": 0.442
+      },
+      "graph_walk": {
+        "answers": 0,
+        "work": 161,
+        "ms": 0.507
+      }
+    },
+    "Q4_aggregation": {
+      "description": "lapse rate per jurisdiction",
+      "naive_join": {
+        "answers": 5,
+        "work": 400,
+        "ms": 0.149
+      },
+      "indexed_join": {
+        "answers": 5,
+        "work": 1,
+        "ms": 0.047
+      },
+      "graph_walk": {
+        "answers": 5,
+        "work": 40985,
+        "ms": 1.91
+      }
+    }
+  }
+}
