@@ -1,0 +1,72 @@
+{
+  "drift": {
+    "batch_a": 400,
+    "batch_b": 400,
+    "same_lei": 400,
+    "only_in_a": 0,
+    "only_in_b": 0,
+    "records_with_any_change": 1,
+    "changed_by_field": {
+      "lastUpdateDate": 1,
+      "registrationStatus": 1
+    },
+    "constraint_firings_a": {
+      "C1": 0,
+      "C2": 0,
+      "C3": 0,
+      "C4": 0,
+      "C5": 172
+    },
+    "constraint_firings_b": {
+      "C1": 0,
+      "C2": 0,
+      "C3": 0,
+      "C4": 0,
+      "C5": 173
+    },
+    "firing_shift": {
+      "C1": 0,
+      "C2": 0,
+      "C3": 0,
+      "C4": 0,
+      "C5": 1
+    },
+    "examples": [
+      {
+        "lei": "1595B203FYD4WDPJGJ55",
+        "changed": {
+          "registrationStatus": [
+            "ISSUED",
+            "LAPSED"
+          ],
+          "lastUpdateDate": [
+            "2026-11-12T08:02:43Z",
+            "2026-12-12T05:30:02Z"
+          ]
+        }
+      }
+    ]
+  },
+  "batch_b_meta": {
+    "goldenCopy": [
+      "2026-12-13T16:00:00Z"
+    ],
+    "records": 400
+  },
+  "migration": {
+    "records": 400,
+    "full_counts": {
+      "admitted": 216,
+      "admitted_uncertain": 184
+    },
+    "incremental_counts": {
+      "admitted": 216,
+      "admitted_uncertain": 184
+    },
+    "mismatches": 0,
+    "mismatch_examples": [],
+    "dual_storage_bytes": 13296,
+    "single_storage_bytes": 6640,
+    "dual_overhead": "2.00x"
+  }
+}

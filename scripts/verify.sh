@@ -35,6 +35,7 @@ run "chapter 8 arms"    env -u PYTHONPATH python3 -m cbg.entity_eval --quiet --o
 run "chapter 9 graph"   env -u PYTHONPATH python3 -m cbg.graph_query --quiet --out tmp/verify-ch9
 run "chapter 11 extraction" env -u PYTHONPATH python3 -m cbg.extraction --quiet --out tmp/verify-ch11
 run "chapter 12 policy"  env -u PYTHONPATH python3 -m cbg.degradation --quiet --out tmp/verify-ch12
+run "chapter 13 drift"   env -u PYTHONPATH python3 -m cbg.drift --quiet --out tmp/verify-ch13
 run "chapter 17 attrib"  env -u PYTHONPATH python3 -m cbg.attribution --quiet --out tmp/verify-ch17
 run "chapter 19 anti"    env -u PYTHONPATH python3 -m cbg.antipatterns --quiet --out tmp/verify-ch19
 run "pasted code"        python3 scripts/check-pasted-code.py --quiet
