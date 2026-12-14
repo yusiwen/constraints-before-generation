@@ -300,6 +300,62 @@ def check_terms(root: Path, errs: list[str]) -> None:
             errs.append(f"terms: {et!r} is in terms.tsv but not in the English appendix")
 
 
+# Closers every chapter carries in both editions. A section present in one language only is
+# how a translation quietly becomes a different book, so the parity check asserts these exist
+# together - the same failure the pasted-code checker blocks for code blocks.
+# (name, zh matcher, en matcher). The summary matcher anchors on the start of the heading, so
+# "Five, one sentence each" does not count as a summary; the other two look for the phrase
+# anywhere, because appendix F titles its section "Running the exercises".
+STRUCTURAL = (
+    ("summary", lambda h: h.startswith("## 一句话"), lambda h: h.startswith("## one sentence")),
+    ("run-it", lambda h: "自己跑一遍" in h, lambda h: "run it yourself" in h),
+    ("exercises", lambda h: "练习" in h, lambda h: "exercises" in h),
+)
+
+# A citation can name several chapters at once ("第 5、12 章", "chapters 5, 8 and 11"), so both
+# patterns capture the whole group and the numbers are split out of it.
+ZH_CHAPTER_REF = re.compile(r"第\s*(\d+(?:\s*[、,，和与及]\s*\d+)*)\s*章")
+EN_CHAPTER_REF = re.compile(r"[Cc]hapters?\s+(\d+(?:\s*(?:,\s*and\s+|,\s*|and\s+)\s*\d+)*)")
+
+
+def _numbers(group: str) -> set[int]:
+    return {int(n) for n in re.findall(r"\d+", group)}
+
+
+def chapter_refs(text: str, lang: str) -> set[int]:
+    pattern = ZH_CHAPTER_REF if lang == "zh" else EN_CHAPTER_REF
+    out: set[int] = set()
+    for group in pattern.findall(text):
+        out |= _numbers(group)
+    return out
+
+
+def strip_blocks(text: str) -> str:
+    """Citations inside fenced blocks are code, and code is covered by check_code."""
+    return re.sub(r"^```.*?^```", "", text, flags=re.S | re.M)
+
+
+def check_parity(root: Path, errs: list[str]) -> None:
+    zh, en = chapter_dirs(root, "zh"), chapter_dirs(root, "en")
+    for slug in sorted(set(zh) & set(en)):
+        tz, te = read(zh[slug] / CHAPTER), read(en[slug] / CHAPTER)
+        if status_of(tz) == "outline" or status_of(te) == "outline":
+            continue
+        rz = chapter_refs(strip_blocks(tz), "zh")
+        re_ = chapter_refs(strip_blocks(te), "en")
+        for n in sorted(rz - re_):
+            errs.append(f"parity: {slug} cites chapter {n} in zh but not in en")
+        for n in sorted(re_ - rz):
+            errs.append(f"parity: {slug} cites chapter {n} in en but not in zh")
+        heads_z = [l.lower() for l in tz.splitlines() if l.startswith("## ")]
+        heads_e = [l.lower() for l in te.splitlines() if l.startswith("## ")]
+        for name, mz, me in STRUCTURAL:
+            hz = any(mz(h) for h in heads_z)
+            he = any(me(h) for h in heads_e)
+            if hz != he:
+                errs.append(f"parity: {slug} has the {name} section in {'zh' if hz else 'en'} only")
+
+
 CHECKS = (
     ("structure", check_twins),
     ("numbering", check_numbering),
@@ -308,6 +364,7 @@ CHECKS = (
     ("figures", check_figures),
     ("assets", check_assets),
     ("terms", check_terms),
+    ("parity", check_parity),
 )
 
 
@@ -401,6 +458,24 @@ def selftest() -> int:
         (p / "src" / "en" / "appendix-a-terms" / CHAPTER).write_text(
             "<!-- status: outline -->\n# Terms\nno pairs here\n", encoding="utf-8")
         expect("a term missing from the English appendix is caught", p, "not in the English appendix")
+
+        p = _fixture(tmp / "dropped-section")
+        (p / "src" / "zh" / "01-chapter" / CHAPTER).write_text(
+            "<!-- status: draft -->\n# 中文\n\n```python\nprint(1)\n```\n\n## 练习\n\n一、二。\n",
+            encoding="utf-8",
+        )
+        (p / "src" / "en" / "01-chapter" / CHAPTER).write_text(
+            "<!-- status: draft -->\n# English\n\n```python\nprint(1)\n```\n",
+            encoding="utf-8",
+        )
+        expect("a section present in one edition only is caught", p, "parity:")
+
+        p = _fixture(tmp / "dropped-ref")
+        for lang in LANGS:
+            body = ("<!-- status: draft -->\n# " + ("中文" if lang == "zh" else "English")
+                    + "\n\n```python\nprint(1)\n```\n\n" + ("参见第 7 章。" if lang == "zh" else "see nothing.") + "\n")
+            (p / "src" / lang / "01-chapter" / CHAPTER).write_text(body, encoding="utf-8")
+        expect("a cross-reference present in one edition only is caught", p, "cites chapter 7 in zh")
 
         p = _fixture(tmp / "statusless")
         (p / "src" / "zh" / "01-chapter" / CHAPTER).write_text("# 标题\n", encoding="utf-8")

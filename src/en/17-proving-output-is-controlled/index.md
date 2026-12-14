@@ -1,6 +1,6 @@
 <!-- status: draft -->
 
-# Proving the Output Is Controlled
+# Chapter 17　Proving the Output Is Controlled
 
 > **Thesis**: Constraint-violation rate, extraction accuracy, alignment accuracy, refusal rate, and a taxonomy that attributes each failure to the model, the ontology, or the data.
 >

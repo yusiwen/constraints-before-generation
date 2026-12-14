@@ -1,6 +1,6 @@
 <!-- status: draft -->
 
-# How a RAG System Breaks Without an Ontology
+# Chapter 1　How a RAG System Breaks Without an Ontology
 
 > **Thesis**: Three failure modes — one entity under three names, facts with no provenance, relations nobody can trace back — are not model-capability problems. They are missing contracts. The book's problem set starts here.
 >

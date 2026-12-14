@@ -151,6 +151,16 @@ Milliseconds change with the machine, so is "p95 was 2.5 µs last month, 3.1 thi
 
 Together: the ledger's value is in structure and trend, not in the second decimal place.
 
+## The ledger is kept monthly: which line moves first
+
+A one-off benchmark does not tell you the trend. Keep the same ledger monthly and you can see one line move before another, and the order is itself diagnostic:
+
+1. **The review queue moves first.** Data drift (chapter 13's 0.25% per day) pushes the firing count up before anything else, so human workload changes first;
+2. **Storage moves next.** Spans and violation rows grow linearly with record count, and spans grow "one more column per field added";
+3. **Latency moves last, and often does not move at all.** A check at 2.31 microseconds per record is still 2.31 microseconds per record when the data grows tenfold — the day it becomes a problem is the day it lands in the online path, not the day the data grew.
+
+So "the system got slower" is usually false in this book's ledger; **either the human queue got longer, or some check was moved onto the request path.**
+
 ## A counter-example: putting p95 into an SLA
 
 The most common misuse: **copying the ledger's p95 into an SLA.**
@@ -205,6 +215,10 @@ def validation_latency(records: list[dict], repeats: int = 200) -> dict:
 ```
 
 Two things to notice. **Throughput takes the best round** (the question is what this code costs, not what the machine was doing meanwhile), while **percentiles take every sample** (the question is what the distribution looks like). Those two choices are deliberately opposite: one removes noise, the other preserves it. A ledger that mixes them is incomparable — "p99 from the best round" and "p99 from all rounds" can differ by a factor of two.
+
+## One sentence
+
+**The ledger's job is not to prove the system is fast; it is to give "fast" a denominator.** Of the twelve rows here, machine time is 10⁻³ seconds, the review queue is 10² items, storage is 10⁶ bytes — three magnitudes, three different stages at which they bottleneck. And the 12× gap between p99 and max is the reminder: **the same code, at batch scope and at online scope, gives two answers**, and the ledger has to say which scope it is speaking in.
 
 ## Run it yourself
 

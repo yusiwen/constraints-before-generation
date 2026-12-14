@@ -97,7 +97,7 @@ Q4 asks for the lapse rate per jurisdiction. It has nothing to do with graphs: s
 
 Two orders of magnitude worse. The reason is plain: a graph is good at "follow the edge to the next node", while aggregation is "look at one field of every node" — precisely what a graph is worst at. Move that workload in and you get a slower, costlier system that also has to keep two copies of the data consistent.
 
-## Three things that are expensive to put in a graph
+## Three question types that get pushed into a graph, and get slow
 
 Besides aggregation, three question types get pushed into graphs and then get slow.
 
@@ -156,6 +156,10 @@ graph_query: Q3_three_hops disagrees across arms: {'naive_join': 8464, ...}
 It caught two things while this chapter was written. One was **the graph arm missing legal-name edges** — only alias edges were built, so the three-hop arm undercounted by 1,380 against another arm. The other was **the index arm indexing legal names only**, so alias queries returned 0 for Q2.
 
 Both were the same class of error: **three implementations silently answering different questions.** A performance comparison only means something when the answers agree, and that premise does not hold itself up — it needs an assertion. The rule generalises to any "A is faster than B" claim: **first prove A and B answer the same question, then compare times.**
+
+## One sentence
+
+**Every question a graph can answer, an index join can answer too; the graph's real contribution is writing a path as a path.** So the question is not "should we adopt a graph" but "in my workload, how much is variable-length path queries and how much is aggregation". This chapter's four rows are the first measurement of those two shares: on the three-hop question the graph ties with the index join (0.51 against 0.44 ms) and on aggregation it is two orders of magnitude slower (40,985 operations against 400). On this data the answer is not to change engines — and that conclusion is computed, not a preference.
 
 ## Run it yourself
 

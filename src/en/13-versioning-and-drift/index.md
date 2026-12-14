@@ -179,6 +179,10 @@ Those three are what "most of the cost is hidden" means: none appears in any bat
 
 The last row is the one most often skipped: **confirm the baseline has not drifted before discussing rule migration.** This chapter's 172 → 173 is the reminder — change rules and data on the same day and no later difference can be attributed (chapter 17's attribution stops working).
 
+## One sentence
+
+**Drift's cost is not in the data; it is that yesterday's conclusion stops holding while you believe it is the same batch.** Two numbers in this chapter pin it down: one field change per 400 records per day (about 20% after a quarter), and zero disagreements between incremental and full recomputation across one v1→v2 migration — the latter is good news, but it holds only when the change adds a rule, does not change severity, and no field was touched by the same batch, and those conditions have to be re-checked every time, because the data itself is moving.
+
 ## Run it yourself
 
 ```bash

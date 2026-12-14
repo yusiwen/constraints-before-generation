@@ -1,6 +1,6 @@
 <!-- status: draft -->
 
-# Entity Resolution and Alignment
+# Chapter 8　Entity Resolution and Alignment
 
 > **Thesis**: The hard part is not similarity scoring but level confusion: treating department and position as the same layer breaks every downstream constraint.
 >

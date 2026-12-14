@@ -65,6 +65,18 @@ Honestly: from judgement. Nothing in this chapter shows 0.60 is more correct tha
 
 **Three, permit changes but require a trace.** A threshold that moved gets its own ledger line: before, after, who, why. Chapter 13's rule — a definition change gets its own line — applies here word for word.
 
+## Three exit paths, not one
+
+"Exit" is not a single action. On this repository's signals there are three roads:
+
+**One, stop building.** The trigger is `silent_without_ontology < 0.10`: removing the ontology loses nothing. The cleanest road, and the rarest.
+
+**Two, shrink the scope.** The trigger is `violation_rate > 0.60` or `review_load_per_1000 > 500`. Both point at the same thing: **the constraints are describing the shape of the data, not a defect.** The action is not deleting rules but moving them from error to warn (chapter 12's 16-cell matrix is what prices that move).
+
+**Three, migrate the data source.** The trigger is `drift_per_day > 0.01`. This one is most often misread as "the ontology stopped working", when it is the opposite: the ontology still works and **its input is moving**. Replacing the ontology here is wasted effort — chapter 13's 0.25% per day already says the baseline will have drifted away within a quarter.
+
+What all three share: **none of them is called "try another model".** That is not a position; it is that none of this chapter's six signals is a model metric.
+
 ## Why most teams never exit
 
 Nobody argues against exit criteria, and yet projects never exit. Three reasons, each visible in this chapter's signals.

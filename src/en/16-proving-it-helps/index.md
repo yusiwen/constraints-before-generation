@@ -1,6 +1,6 @@
 <!-- status: draft -->
 
-# Proving the Ontology Pays
+# Chapter 16　Proving the Ontology Pays
 
 > **Thesis**: Coverage and consistency are entry tickets. The real evidence is ablation: remove the constraint layer and measure what falls. If nothing falls, the layer should not have been built.
 >
@@ -105,9 +105,19 @@ I am not going to bury that sentence, because it is exactly what an ablation is 
 
 An ablation that reports only what improved is a sales document. The same two runs also give the cost: 0.003 ms per record median without the layer, 0.009 ms with it, and p95 of 0.009 against 0.019. Three times the per-record time, both in the microsecond range, no model called.
 
-That is the entire price of distinguishability in this pipeline: three microseconds per record. It is worth writing down precisely because it is unimpressive — a layer that costs nothing and moves nothing is a curiosity, while a layer that costs nothing and turns 40 silent admissions into 0 is a bargain. If the number had come out at 40 ms, the same table would have forced a different conversation about where the layer runs, and chapter 15 does that arithmetic for the parts that call a model.
+That is the entire price of distinguishability in this pipeline: three microseconds per record. It is worth writing down precisely because it is unimpressive — a layer that costs nothing and moves nothing is a curiosity, while a layer that costs nothing and turns 40 silently admitted faults into 0 is a bargain. If the number had come out at 40 ms, the same table would have forced a different conversation about where the layer runs, and chapter 15 does that arithmetic for the parts that call a model.
 
 Two caveats on the timing. It is a single machine, single process, no concurrency, measured in Python; treat it as a ratio, not a capacity plan. Re-running the same command gives values a few microseconds apart — one re-run here reported 0.006 ms for the unconstrained arm rather than 0.003 — which is why the numbers below are quoted from the committed `runs/0-batch0/metrics.json` rather than from whatever the last run printed. And the median hides the tail: p95 is twice the median, which is what you expect when a few records take the cross-field path more than once.
+
+## The difference is not a benefit
+
+One boundary has to be stated: 40 → 0 is a **difference**, not a benefit.
+
+A benefit is how much better a downstream decision got: how many bad customers were let through, how many good ones were wrongly refused, how many documents an auditor had to read. None of those can be measured here, because the real data carries no labels — we do not know which of the 172 lapsed rows is a genuine defect and which is simply a registration nobody renewed. No labels, no benefit: only a difference.
+
+That is not a shortcoming of this book, it is the ordinary situation of this class of system: a validation layer yields a difference immediately, while a benefit waits for downstream metrics to exist, and downstream metrics are usually read quarterly. So the honest sentence is "difference 40 → 0, benefit not measured", not a benefit claim hung on a difference.
+
+A note on sample size. Of the 40 faults, 40 were silently admitted and the number moves to 0; that difference has no interesting statistical significance because it sits at the boundary (all to none, and any test returns an extreme). What deserves care is the reverse case: if the ablation produced 40 → 36, four records out of n=40 would justify nothing, and the right move would be to enlarge the fault set rather than announce an effect.
 
 ## Who gets judged when nothing moves
 

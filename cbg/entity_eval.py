@@ -142,12 +142,16 @@ def build_negatives(records: list[dict], *, seed: int = 20261212, hard: int = 15
 def score(pairs: list[dict], arm) -> dict:
     tp = fp = fn = tn = 0
     per_script = defaultdict(lambda: {"pos": 0, "hit": 0})
+    per_type = defaultdict(lambda: {"pos": 0, "hit": 0})
     misses = []
     false_pos = []
     for p in pairs:
         hit = bool(arm(p["left"], p["right"]))
         if p["label"] == "SAME":
             per_script[p["script"]]["pos"] += 1
+            per_type[p.get("aliasType", "?")]["pos"] += 1
+            if hit:
+                per_type[p.get("aliasType", "?")]["hit"] += 1
             if hit:
                 tp += 1
                 per_script[p["script"]]["hit"] += 1
@@ -176,6 +180,10 @@ def score(pairs: list[dict], arm) -> dict:
             k: round(v["hit"] / v["pos"], 4) for k, v in sorted(per_script.items()) if v["pos"]
         },
         "positives_by_script": {k: v["pos"] for k, v in sorted(per_script.items())},
+        "recall_by_alias_type": {
+            k: round(v["hit"] / v["pos"], 4) for k, v in sorted(per_type.items()) if v["pos"]
+        },
+        "hits_by_alias_type": {k: f"{v['hit']}/{v['pos']}" for k, v in sorted(per_type.items()) if v["pos"]},
         "misses": [{"left": m["left"][:60], "right": m["right"][:60], "script": m["script"]} for m in misses[:8]],
         "false_positives": [
             {
@@ -235,6 +243,14 @@ def run(out: Path, *, seed: int = 20261212) -> dict:
         "跨源那一半在这份数据上无法机械获得真值，因此未测量——不是通过，是没做。",
         "",
         "正例按别名类型：" + json.dumps(result["gold"]["positives_by_alias_type"], ensure_ascii=False),
+        "",
+        "各判据按别名类型的命中/正例：",
+        "",
+    ]
+    for name, m in result["arms"].items():
+        hits = m.get("hits_by_alias_type", {})
+        lines.append(f"- `{name}`: " + ", ".join(f"{k} {v}" for k, v in hits.items()))
+    lines += [
         "",
     ]
     (out / "report.md").write_text("\n".join(lines), encoding="utf-8")

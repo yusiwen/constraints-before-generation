@@ -1,6 +1,6 @@
 <!-- status: draft -->
 
-# Six Reasons and Three Refusals
+# Chapter 4　Six Reasons and Three Refusals
 
 > **Thesis**: Six conditions that justify an ontology and three that rule one out, written as a checklist a reader can use to refuse their own project before spending anything.
 >

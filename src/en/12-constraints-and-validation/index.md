@@ -1,6 +1,6 @@
 <!-- status: draft -->
 
-# Constraints and Validation
+# Chapter 12　Constraints and Validation
 
 > **Thesis**: How to land five constraint kinds — type, cardinality, range, temporal, cross-field — and what each degradation strategy (drop, mark uncertain, refuse) costs.
 >

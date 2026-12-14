@@ -69,7 +69,7 @@ So the bootstrapping cost is: one or two people translating "what does not count
 A year after launch the problems are rarely "the constraint is wrong". They are these four.
 
 1. **Nobody owns it.** The rule lives on someone's branch; when he leaves nobody dares change it. The test is crude and effective: who made the last commit on this constraint, and are they still here. `git log` answers per constraint.
-2. **Changes have no exit.** Requirements move, rules do not, so downstream teams patch around them — chapter 19's fifth antipattern.
+2. **Changes have no exit.** Requirements move, rules do not, so downstream teams patch around them.
 3. **Severity drift.** Someone flips an error to a warning to unblock a release, and three months later nobody remembers why.
 4. **Rotting references.** The docs still say C5 is an error while the code says warning. This book gates two variants of that (`check-pasted-code.py`, `check-licences.py`); in most teams this one is caught by a human reading.
 

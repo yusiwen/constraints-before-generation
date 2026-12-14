@@ -37,6 +37,16 @@
         "cyrillic": 195,
         "latin": 26
       },
+      "recall_by_alias_type": {
+        "ALTERNATIVE_LANGUAGE_LEGAL_NAME": 0.0,
+        "PREVIOUS_LEGAL_NAME": 0.3191,
+        "TRADING_OR_OPERATING_NAME": 0.828
+      },
+      "hits_by_alias_type": {
+        "ALTERNATIVE_LANGUAGE_LEGAL_NAME": "0/99",
+        "PREVIOUS_LEGAL_NAME": "15/47",
+        "TRADING_OR_OPERATING_NAME": "77/93"
+      },
       "misses": [
         {
           "left": "百思德投资有限责任公司",
@@ -163,6 +173,16 @@
         "cyrillic": 195,
         "latin": 26
       },
+      "recall_by_alias_type": {
+        "ALTERNATIVE_LANGUAGE_LEGAL_NAME": 0.0,
+        "PREVIOUS_LEGAL_NAME": 0.1489,
+        "TRADING_OR_OPERATING_NAME": 0.2151
+      },
+      "hits_by_alias_type": {
+        "ALTERNATIVE_LANGUAGE_LEGAL_NAME": "0/99",
+        "PREVIOUS_LEGAL_NAME": "7/47",
+        "TRADING_OR_OPERATING_NAME": "20/93"
+      },
       "misses": [
         {
           "left": "百思德投资有限责任公司",
@@ -225,6 +245,16 @@
         "cjk": 18,
         "cyrillic": 195,
         "latin": 26
+      },
+      "recall_by_alias_type": {
+        "ALTERNATIVE_LANGUAGE_LEGAL_NAME": 0.0,
+        "PREVIOUS_LEGAL_NAME": 0.1489,
+        "TRADING_OR_OPERATING_NAME": 0.2151
+      },
+      "hits_by_alias_type": {
+        "ALTERNATIVE_LANGUAGE_LEGAL_NAME": "0/99",
+        "PREVIOUS_LEGAL_NAME": "7/47",
+        "TRADING_OR_OPERATING_NAME": "20/93"
       },
       "misses": [
         {
@@ -289,6 +319,16 @@
         "cyrillic": 195,
         "latin": 26
       },
+      "recall_by_alias_type": {
+        "ALTERNATIVE_LANGUAGE_LEGAL_NAME": 0.0,
+        "PREVIOUS_LEGAL_NAME": 0.2553,
+        "TRADING_OR_OPERATING_NAME": 0.2258
+      },
+      "hits_by_alias_type": {
+        "ALTERNATIVE_LANGUAGE_LEGAL_NAME": "0/99",
+        "PREVIOUS_LEGAL_NAME": "12/47",
+        "TRADING_OR_OPERATING_NAME": "21/93"
+      },
       "misses": [
         {
           "left": "百思德投资有限责任公司",
@@ -351,6 +391,16 @@
         "cjk": 18,
         "cyrillic": 195,
         "latin": 26
+      },
+      "recall_by_alias_type": {
+        "ALTERNATIVE_LANGUAGE_LEGAL_NAME": 0.0,
+        "PREVIOUS_LEGAL_NAME": 0.383,
+        "TRADING_OR_OPERATING_NAME": 0.5269
+      },
+      "hits_by_alias_type": {
+        "ALTERNATIVE_LANGUAGE_LEGAL_NAME": "0/99",
+        "PREVIOUS_LEGAL_NAME": "18/47",
+        "TRADING_OR_OPERATING_NAME": "49/93"
       },
       "misses": [
         {
@@ -480,6 +530,16 @@
         "cyrillic": 195,
         "latin": 26
       },
+      "recall_by_alias_type": {
+        "ALTERNATIVE_LANGUAGE_LEGAL_NAME": 0.0,
+        "PREVIOUS_LEGAL_NAME": 0.1489,
+        "TRADING_OR_OPERATING_NAME": 0.2151
+      },
+      "hits_by_alias_type": {
+        "ALTERNATIVE_LANGUAGE_LEGAL_NAME": "0/99",
+        "PREVIOUS_LEGAL_NAME": "7/47",
+        "TRADING_OR_OPERATING_NAME": "20/93"
+      },
       "misses": [
         {
           "left": "百思德投资有限责任公司",
@@ -542,6 +602,16 @@
         "cjk": 18,
         "cyrillic": 195,
         "latin": 26
+      },
+      "recall_by_alias_type": {
+        "ALTERNATIVE_LANGUAGE_LEGAL_NAME": 0.0,
+        "PREVIOUS_LEGAL_NAME": 0.3617,
+        "TRADING_OR_OPERATING_NAME": 0.6022
+      },
+      "hits_by_alias_type": {
+        "ALTERNATIVE_LANGUAGE_LEGAL_NAME": "0/99",
+        "PREVIOUS_LEGAL_NAME": "17/47",
+        "TRADING_OR_OPERATING_NAME": "56/93"
       },
       "misses": [
         {

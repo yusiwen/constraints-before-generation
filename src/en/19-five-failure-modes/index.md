@@ -1,6 +1,6 @@
 <!-- status: draft -->
 
-# Five Ways It Makes Things Worse
+# Chapter 19　Five Ways It Makes Things Worse
 
 > **Thesis**: Five shapes of an ontology that makes the system worse, each with a minimal reproduction and an exit plan. This chapter pays the debt the earlier ones incur.
 >

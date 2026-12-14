@@ -129,6 +129,12 @@ The counter should not watch a single total either. Three numbers together mean 
 
 A typical incident: upstream renames a column from `legal_name` to `legalName`, the parser stops matching, and the whole column becomes empty — but the record count is unchanged, so the counter stays quiet too. That class needs a fourth count, the non-empty rate per field, and in this book's constraint set that is exactly C2 (exactly one non-empty legal name). So C2's value is not what it catches but that **it is the only constraint that can speak at the counting layer**.
 
+## A common mistake: treating the prompt as the first layer
+
+Putting the prompt ahead of decoding and calling it "the first line of defence" is the most common design error in this class of system. The problem is not its effect but that **it makes the two layers below meaningless**: once a team believes "the model already knows not to emit bad values", decoding and validation get dropped as redundant, or get added with nobody watching the alarms. Counter-example four in chapter 19 is exactly this shape — infrastructure silently collapsed 91 names to the empty string while the report said everything was normal.
+
+The right placement is to treat the prompt as **a way to reduce noise**, not as a layer of defence. It is worth writing; it does not go in the three-layer table, because it has no failure signal.
+
 ## If you can afford only two
 
 Resources are never sufficient. According to this chapter's numbers, the priority order is:
