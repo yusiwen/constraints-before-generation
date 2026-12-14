@@ -24,7 +24,7 @@ The only external dependency is data, and the data ships with the repository.
 | `src/zh/`, `src/en/` | the manuscript, one directory per chapter |
 | `annotation/` | the human-annotation round's pairs and codebook (prepared, not run) |
 
-## Nineteen commands, seventeen chapters and appendices B, C and E
+## Twenty commands, eighteen chapters and appendices B, C and E
 
 | chapter | command | artefact |
 |---|---|---|
@@ -41,6 +41,7 @@ The only external dependency is data, and the data ships with the repository.
 | 20 | `python3 -m cbg.exit_criteria --out runs/20-exit` | six exit signals, the verdict, four threshold flip points |
 | E | `python3 -m cbg.standards --out runs/E-standards` | the standards register generated from the text, checked both ways |
 | 14 | `python3 -m cbg.wiring --out runs/14-wiring` | three stores: tenant filter, empty-key normalisation, two deltas, three delete arms |
+| 18 | `python3 -m cbg.operations --out runs/18-operations` | six patches in three columns, the provenance gate, four real anomaly buckets |
 | 11 | `python3 -m cbg.extraction --out runs/11-extraction` | structural loss in two formats, span verification rate |
 | 8 | `python3 -m cbg.entity_eval --out runs/8-entity-resolution` | four decision rules over 239 positives and 300 negatives |
 | 12 | `python3 -m cbg.degradation --out runs/12-degradation` | the cost matrix of four degradation strategies |
@@ -97,7 +98,7 @@ Then run `bash scripts/verify.sh`. It walks the assertions, the word bands, the 
 
 ## It can also be installed, but it does not need to be
 
-`pyproject.toml` declares no runtime dependencies, so `pip install -e .` buys you exactly one thing: a `cbg-run` command. The nineteen commands above work as `python3 -m cbg.xxx`, and on a machine where installing is impossible (offline, locked down) the book loses nothing.
+`pyproject.toml` declares no runtime dependencies, so `pip install -e .` buys you exactly one thing: a `cbg-run` command. The twenty commands above work as `python3 -m cbg.xxx`, and on a machine where installing is impossible (offline, locked down) the book loses nothing.
 
 ## The pasted code is checked, not copied
 

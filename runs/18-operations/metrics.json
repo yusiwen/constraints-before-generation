@@ -1,0 +1,144 @@
+{
+  "corpus": {
+    "records": 400,
+    "listings": 19635,
+    "faults": 40
+  },
+  "baseline": {
+    "admitted": 400,
+    "refused": 0
+  },
+  "thresholds": {
+    "flag_rate": 0.6,
+    "churn": 0.05
+  },
+  "patches": [
+    {
+      "id": "P1-renewal-order",
+      "change": "C6: nextRenewalDate must not precede lastUpdateDate",
+      "missing_fields": [
+        "regression_diff"
+      ],
+      "flagged": 168,
+      "newly_flagged": 168,
+      "flag_rate": 0.42,
+      "newly_caught": 0,
+      "verdict": "needs_review: a person decides, the numbers only bound the cost"
+    },
+    {
+      "id": "P2-jurisdiction-iso",
+      "change": "C3 widened: jurisdiction must be an ISO 3166-1 alpha-2 code",
+      "missing_fields": [
+        "regression_diff"
+      ],
+      "flagged": 2,
+      "newly_flagged": 2,
+      "flag_rate": 0.005,
+      "newly_caught": 0,
+      "verdict": "reject: no fault caught and nothing to gain"
+    },
+    {
+      "id": "P3-empty-alias-key",
+      "change": "C7: no alias may normalise to the empty string",
+      "missing_fields": [],
+      "flagged": 78,
+      "newly_flagged": 78,
+      "flag_rate": 0.195,
+      "newly_caught": 0,
+      "verdict": "needs_review: a person decides, the numbers only bound the cost"
+    },
+    {
+      "id": "P4-alias-length",
+      "change": "C8: an alias longer than 200 characters is suspect",
+      "missing_fields": [
+        "author",
+        "rationale",
+        "span",
+        "regression_diff"
+      ],
+      "flagged": 0,
+      "newly_flagged": 0,
+      "flag_rate": 0.0,
+      "newly_caught": 0,
+      "verdict": "reject: no fault caught and nothing to gain"
+    },
+    {
+      "id": "P5-lapsed-active",
+      "change": "C5 tightened: LAPSED registration with ACTIVE entity is an error",
+      "missing_fields": [
+        "author",
+        "span",
+        "regression_diff"
+      ],
+      "flagged": 172,
+      "newly_flagged": 172,
+      "flag_rate": 0.43,
+      "newly_caught": 0,
+      "verdict": "needs_review: a person decides, the numbers only bound the cost"
+    },
+    {
+      "id": "P6-creation-after-update",
+      "change": "C9: creationDate must not follow lastUpdateDate",
+      "missing_fields": [
+        "author",
+        "rationale",
+        "span",
+        "regression_diff"
+      ],
+      "flagged": 0,
+      "newly_flagged": 0,
+      "flag_rate": 0.0,
+      "newly_caught": 0,
+      "verdict": "reject: no fault caught and nothing to gain"
+    }
+  ],
+  "outcomes": {
+    "accept": 0,
+    "needs_review": 3,
+    "reject": 3,
+    "refused": 5
+  },
+  "incoming_bad_samples": {
+    "rows": [
+      {
+        "shape": "renewal_before_update",
+        "records": 168,
+        "refused_already": 0,
+        "admitted_flagged": 168,
+        "admitted_clean": 0,
+        "bucket": "flagged_by_other"
+      },
+      {
+        "shape": "alias_normalises_empty",
+        "records": 78,
+        "refused_already": 0,
+        "admitted_flagged": 53,
+        "admitted_clean": 25,
+        "bucket": "mixed"
+      },
+      {
+        "shape": "lapsed_but_active",
+        "records": 172,
+        "refused_already": 0,
+        "admitted_flagged": 172,
+        "admitted_clean": 0,
+        "bucket": "flagged_by_other"
+      },
+      {
+        "shape": "jurisdiction_outside_iso",
+        "records": 2,
+        "refused_already": 0,
+        "admitted_flagged": 1,
+        "admitted_clean": 1,
+        "bucket": "mixed"
+      }
+    ],
+    "totals": {
+      "samples": 420,
+      "unique_records": 197,
+      "refused_already": 0,
+      "admitted_flagged": 394,
+      "admitted_clean": 26
+    }
+  }
+}
