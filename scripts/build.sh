@@ -26,17 +26,33 @@ BASE="${SITE_BASE:-}"
 # broken chapter, a killed process) then leaves the previous book/ intact, instead of
 # a half-written site whose remaining pages the gate's assertions would happily pass.
 rm -rf "$STAGE"
+BUILD_LOG=tmp/build.log
+mkdir -p tmp
 
-python3 scripts/sync-assets.py
+# mdBook runs through `nix develop` when mdbook is not on PATH, and a nix evaluation
+# failure prints one line of diagnostic buried in flake output. Keep the whole log and
+# show its tail on failure, so an intermittent red build leaves evidence instead of a
+# bare non-zero exit.
+if ! python3 scripts/sync-assets.py >> "$BUILD_LOG" 2>&1; then
+  echo "build: sync-assets failed; see $BUILD_LOG" >&2; tail -20 "$BUILD_LOG" >&2; exit 1
+fi
 
-MDBOOK_OUTPUT__HTML__SITE_URL="$BASE/" "$MD" build --dest-dir "$STAGE/zh"
+if ! MDBOOK_OUTPUT__HTML__SITE_URL="$BASE/" "$MD" build --dest-dir "$STAGE/zh" >> "$BUILD_LOG" 2>&1; then
+  echo "build: the zh edition failed; last 30 lines of $BUILD_LOG:" >&2
+  tail -30 "$BUILD_LOG" >&2
+  exit 1
+fi
 
-MDBOOK_BOOK__TITLE="Constraints Before Generation" \
+if ! MDBOOK_BOOK__TITLE="Constraints Before Generation" \
 MDBOOK_BOOK__DESCRIPTION="Ontologies, Verification, and Exit Criteria for LLM Systems" \
 MDBOOK_BOOK__LANGUAGE="en" \
 MDBOOK_BOOK__SRC="src/en" \
 MDBOOK_OUTPUT__HTML__SITE_URL="$BASE/en/" \
-  "$MD" build --dest-dir "$STAGE/en"
+  "$MD" build --dest-dir "$STAGE/en" >> "$BUILD_LOG" 2>&1; then
+  echo "build: the en edition failed; last 30 lines of $BUILD_LOG:" >&2
+  tail -30 "$BUILD_LOG" >&2
+  exit 1
+fi
 
 mkdir -p book
 rm -rf book/zh book/en
