@@ -1,0 +1,76 @@
+{
+  "resolve": {
+    "unused_but_constrained": {
+      "category": "C3",
+      "headquartersAddress": "C3",
+      "initialRegistrationDate": "C4",
+      "registeredAs": "C3"
+    },
+    "needed_by_nobody": [
+      "corroborationLevel"
+    ],
+    "needed_by_nobody_count": 1,
+    "fields": 18,
+    "demanded": [
+      "conformityFlag",
+      "creationDate",
+      "entityStatus",
+      "jurisdiction",
+      "lastUpdateDate",
+      "legalAddress",
+      "legalForm",
+      "legalName",
+      "legalNameLang",
+      "lei",
+      "nextRenewalDate",
+      "otherNames",
+      "registrationStatus"
+    ],
+    "demanded_count": 13,
+    "unused": [
+      "category",
+      "corroborationLevel",
+      "headquartersAddress",
+      "initialRegistrationDate",
+      "registeredAs"
+    ],
+    "unused_count": 5,
+    "relations": [
+      "@address_history",
+      "@alias->entity",
+      "@alias->listing",
+      "@entity->entity"
+    ],
+    "questions": 18,
+    "blocked": [
+      {
+        "id": "CQ13",
+        "question": "Who is the legal parent of this entity?",
+        "missing": [
+          "parentLei"
+        ]
+      },
+      {
+        "id": "CQ14",
+        "question": "What is the ownership chain up to the ultimate parent?",
+        "missing": [
+          "parentLei"
+        ]
+      },
+      {
+        "id": "CQ16",
+        "question": "What was this entity's address at a given date?",
+        "missing": [
+          "@address_history"
+        ]
+      }
+    ],
+    "blocked_count": 3,
+    "answerable_count": 15
+  },
+  "artefacts": {
+    "declared": 6,
+    "present": 6,
+    "missing": []
+  }
+}
