@@ -1,0 +1,180 @@
+{
+  "records": 400,
+  "candidates": [
+    {
+      "id": "P1",
+      "statement": "Every LEI is exactly 20 characters.",
+      "field": "lei",
+      "fires": 0,
+      "undecided": 0,
+      "flags": [
+        "vacuous"
+      ],
+      "reasons": [
+        "fires on no real record: it can never fail"
+      ],
+      "verdict": "reject"
+    },
+    {
+      "id": "P2",
+      "statement": "A GB legal name must contain the word FUND.",
+      "field": "legalName",
+      "fires": 95,
+      "undecided": 0,
+      "flags": [
+        "localised"
+      ],
+      "reasons": [
+        "every hit shares category=GENERAL: the rule is about a slice"
+      ],
+      "verdict": "needs_review"
+    },
+    {
+      "id": "P3",
+      "statement": "The next renewal date must not precede the last update date.",
+      "field": "nextRenewalDate",
+      "fires": 168,
+      "undecided": 0,
+      "flags": [
+        "redundant",
+        "localised"
+      ],
+      "reasons": [
+        "hit set 0.98 identical to C5: adds sentences, not information",
+        "every hit shares registrationStatus=LAPSED: the rule is about a slice"
+      ],
+      "verdict": "reject"
+    },
+    {
+      "id": "P4",
+      "statement": "Legal names must not be empty.",
+      "field": "legalName",
+      "fires": 0,
+      "undecided": 0,
+      "flags": [
+        "vacuous"
+      ],
+      "reasons": [
+        "fires on no real record: it can never fail"
+      ],
+      "verdict": "reject"
+    },
+    {
+      "id": "P5",
+      "statement": "A jurisdiction must match the legal-address country.",
+      "field": "jurisdiction",
+      "fires": 3,
+      "undecided": 0,
+      "flags": [
+        "localised"
+      ],
+      "reasons": [
+        "every hit shares corroborationLevel=FULLY_CORROBORATED: the rule is about a slice"
+      ],
+      "verdict": "needs_review"
+    },
+    {
+      "id": "P6",
+      "statement": "Records must carry a managing LOU.",
+      "field": "managingLou",
+      "fires": 0,
+      "undecided": 400,
+      "flags": [
+        "undecidable"
+      ],
+      "reasons": [
+        "cannot decide 400/400: the field is not there often enough"
+      ],
+      "verdict": "reject"
+    },
+    {
+      "id": "P7",
+      "statement": "Cyrillic names must also carry a Latin alias.",
+      "field": "otherNames",
+      "fires": 35,
+      "undecided": 0,
+      "flags": [
+        "localised"
+      ],
+      "reasons": [
+        "every hit shares jurisdiction=RU: the rule is about a slice"
+      ],
+      "verdict": "needs_review"
+    },
+    {
+      "id": "P8",
+      "statement": "A GmbH must have a registered court in its name.",
+      "field": "legalName",
+      "fires": 65,
+      "undecided": 0,
+      "flags": [
+        "localised"
+      ],
+      "reasons": [
+        "every hit shares jurisdiction=DE: the rule is about a slice"
+      ],
+      "verdict": "needs_review"
+    },
+    {
+      "id": "P9",
+      "statement": "Registration status must be one of the published set.",
+      "field": "registrationStatus",
+      "fires": 0,
+      "undecided": 0,
+      "flags": [
+        "vacuous"
+      ],
+      "reasons": [
+        "fires on no real record: it can never fail"
+      ],
+      "verdict": "reject"
+    },
+    {
+      "id": "P11",
+      "statement": "Every record must carry a registration number.",
+      "field": "registeredAs",
+      "fires": 20,
+      "undecided": 0,
+      "flags": [],
+      "reasons": [],
+      "verdict": "admit"
+    },
+    {
+      "id": "P12",
+      "statement": "A record declared by the entity alone must state at least one alias.",
+      "field": "corroborationLevel",
+      "fires": 16,
+      "undecided": 0,
+      "flags": [],
+      "reasons": [],
+      "verdict": "admit"
+    },
+    {
+      "id": "P10",
+      "statement": "The legal form must appear in the legal name.",
+      "field": "legalName",
+      "fires": 91,
+      "undecided": 0,
+      "flags": [],
+      "reasons": [],
+      "verdict": "admit"
+    }
+  ],
+  "summary": {
+    "proposed": 12,
+    "admitted": 3,
+    "needs_review": 4,
+    "rejected": 5,
+    "by_flag": {
+      "vacuous": 3,
+      "rare": 0,
+      "over_refusal": 0,
+      "undecidable": 1,
+      "redundant": 1,
+      "localised": 5
+    },
+    "human_review_load_before": 12,
+    "human_review_load_after": 7
+  },
+  "fixture_note": "these ten candidates are hand-written to look like model output; the repository has no model client, so nothing here is a model transcript"
+}

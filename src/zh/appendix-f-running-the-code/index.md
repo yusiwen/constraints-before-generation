@@ -24,7 +24,7 @@
 | `src/zh/`、`src/en/` | 书稿正文，一章一个目录 |
 | `annotation/` | 人工标注轮的候选对与手册（备好未执行） |
 
-## 十条命令，对应十一章
+## 十一条命令，对应十二章
 
 | 章 | 命令 | 产物 |
 |---|---|---|
@@ -32,6 +32,7 @@
 | 2、3 | `python3 -m cbg.minimal --out runs/2-minimal` | 留一法、5×5 矩阵、阶梯成本 |
 | 5 | `python3 -m cbg.cost --out runs/5-cost` | 成本表、三种替代的上限、变更引用面 |
 | 6 | `python3 -m cbg.insertion --out runs/6-insertion` | 三个插入点各自抓到多少、漏掉几类 |
+| 7 | `python3 -m cbg.builder_gate --out runs/7-builder-gate` | 12 条候选规则的机械判定与退回理由 |
 | 11 | `python3 -m cbg.extraction --out runs/11-extraction` | 两种格式的结构性损失、span 校验率 |
 | 8 | `python3 -m cbg.entity_eval --out runs/8-entity-resolution` | 239 正例 / 300 负例的四条判据 |
 | 12 | `python3 -m cbg.degradation --out runs/12-degradation` | 四种降级策略的代价矩阵 |
@@ -88,20 +89,20 @@ env -u PYTHONPATH python3 -m cbg.run --out runs/0-batch0
 
 ## 也可以装成包，但不是必须
 
-`pyproject.toml` 里没有任何运行时依赖，`pip install -e .` 只会多给你一个 `cbg-run` 命令与一条 `runs/0-batch0` 的入口。十条复算命令用 `python3 -m cbg.xxx` 就够了；如果你的机器上装不了包（离线、受限），这本书一行都不缺。
+`pyproject.toml` 里没有任何运行时依赖，`pip install -e .` 只会多给你一个 `cbg-run` 命令与一条 `runs/0-batch0` 的入口。十一条复算命令用 `python3 -m cbg.xxx` 就够了；如果你的机器上装不了包（离线、受限），这本书一行都不缺。
 
 ## 正文里贴的代码是被校验过的
 
-十一章正文里各贴了一个关键函数的全文（第 1 章的 `normalize_name`、第 2 章的 `c2_cardinality_legal_name`、第 3 章的 `c5_cross_field_status`、第 5 章的 `runtime`、第 6 章的 `decoding_violations`、第 11 章的 `extract_labelled_spans`、第 8 章的 `normalize_v3`、第 12 章的 `decide`、第 16 章的 `build_faults`、第 17 章的 `load_samples`、第 19 章的 `s4_silent_infra`）。它们不是抄进去的：每个代码块上方有一个定位标记，形如
+十二章正文里各贴了一个关键函数的全文（第 1 章的 `normalize_name`、第 2 章的 `c2_cardinality_legal_name`、第 3 章的 `c5_cross_field_status`、第 5 章的 `runtime`、第 6 章的 `decoding_violations`、第 7 章的 `localisation`、第 11 章的 `extract_labelled_spans`、第 8 章的 `normalize_v3`、第 12 章的 `decide`、第 16 章的 `build_faults`、第 17 章的 `load_samples`、第 19 章的 `s4_silent_infra`）。它们不是抄进去的：每个代码块上方有一个定位标记，形如
 
 ```text
 <!-- code: cbg/validate.py#decide -->
 ```
 
-`scripts/check-pasted-code.py` 会导入那个对象、取它的源码、与代码块逐字节比对，并检查两版书贴的是同一组函数。一共 22 块（11 个函数 × 2 语种），任何一块漂移都会让 `verify.sh` 变红。这条检查是这本书对自己的第 1 章要求的同一件事：**带出处的结论才可复核。**
+`scripts/check-pasted-code.py` 会导入那个对象、取它的源码、与代码块逐字节比对，并检查两版书贴的是同一组函数。一共 24 块（12 个函数 × 2 语种），任何一块漂移都会让 `verify.sh` 变红。这条检查是这本书对自己的第 1 章要求的同一件事：**带出处的结论才可复核。**
 
 ## 这一页为什么值得单独存在
 
-因为「代码在仓库里」和「读者能跑起来」是两件事。前者只要求文件存在，后者要求：知道装什么（这里是不用装）、知道数据在哪（仓库里）、知道跑哪条命令（十条）、知道跑对了没有（四个数字）、知道坏了怎么查（`verify.sh` 的分类报错）。
+因为「代码在仓库里」和「读者能跑起来」是两件事。前者只要求文件存在，后者要求：知道装什么（这里是不用装）、知道数据在哪（仓库里）、知道跑哪条命令（十一条）、知道跑对了没有（四个数字）、知道坏了怎么查（`verify.sh` 的分类报错）。
 
 这五件事缺任何一件，读者就会在第一步停下，然后相信你的数字。这是我最不想要的结果。

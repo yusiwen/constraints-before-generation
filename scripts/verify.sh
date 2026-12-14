@@ -28,10 +28,11 @@ run "annotation packet" env -u PYTHONPATH python3 scripts/build-annotation.py --
 # verify writes to tmp/ so a passing check does not dirty the tree.
 run "case run"          env -u PYTHONPATH python3 -m cbg.run --quiet --out tmp/verify-run
 run "chapter 2 minimal" env -u PYTHONPATH python3 -m cbg.minimal --quiet --out tmp/verify-ch2
-run "chapter 11 extraction" env -u PYTHONPATH python3 -m cbg.extraction --quiet --out tmp/verify-ch11
 run "chapter 5 cost"      env -u PYTHONPATH python3 -m cbg.cost --quiet --out tmp/verify-ch5
 run "chapter 6 insertion" env -u PYTHONPATH python3 -m cbg.insertion --quiet --out tmp/verify-ch6
+run "chapter 7 gate"     env -u PYTHONPATH python3 -m cbg.builder_gate --quiet --out tmp/verify-ch7
 run "chapter 8 arms"    env -u PYTHONPATH python3 -m cbg.entity_eval --quiet --out tmp/verify-ch8
+run "chapter 11 extraction" env -u PYTHONPATH python3 -m cbg.extraction --quiet --out tmp/verify-ch11
 run "chapter 12 policy"  env -u PYTHONPATH python3 -m cbg.degradation --quiet --out tmp/verify-ch12
 run "chapter 17 attrib"  env -u PYTHONPATH python3 -m cbg.attribution --quiet --out tmp/verify-ch17
 run "chapter 19 anti"    env -u PYTHONPATH python3 -m cbg.antipatterns --quiet --out tmp/verify-ch19
