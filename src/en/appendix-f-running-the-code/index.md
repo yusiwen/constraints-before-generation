@@ -24,11 +24,12 @@ The only external dependency is data, and the data ships with the repository.
 | `src/zh/`, `src/en/` | the manuscript, one directory per chapter |
 | `annotation/` | the human-annotation round's pairs and codebook (prepared, not run) |
 
-## Six commands, six chapters
+## Seven commands, eight chapters
 
 | chapter | command | artefact |
 |---|---|---|
 | 1 | `python3 -m cbg.run --out runs/0-batch0` | admission/flag/refusal distribution and the ablation table |
+| 2, 3 | `python3 -m cbg.minimal --out runs/2-minimal` | leave-one-out, the 5x5 matrix, rung costs |
 | 8 | `python3 -m cbg.entity_eval --out runs/8-entity-resolution` | four decision rules over 239 positives and 300 negatives |
 | 12 | `python3 -m cbg.degradation --out runs/12-degradation` | the cost matrix of four degradation strategies |
 | 16 | `python3 -m cbg.run --out runs/0-batch0-wo --without-ontology` | the arm with the constraints removed |
@@ -74,7 +75,7 @@ If your `PYTHONPATH` points at another Python version's `site-packages`, `python
 env -u PYTHONPATH python3 -m cbg.run --out runs/0-batch0
 ```
 
-Every command in the chapters is written without the prefix. After drafting this page I deleted the prefix from all six commands and reran them: all passed. A stdlib-only module is unaffected by `PYTHONPATH`, so the prefix is only ever needed when importing third-party packages such as an imaging library or a model client. It was a leftover of one machine's setup and does not belong in a textbook.
+Every command in the chapters is written without the prefix. After drafting this page I deleted the prefix from every command and reran them: all passed. A stdlib-only module is unaffected by `PYTHONPATH`, so the prefix is only ever needed when importing third-party packages such as an imaging library or a model client. It was a leftover of one machine's setup and does not belong in a textbook.
 
 ## Running the exercises
 
@@ -84,17 +85,17 @@ Then run `bash scripts/verify.sh`. It walks the assertions, the word bands, the 
 
 ## It can also be installed, but it does not need to be
 
-`pyproject.toml` declares no runtime dependencies, so `pip install -e .` buys you exactly one thing: a `cbg-run` command. The six commands above work as `python3 -m cbg.xxx`, and on a machine where installing is impossible (offline, locked down) the book loses nothing.
+`pyproject.toml` declares no runtime dependencies, so `pip install -e .` buys you exactly one thing: a `cbg-run` command. The seven commands above work as `python3 -m cbg.xxx`, and on a machine where installing is impossible (offline, locked down) the book loses nothing.
 
 ## The pasted code is checked, not copied
 
-Each of six chapters quotes one key function in full (chapter 1's `normalize_name`, chapter 8's `normalize_v3`, chapter 12's `decide`, chapter 16's `build_faults`, chapter 17's `load_samples`, chapter 19's `s4_silent_infra`). They are not copied in by hand: every block carries a locator above it, of the form
+Each of eight chapters quotes one key function in full (chapter 1's `normalize_name`, chapter 2's `c2_cardinality_legal_name`, chapter 3's `c5_cross_field_status`, chapter 8's `normalize_v3`, chapter 12's `decide`, chapter 16's `build_faults`, chapter 17's `load_samples`, chapter 19's `s4_silent_infra`). They are not copied in by hand: every block carries a locator above it, of the form
 
 ```text
 <!-- code: cbg/validate.py#decide -->
 ```
 
-`scripts/check-pasted-code.py` imports that object, takes its source, compares it byte-for-byte with the block, and checks that both editions paste the same set of functions. Twelve blocks in all (six functions, two languages); any drift turns `verify.sh` red. The check is the same demand chapter 1 makes of claims: **a conclusion with provenance can be re-checked.**
+`scripts/check-pasted-code.py` imports that object, takes its source, compares it byte-for-byte with the block, and checks that both editions paste the same set of functions. Sixteen blocks in all (eight functions, two languages); any drift turns `verify.sh` red. The check is the same demand chapter 1 makes of claims: **a conclusion with provenance can be re-checked.**
 
 ## Why this page exists
 

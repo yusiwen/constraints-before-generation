@@ -1,0 +1,180 @@
+{
+  "constraints": [
+    {
+      "id": "C1",
+      "kind": "type",
+      "rung": "R1",
+      "severity": "error",
+      "lines": 6,
+      "ms_per_400": 0.685,
+      "fires_on_real_data": 0,
+      "catches_faults": 8,
+      "catches_own_kind": 8,
+      "overlap_kinds": [],
+      "silent_when_removed": 8,
+      "lost_kinds": [
+        "type"
+      ]
+    },
+    {
+      "id": "C2",
+      "kind": "cardinality",
+      "rung": "R1",
+      "severity": "error",
+      "lines": 6,
+      "ms_per_400": 0.086,
+      "fires_on_real_data": 0,
+      "catches_faults": 8,
+      "catches_own_kind": 8,
+      "overlap_kinds": [],
+      "silent_when_removed": 8,
+      "lost_kinds": [
+        "cardinality"
+      ]
+    },
+    {
+      "id": "C3",
+      "kind": "range",
+      "rung": "R1",
+      "severity": "error",
+      "lines": 12,
+      "ms_per_400": 0.142,
+      "fires_on_real_data": 0,
+      "catches_faults": 8,
+      "catches_own_kind": 8,
+      "overlap_kinds": [],
+      "silent_when_removed": 8,
+      "lost_kinds": [
+        "range"
+      ]
+    },
+    {
+      "id": "C4",
+      "kind": "temporal",
+      "rung": "R2",
+      "severity": "warn",
+      "lines": 7,
+      "ms_per_400": 0.092,
+      "fires_on_real_data": 0,
+      "catches_faults": 8,
+      "catches_own_kind": 8,
+      "overlap_kinds": [],
+      "silent_when_removed": 8,
+      "lost_kinds": [
+        "temporal"
+      ]
+    },
+    {
+      "id": "C5",
+      "kind": "cross-field",
+      "rung": "R2",
+      "severity": "warn",
+      "lines": 15,
+      "ms_per_400": 0.117,
+      "fires_on_real_data": 172,
+      "catches_faults": 8,
+      "catches_own_kind": 8,
+      "overlap_kinds": [],
+      "silent_when_removed": 8,
+      "lost_kinds": [
+        "cross-field"
+      ]
+    }
+  ],
+  "fault_kind_by_constraint": {
+    "type": {
+      "C1": 8,
+      "C2": 0,
+      "C3": 0,
+      "C4": 0,
+      "C5": 0
+    },
+    "cardinality": {
+      "C1": 0,
+      "C2": 8,
+      "C3": 0,
+      "C4": 0,
+      "C5": 0
+    },
+    "range": {
+      "C1": 0,
+      "C2": 0,
+      "C3": 8,
+      "C4": 0,
+      "C5": 0
+    },
+    "temporal": {
+      "C1": 0,
+      "C2": 0,
+      "C3": 0,
+      "C4": 8,
+      "C5": 0
+    },
+    "cross-field": {
+      "C1": 0,
+      "C2": 0,
+      "C3": 0,
+      "C4": 0,
+      "C5": 8
+    }
+  },
+  "rungs": [
+    {
+      "rung": "R1",
+      "label": "one field",
+      "constraints": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "lines": 24,
+      "ms_per_400": 0.913,
+      "fires_on_real_data": 0,
+      "faults_caught": 24,
+      "implemented": true
+    },
+    {
+      "rung": "R2",
+      "label": "two fields, one row",
+      "constraints": [
+        "C4",
+        "C5"
+      ],
+      "lines": 22,
+      "ms_per_400": 0.209,
+      "fires_on_real_data": 172,
+      "faults_caught": 16,
+      "implemented": true
+    },
+    {
+      "rung": "R3",
+      "label": "two rows (identity)",
+      "constraints": [],
+      "lines": 0,
+      "ms_per_400": null,
+      "fires_on_real_data": null,
+      "faults_caught": null,
+      "implemented": false,
+      "note": "measured in chapter 8 (entity_eval: 239 positives, precision/recall per arm)"
+    },
+    {
+      "rung": "R4",
+      "label": "two versions of a row",
+      "constraints": [],
+      "lines": 0,
+      "ms_per_400": null,
+      "fires_on_real_data": null,
+      "faults_caught": null,
+      "implemented": false,
+      "note": "not implemented: no version-level check exists in this repository"
+    }
+  ],
+  "inputs": {
+    "records": 400,
+    "faults": 40
+  },
+  "findings": [
+    "no constraint duplicates another's coverage",
+    "every fault is caught by exactly one constraint"
+  ]
+}

@@ -27,6 +27,7 @@ run "annotation packet" env -u PYTHONPATH python3 scripts/build-annotation.py --
 # The committed runs/ artefacts are a record of one run, not a build output;
 # verify writes to tmp/ so a passing check does not dirty the tree.
 run "case run"          env -u PYTHONPATH python3 -m cbg.run --quiet --out tmp/verify-run
+run "chapter 2 minimal" env -u PYTHONPATH python3 -m cbg.minimal --quiet --out tmp/verify-ch2
 run "chapter 8 arms"    env -u PYTHONPATH python3 -m cbg.entity_eval --quiet --out tmp/verify-ch8
 run "chapter 12 policy"  env -u PYTHONPATH python3 -m cbg.degradation --quiet --out tmp/verify-ch12
 run "chapter 17 attrib"  env -u PYTHONPATH python3 -m cbg.attribution --quiet --out tmp/verify-ch17

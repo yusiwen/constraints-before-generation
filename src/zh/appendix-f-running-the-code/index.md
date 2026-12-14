@@ -24,11 +24,12 @@
 | `src/zh/`、`src/en/` | 书稿正文，一章一个目录 |
 | `annotation/` | 人工标注轮的候选对与手册（备好未执行） |
 
-## 六条命令，对应六章
+## 七条命令，对应八章
 
 | 章 | 命令 | 产物 |
 |---|---|---|
 | 1 | `python3 -m cbg.run --out runs/0-batch0` | 准入/标记/拒绝分布与消融表 |
+| 2、3 | `python3 -m cbg.minimal --out runs/2-minimal` | 留一法、5×5 矩阵、阶梯成本 |
 | 8 | `python3 -m cbg.entity_eval --out runs/8-entity-resolution` | 239 正例 / 300 负例的四条判据 |
 | 12 | `python3 -m cbg.degradation --out runs/12-degradation` | 四种降级策略的代价矩阵 |
 | 16 | `python3 -m cbg.run --out runs/0-batch0-wo --without-ontology` | 摘掉约束的那条臂 |
@@ -74,30 +75,30 @@ python3 scripts/fetch-case.py
 env -u PYTHONPATH python3 -m cbg.run --out runs/0-batch0
 ```
 
-正文里的命令一律写成不带前缀的普通形式。写完这一页我把六条命令里的前缀全部删掉重跑了一遍，全部通过——纯标准库的模块不受 `PYTHONPATH` 影响，那个前缀只在导入第三方包（比如图像库、模型客户端）时才真正需要。它是本机环境的历史遗留，不该出现在教材里。
+正文里的命令一律写成不带前缀的普通形式。写完这一页我把命令里的前缀全部删掉重跑了一遍，全部通过——纯标准库的模块不受 `PYTHONPATH` 影响，那个前缀只在导入第三方包（比如图像库、模型客户端）时才真正需要。它是本机环境的历史遗留，不该出现在教材里。
 
 ## 练习题要怎么跑
 
-每章的动手练习会指向具体文件：第 1 章改 `cbg/lei.py` 的归一化，第 12 章给 `cbg/schema.py` 加第六条约束，第 16 章给 `cbg/experiments.py` 加第六类故障，第 17 章改 `cbg/attribution.py` 的归因映射，第 19 章给 `cbg/antipatterns.py` 加第六个复现。
+每章的动手练习会指向具体文件：第 1 章改 `cbg/lei.py` 的归一化，第 2 章给 `cbg/schema.py` 加第六条约束，第 16 章给 `cbg/experiments.py` 加第六类故障，第 17 章改 `cbg/attribution.py` 的归因映射，第 19 章给 `cbg/antipatterns.py` 加第六个复现。
 
 改完跑 `bash scripts/verify.sh`。它会把断言、字数带宽、代码块一致性与两版构建全部过一遍——写坏了哪一条，它直接告诉你是哪一类：`structure` / `code` / `length` / `terms`。
 
 ## 也可以装成包，但不是必须
 
-`pyproject.toml` 里没有任何运行时依赖，`pip install -e .` 只会多给你一个 `cbg-run` 命令与一条 `runs/0-batch0` 的入口。六条复算命令用 `python3 -m cbg.xxx` 就够了；如果你的机器上装不了包（离线、受限），这本书一行都不缺。
+`pyproject.toml` 里没有任何运行时依赖，`pip install -e .` 只会多给你一个 `cbg-run` 命令与一条 `runs/0-batch0` 的入口。七条复算命令用 `python3 -m cbg.xxx` 就够了；如果你的机器上装不了包（离线、受限），这本书一行都不缺。
 
 ## 正文里贴的代码是被校验过的
 
-六章正文里各贴了一个关键函数的全文（第 1 章的 `normalize_name`、第 8 章的 `normalize_v3`、第 12 章的 `decide`、第 16 章的 `build_faults`、第 17 章的 `load_samples`、第 19 章的 `s4_silent_infra`）。它们不是抄进去的：每个代码块上方有一个定位标记，形如
+八章正文里各贴了一个关键函数的全文（第 1 章的 `normalize_name`、第 2 章的 `c2_cardinality_legal_name`、第 3 章的 `c5_cross_field_status`、第 8 章的 `normalize_v3`、第 12 章的 `decide`、第 16 章的 `build_faults`、第 17 章的 `load_samples`、第 19 章的 `s4_silent_infra`）。它们不是抄进去的：每个代码块上方有一个定位标记，形如
 
 ```text
 <!-- code: cbg/validate.py#decide -->
 ```
 
-`scripts/check-pasted-code.py` 会导入那个对象、取它的源码、与代码块逐字节比对，并检查两版书贴的是同一组函数。一共 12 块（6 个函数 × 2 语种），任何一块漂移都会让 `verify.sh` 变红。这条检查是这本书对自己的第 1 章要求的同一件事：**带出处的结论才可复核。**
+`scripts/check-pasted-code.py` 会导入那个对象、取它的源码、与代码块逐字节比对，并检查两版书贴的是同一组函数。一共 16 块（8 个函数 × 2 语种），任何一块漂移都会让 `verify.sh` 变红。这条检查是这本书对自己的第 1 章要求的同一件事：**带出处的结论才可复核。**
 
 ## 这一页为什么值得单独存在
 
-因为「代码在仓库里」和「读者能跑起来」是两件事。前者只要求文件存在，后者要求：知道装什么（这里是不用装）、知道数据在哪（仓库里）、知道跑哪条命令（六条）、知道跑对了没有（四个数字）、知道坏了怎么查（`verify.sh` 的分类报错）。
+因为「代码在仓库里」和「读者能跑起来」是两件事。前者只要求文件存在，后者要求：知道装什么（这里是不用装）、知道数据在哪（仓库里）、知道跑哪条命令（七条）、知道跑对了没有（四个数字）、知道坏了怎么查（`verify.sh` 的分类报错）。
 
 这五件事缺任何一件，读者就会在第一步停下，然后相信你的数字。这是我最不想要的结果。
