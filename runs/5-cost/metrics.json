@@ -1,0 +1,114 @@
+{
+  "records": 400,
+  "code": {
+    "by_module": {
+      "__init__": 7,
+      "antipatterns": 264,
+      "attribution": 154,
+      "cost": 261,
+      "degradation": 152,
+      "entity_eval": 256,
+      "experiments": 167,
+      "extract": 70,
+      "extraction": 279,
+      "lei": 103,
+      "minimal": 252,
+      "pipeline": 94,
+      "run": 163,
+      "schema": 134,
+      "store": 87,
+      "validate": 68
+    },
+    "by_concern": {
+      "plumbing": 785,
+      "evaluation": 1524,
+      "declarations": 134,
+      "policy": 68
+    },
+    "total_lines": 2511,
+    "constraint_function_lines": 46,
+    "declaration_share": 0.0183,
+    "evaluation_share": 0.6069
+  },
+  "reference_surface": {
+    "C1": {
+      "files": 9,
+      "mentions": 20,
+      "definition_lines": 6
+    },
+    "C2": {
+      "files": 8,
+      "mentions": 21,
+      "definition_lines": 6
+    },
+    "C3": {
+      "files": 9,
+      "mentions": 23,
+      "definition_lines": 12
+    },
+    "C4": {
+      "files": 6,
+      "mentions": 15,
+      "definition_lines": 7
+    },
+    "C5": {
+      "files": 10,
+      "mentions": 41,
+      "definition_lines": 15
+    }
+  },
+  "runtime": {
+    "ms_total_400": 0.926,
+    "us_per_record": 2.31,
+    "ms_at_100": 0.223,
+    "ms_at_200": 0.451,
+    "ms_at_400": 0.921,
+    "projected_ms_per_100k": 231.0
+  },
+  "storage": {
+    "ontology_bytes": 6176,
+    "data_bytes": 5918997,
+    "ratio": "1:958"
+  },
+  "substitutes": {
+    "db_only": {
+      "constraints": [
+        "C2",
+        "C3"
+      ],
+      "faults_caught_of_40": 16,
+      "real_records_flagged": 0,
+      "lost_fault_kinds": [
+        "cross-field",
+        "temporal",
+        "type"
+      ]
+    },
+    "json_schema": {
+      "constraints": [
+        "C2",
+        "C3"
+      ],
+      "faults_caught_of_40": 16,
+      "real_records_flagged": 0,
+      "lost_fault_kinds": [
+        "cross-field",
+        "temporal",
+        "type"
+      ]
+    },
+    "sampled_5pct": {
+      "records_reviewed": 20,
+      "records_with_violation_found": 10,
+      "records_with_violation_total": 172,
+      "share_found": 0.058,
+      "violations_found": 10,
+      "violations_total": 172
+    }
+  },
+  "declared_not_measured": [
+    "expert hours to author the ontology (no time log exists in this repository)",
+    "coordination cost per change (no issue history: the repository has no tracker)",
+    "annotation hours (the annotation round was prepared and never run - see annotation/README.md)"
+  ]
+}
