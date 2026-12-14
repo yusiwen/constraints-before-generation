@@ -1,0 +1,32 @@
+{
+  "eval_rows": 32,
+  "eval_problems": [
+    "warning: rows carry 2 denominators (faults, real) over 32 arms that re-judge the same records; pooling them would report 5440/7040 = 77.3%, which is a rate of neither population"
+  ],
+  "attr_rows": 30,
+  "attr_problems": [],
+  "attr_totals": {
+    "data": 7,
+    "ontology": 17,
+    "implementation": 6,
+    "model": 0
+  },
+  "definition_problems": [],
+  "templates": [
+    "attribution-table.md",
+    "definitions-table.md",
+    "degradation-matrix.md",
+    "eval-table.md"
+  ],
+  "planted_defects": {
+    "sum": [
+      "sum: row 1 (accept/accept on faults) counts add to 41, records says 40"
+    ],
+    "rate": [
+      "rate: row 1 (accept/accept on faults) says 107.0%, its counts say 100.00%"
+    ],
+    "evidence": [
+      "evidence: row 1 (A-RU) has no evidence"
+    ]
+  }
+}

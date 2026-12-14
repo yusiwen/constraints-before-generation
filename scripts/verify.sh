@@ -38,6 +38,7 @@ run "chapter 12 policy"  env -u PYTHONPATH python3 -m cbg.degradation --quiet --
 run "chapter 13 drift"   env -u PYTHONPATH python3 -m cbg.drift --quiet --out tmp/verify-ch13
 run "chapter 15 ledger"  env -u PYTHONPATH python3 -m cbg.ledger --quiet --out tmp/verify-ch15
 run "appendix B expressions" env -u PYTHONPATH python3 -m cbg.expressions --quiet --out tmp/verify-expB
+run "appendix C linter"  env -u PYTHONPATH python3 -m cbg.evallint --quiet --out tmp/verify-expC
 run "chapter 17 attrib"  env -u PYTHONPATH python3 -m cbg.attribution --quiet --out tmp/verify-ch17
 run "chapter 19 anti"    env -u PYTHONPATH python3 -m cbg.antipatterns --quiet --out tmp/verify-ch19
 run "pasted code"        python3 scripts/check-pasted-code.py --quiet
