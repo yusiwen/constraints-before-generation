@@ -1,0 +1,53 @@
+{
+  "validation": {
+    "n": 80000,
+    "p50_us": 2.32,
+    "p95_us": 2.528,
+    "p99_us": 2.992,
+    "max_us": 27.936,
+    "throughput_records_per_s": 421591.8,
+    "batch_best_ms": 0.949,
+    "per_1000_docs_ms": 2.37
+  },
+  "extraction_stub": {
+    "batch_best_ms": 1.656,
+    "per_1000_docs_ms": 4.14,
+    "records_per_s": 241510.7
+  },
+  "graph": {
+    "q3_three_hops": {
+      "n": 20,
+      "p50_us": 410.257,
+      "p95_us": 436.24,
+      "p99_us": 546.496,
+      "max_us": 546.496
+    },
+    "q4_aggregation": {
+      "n": 20,
+      "p50_us": 1018.417,
+      "p95_us": 1257.088,
+      "p99_us": 1850.882,
+      "max_us": 1850.882
+    }
+  },
+  "review": {
+    "records": 400,
+    "flagged": 172,
+    "flagged_per_1000": 430.0,
+    "faults": 40,
+    "expert_hours": null,
+    "expert_hours_note": "declared, not measured: no time log exists in this repository"
+  },
+  "storage": {
+    "records_bytes": 762378,
+    "violations_bytes": 33712,
+    "spans_bytes": 127024,
+    "total_bytes": 923114,
+    "bytes_per_record": 2307.8
+  },
+  "declared_not_measured": [
+    "model tokens and their price (no model client in this repository)",
+    "expert review hours (no time log)",
+    "network and end-to-end request latency in the caller's system"
+  ]
+}
