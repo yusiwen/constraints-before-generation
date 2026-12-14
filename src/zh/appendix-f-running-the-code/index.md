@@ -24,7 +24,7 @@
 | `src/zh/`、`src/en/` | 书稿正文，一章一个目录 |
 | `annotation/` | 人工标注轮的候选对与手册（备好未执行） |
 
-## 十六条命令，对应十五章与附录 B、C
+## 十七条命令，对应十六章与附录 B、C
 
 | 章 | 命令 | 产物 |
 |---|---|---|
@@ -38,6 +38,7 @@
 | 15 | `python3 -m cbg.ledger --out runs/15-ledger` | 十三行账本：延迟、吞吐、待复核、存储 |
 | B | `python3 -m cbg.expressions --out runs/B-expressions` | 五份表达 + 差异表（JSON Schema 实测报 0，Python 报 168） |
 | C | `python3 -m cbg.evallint --out runs/C-eval-templates` | 四份模板 + 对本仓库 32+30 行的机械检查 |
+| 20 | `python3 -m cbg.exit_criteria --out runs/20-exit` | 六个退出信号、判定、四个阈值翻转点 |
 | 11 | `python3 -m cbg.extraction --out runs/11-extraction` | 两种格式的结构性损失、span 校验率 |
 | 8 | `python3 -m cbg.entity_eval --out runs/8-entity-resolution` | 239 正例 / 300 负例的四条判据 |
 | 12 | `python3 -m cbg.degradation --out runs/12-degradation` | 四种降级策略的代价矩阵 |
@@ -94,7 +95,7 @@ env -u PYTHONPATH python3 -m cbg.run --out runs/0-batch0
 
 ## 也可以装成包，但不是必须
 
-`pyproject.toml` 里没有任何运行时依赖，`pip install -e .` 只会多给你一个 `cbg-run` 命令与一条 `runs/0-batch0` 的入口。十六条复算命令用 `python3 -m cbg.xxx` 就够了；如果你的机器上装不了包（离线、受限），这本书一行都不缺。
+`pyproject.toml` 里没有任何运行时依赖，`pip install -e .` 只会多给你一个 `cbg-run` 命令与一条 `runs/0-batch0` 的入口。十七条复算命令用 `python3 -m cbg.xxx` 就够了；如果你的机器上装不了包（离线、受限），这本书一行都不缺。
 
 ## 正文里贴的代码是被校验过的
 
@@ -108,6 +109,6 @@ env -u PYTHONPATH python3 -m cbg.run --out runs/0-batch0
 
 ## 这一页为什么值得单独存在
 
-因为「代码在仓库里」和「读者能跑起来」是两件事。前者只要求文件存在，后者要求：知道装什么（这里是不用装）、知道数据在哪（仓库里）、知道跑哪条命令（十六条）、知道跑对了没有（四个数字）、知道坏了怎么查（`verify.sh` 的分类报错）。
+因为「代码在仓库里」和「读者能跑起来」是两件事。前者只要求文件存在，后者要求：知道装什么（这里是不用装）、知道数据在哪（仓库里）、知道跑哪条命令（十七条）、知道跑对了没有（四个数字）、知道坏了怎么查（`verify.sh` 的分类报错）。
 
 这五件事缺任何一件，读者就会在第一步停下，然后相信你的数字。这是我最不想要的结果。

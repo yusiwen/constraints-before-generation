@@ -41,6 +41,7 @@ run "appendix B expressions" env -u PYTHONPATH python3 -m cbg.expressions --quie
 run "appendix C linter"  env -u PYTHONPATH python3 -m cbg.evallint --quiet --out tmp/verify-expC
 run "chapter 17 attrib"  env -u PYTHONPATH python3 -m cbg.attribution --quiet --out tmp/verify-ch17
 run "chapter 19 anti"    env -u PYTHONPATH python3 -m cbg.antipatterns --quiet --out tmp/verify-ch19
+run "chapter 20 exit"    env -u PYTHONPATH python3 -m cbg.exit_criteria --quiet --out tmp/verify-ch20
 run "pasted code"        python3 scripts/check-pasted-code.py --quiet
 run "licences"           python3 scripts/check-licences.py --quiet
 run "build lock"        bash scripts/test-build-lock.sh
