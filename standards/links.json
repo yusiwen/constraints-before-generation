@@ -1,0 +1,12 @@
+{
+  "https://api.gleif.org/api/v1/lei-records": {
+    "checked": "2026-12-14",
+    "status": 200,
+    "note": ""
+  },
+  "https://www.gleif.org/en/meta/lei-data-terms-of-use": {
+    "checked": "2026-12-14",
+    "status": 200,
+    "note": ""
+  }
+}

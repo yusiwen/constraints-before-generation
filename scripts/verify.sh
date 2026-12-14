@@ -39,6 +39,7 @@ run "chapter 13 drift"   env -u PYTHONPATH python3 -m cbg.drift --quiet --out tm
 run "chapter 15 ledger"  env -u PYTHONPATH python3 -m cbg.ledger --quiet --out tmp/verify-ch15
 run "appendix B expressions" env -u PYTHONPATH python3 -m cbg.expressions --quiet --out tmp/verify-expB
 run "appendix C linter"  env -u PYTHONPATH python3 -m cbg.evallint --quiet --out tmp/verify-expC
+run "appendix E standards" env -u PYTHONPATH python3 -m cbg.standards --quiet --out tmp/verify-expE
 run "chapter 17 attrib"  env -u PYTHONPATH python3 -m cbg.attribution --quiet --out tmp/verify-ch17
 run "chapter 19 anti"    env -u PYTHONPATH python3 -m cbg.antipatterns --quiet --out tmp/verify-ch19
 run "chapter 20 exit"    env -u PYTHONPATH python3 -m cbg.exit_criteria --quiet --out tmp/verify-ch20

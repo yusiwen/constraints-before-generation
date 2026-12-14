@@ -1,0 +1,208 @@
+{
+  "register": {
+    "iso17442": {
+      "name": "ISO 17442 (LEI)",
+      "used_for": "the identifier the whole case rests on: 20 characters, two check digits",
+      "label": "cited only",
+      "pages": [
+        "zh/00-preface",
+        "zh/01-anatomy-of-a-failure",
+        "zh/02-the-minimum-definition",
+        "zh/03-the-expressivity-ladder",
+        "zh/04-when-to-build-one",
+        "zh/05-what-an-ontology-costs",
+        "zh/06-three-insertion-points",
+        "zh/07-llm-as-ontology-builder",
+        "zh/08-entity-resolution",
+        "zh/09-ontology-as-retrieval-skeleton",
+        "zh/12-constraints-and-validation",
+        "zh/13-versioning-and-drift",
+        "zh/16-proving-it-helps",
+        "zh/19-five-failure-modes",
+        "zh/20-exit-criteria",
+        "zh/appendix-b-four-expressions",
+        "zh/appendix-d-dataset",
+        "zh/appendix-f-running-the-code",
+        "en/00-preface",
+        "en/01-anatomy-of-a-failure",
+        "en/02-the-minimum-definition",
+        "en/03-the-expressivity-ladder",
+        "en/04-when-to-build-one",
+        "en/05-what-an-ontology-costs",
+        "en/06-three-insertion-points",
+        "en/07-llm-as-ontology-builder",
+        "en/08-entity-resolution",
+        "en/09-ontology-as-retrieval-skeleton",
+        "en/12-constraints-and-validation",
+        "en/13-versioning-and-drift",
+        "en/16-proving-it-helps",
+        "en/19-five-failure-modes",
+        "en/20-exit-criteria",
+        "en/appendix-b-four-expressions",
+        "en/appendix-d-dataset",
+        "en/appendix-f-running-the-code"
+      ]
+    },
+    "gleif": {
+      "name": "GLEIF API and data terms",
+      "used_for": "the source of the 400-record batch, and the licence that lets it be committed",
+      "label": "checked",
+      "pages": [
+        "zh/00-preface",
+        "zh/01-anatomy-of-a-failure",
+        "zh/02-the-minimum-definition",
+        "zh/03-the-expressivity-ladder",
+        "zh/04-when-to-build-one",
+        "zh/08-entity-resolution",
+        "zh/12-constraints-and-validation",
+        "zh/16-proving-it-helps",
+        "zh/appendix-d-dataset",
+        "zh/appendix-f-running-the-code",
+        "en/00-preface",
+        "en/01-anatomy-of-a-failure",
+        "en/03-the-expressivity-ladder",
+        "en/04-when-to-build-one",
+        "en/08-entity-resolution",
+        "en/12-constraints-and-validation",
+        "en/16-proving-it-helps",
+        "en/appendix-d-dataset",
+        "en/appendix-f-running-the-code"
+      ]
+    },
+    "ofac": {
+      "name": "OFAC SDN and ALT lists",
+      "used_for": "the second source; 19,635 listing entries and 240 alias rows",
+      "label": "checked",
+      "pages": [
+        "zh/00-preface",
+        "zh/01-anatomy-of-a-failure",
+        "zh/02-the-minimum-definition",
+        "zh/04-when-to-build-one",
+        "zh/08-entity-resolution",
+        "zh/20-exit-criteria",
+        "zh/appendix-d-dataset",
+        "zh/appendix-f-running-the-code",
+        "en/00-preface",
+        "en/04-when-to-build-one",
+        "en/08-entity-resolution",
+        "en/20-exit-criteria",
+        "en/appendix-d-dataset",
+        "en/appendix-f-running-the-code"
+      ]
+    },
+    "jsonschema": {
+      "name": "JSON Schema 2020-12",
+      "used_for": "one of appendix B's five expressions, and the demonstration that it cannot compare fields",
+      "label": "cited only",
+      "pages": [
+        "zh/00-preface",
+        "zh/02-the-minimum-definition",
+        "zh/03-the-expressivity-ladder",
+        "zh/05-what-an-ontology-costs",
+        "zh/appendix-b-four-expressions",
+        "zh/appendix-f-running-the-code",
+        "en/00-preface",
+        "en/02-the-minimum-definition",
+        "en/03-the-expressivity-ladder",
+        "en/05-what-an-ontology-costs",
+        "en/appendix-b-four-expressions",
+        "en/appendix-f-running-the-code"
+      ]
+    },
+    "shacl": {
+      "name": "SHACL (W3C)",
+      "used_for": "appendix B's delegation arm: a node shape whose comparison lives in SPARQL",
+      "label": "cited only",
+      "pages": [
+        "zh/00-preface",
+        "zh/03-the-expressivity-ladder",
+        "zh/12-constraints-and-validation",
+        "zh/appendix-b-four-expressions",
+        "zh/appendix-e-standards",
+        "en/00-preface",
+        "en/03-the-expressivity-ladder",
+        "en/12-constraints-and-validation",
+        "en/appendix-b-four-expressions",
+        "en/appendix-e-standards"
+      ]
+    },
+    "owl": {
+      "name": "OWL 2 and SWRL",
+      "used_for": "appendix B's negative case: no cross-property comparison without SWRL",
+      "label": "cited only",
+      "pages": [
+        "zh/00-preface",
+        "zh/03-the-expressivity-ladder",
+        "zh/09-ontology-as-retrieval-skeleton",
+        "zh/12-constraints-and-validation",
+        "zh/appendix-b-four-expressions",
+        "zh/appendix-e-standards",
+        "en/00-preface",
+        "en/03-the-expressivity-ladder",
+        "en/09-ontology-as-retrieval-skeleton",
+        "en/12-constraints-and-validation",
+        "en/appendix-b-four-expressions",
+        "en/appendix-e-standards"
+      ]
+    },
+    "sparql": {
+      "name": "SPARQL 1.1",
+      "used_for": "the language SHACL delegates to, and chapter 9's aggregation comparison",
+      "label": "cited only",
+      "pages": [
+        "zh/appendix-b-four-expressions",
+        "zh/appendix-e-standards",
+        "en/appendix-b-four-expressions",
+        "en/appendix-e-standards"
+      ]
+    },
+    "cypher": {
+      "name": "Cypher",
+      "used_for": "appendix B's property-graph arm: the comparison lives in WHERE",
+      "label": "cited only",
+      "pages": [
+        "zh/appendix-b-four-expressions",
+        "en/appendix-b-four-expressions"
+      ]
+    },
+    "rdf": {
+      "name": "RDF 1.1 / Turtle",
+      "used_for": "the serialisation both the SHACL shape and the OWL sketch are written in",
+      "label": "cited only",
+      "pages": [
+        "zh/appendix-e-standards",
+        "en/appendix-e-standards"
+      ]
+    },
+    "pydantic": {
+      "name": "Pydantic v2",
+      "used_for": "appendix B's host-language arm; not runnable here because the repo has no dependencies",
+      "label": "cited only",
+      "pages": [
+        "zh/00-preface",
+        "zh/12-constraints-and-validation",
+        "zh/appendix-b-four-expressions",
+        "en/00-preface",
+        "en/12-constraints-and-validation",
+        "en/appendix-b-four-expressions"
+      ]
+    }
+  },
+  "registered_but_unused": [],
+  "used_but_not_registered": [],
+  "planted": {
+    "registered_but_unused": [
+      "__planted__"
+    ]
+  },
+  "links": {
+    "snapshot": "standards/links.json",
+    "checked": 2,
+    "ok": [
+      "https://api.gleif.org/api/v1/lei-records",
+      "https://www.gleif.org/en/meta/lei-data-terms-of-use"
+    ],
+    "failed": [],
+    "unchecked": []
+  }
+}
