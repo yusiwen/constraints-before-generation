@@ -1,0 +1,121 @@
+{
+  "records": 400,
+  "spans": {
+    "total": 2400,
+    "verified": 2400,
+    "rate": 1.0
+  },
+  "missing_values": {},
+  "records_with_missing": 0,
+  "arms": {
+    "labelled_pipe": {
+      "records_with_loss": 0,
+      "record_accuracy": 1.0,
+      "fields_checked": 2400,
+      "fields_wrong": 0,
+      "field_accuracy": 1.0,
+      "per_field_wrong": {},
+      "silent_after_validation": 0,
+      "silent_if_c3_absent": 0,
+      "examples": []
+    },
+    "csv_unquoted": {
+      "records_with_loss": 9,
+      "record_accuracy": 0.9775,
+      "fields_checked": 2400,
+      "fields_wrong": 45,
+      "field_accuracy": 0.9812,
+      "per_field_wrong": {
+        "entityStatus": 9,
+        "jurisdiction": 9,
+        "legalName": 9,
+        "nextRenewalDate": 9,
+        "registrationStatus": 9
+      },
+      "silent_after_validation": 0,
+      "silent_if_c3_absent": 9,
+      "examples": [
+        {
+          "lei": "08J21IH6Q4W00ZCQXZ23",
+          "wrong": {
+            "legalName": [
+              "GE HANGWEI MEDICAL SYSTEMS CO., LTD.",
+              "GE HANGWEI MEDICAL SYSTEMS CO."
+            ],
+            "jurisdiction": [
+              "CN",
+              " LTD."
+            ],
+            "entityStatus": [
+              "ACTIVE",
+              "CN"
+            ],
+            "registrationStatus": [
+              "ISSUED",
+              "ACTIVE"
+            ],
+            "nextRenewalDate": [
+              "2027-06-04T00:00:00Z",
+              "ISSUED"
+            ]
+          }
+        },
+        {
+          "lei": "2138003KKUDFEUMQUR07",
+          "wrong": {
+            "legalName": [
+              "TAI AN TANG GROUP CO., LTD.",
+              "TAI AN TANG GROUP CO."
+            ],
+            "jurisdiction": [
+              "CN",
+              " LTD."
+            ],
+            "entityStatus": [
+              "ACTIVE",
+              "CN"
+            ],
+            "registrationStatus": [
+              "LAPSED",
+              "ACTIVE"
+            ],
+            "nextRenewalDate": [
+              "2023-07-25T00:00:00Z",
+              "LAPSED"
+            ]
+          }
+        },
+        {
+          "lei": "2138009LJ1G7UVBE4H66",
+          "wrong": {
+            "legalName": [
+              "GRAND RESOURCE GROUP CO., LTD",
+              "GRAND RESOURCE GROUP CO."
+            ],
+            "jurisdiction": [
+              "CN",
+              " LTD"
+            ],
+            "entityStatus": [
+              "ACTIVE",
+              "CN"
+            ],
+            "registrationStatus": [
+              "LAPSED",
+              "ACTIVE"
+            ],
+            "nextRenewalDate": [
+              "2018-11-23T00:00:00Z",
+              "LAPSED"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "delimiters_in_legal_names": {
+    "comma": 9,
+    "quote": 94
+  },
+  "stub": "rule-based parse in both arms; no model client exists in this repository"
+}

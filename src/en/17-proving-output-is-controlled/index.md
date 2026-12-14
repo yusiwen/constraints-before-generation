@@ -26,12 +26,14 @@ python3 -m cbg.attribution --out runs/17-attribution
 |---|---|---|---|
 | violation rate | records with at least one violation / records | real records | **172 / 400 = 0.43**, all warn-level |
 | refusal rate | records refused / records | real records | **0 / 400** |
-| extraction accuracy | correct fields / extracted fields | labelled sample | **not measured** (see below) |
+| extraction accuracy | correct fields / extracted fields | labelled sample | structural loss **9/400 = 0.0225**; model loss **not measured** (see below) |
 | alignment accuracy | precision and recall | a stated gold set | precision **1.000**, recall **0.305** (239 alias pairs) |
 
 One of the four is empty, and it has to be explained or a reader will treat it as either zero or a hundred.
 
-**Extraction accuracy cannot be measured this round.** This apparatus has no model stage: the input is registry JSON and the fields are parsed structurally, so "the model misread the company name" cannot happen. Reporting the fraction of JSON fields parsed as extraction accuracy would produce a flattering number near 1.0 with no information in it — that is a parser's correctness, not extraction. Chapter 11 wires a model into the extraction pipeline; the metric has a denominator only after that.
+**Extraction accuracy is half filled, and the half has to be named.** Now that chapter 11 exists, the structural loss is measurable: the same 400 records rendered as bare-comma CSV and read back lose **9 records and 45 fields (2.25%)**, because 9 legal names contain a comma. That half has nothing to do with the model — it comes from the format choice, and any model inherits it.
+
+The other half is still blank: this apparatus has no model stage, so "the model misread the company name" cannot occur. The two losses **multiply** rather than add: a 98% model on a 97.75% structure yields 95.8%, not 99.75%. Reporting a parser's correctness as extraction accuracy produces a flattering number near 1.0 with no information in it.
 
 **Alignment accuracy is narrow too.** The 1.000 / 0.305 comes from 239 alias pairs **the registry itself states**, which makes it alias resolution; cross-source alignment has no mechanically available ground truth on this data (chapter 8 covers why). So the number cannot be quoted as "entity resolution accuracy is 100%". That would stretch a narrow measurement over a wide claim.
 
