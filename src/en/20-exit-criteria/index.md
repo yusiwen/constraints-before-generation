@@ -96,7 +96,7 @@ In this book "transfer" is not one action but three, at rising cost:
 | Depth | What changes | What carries | Example here |
 |---|---|---|---|
 | new fields | same domain, fields added or removed | decision skeleton, ledger, templates all stay | swapping C5 for C6 (chapter 13) |
-| new domain | the subject moves from companies to machines or patients | method layer stays, schema and sampling are rewritten | 5.1% of the lines mention the domain and all of them change |
+| new domain | the subject moves from companies to machines or patients | method layer stays, schema and sampling are rewritten | 5.7% of the lines mention the domain and all of them change |
 | new question type | from "is this legal" to "rank these" | only the ledger and the table checks survive | needs a chapter 16-style ablation redone |
 
 The first is engineering, the second is porting, the third is starting over. **Conflating them produces the sentence "our ontology would work in any domain"** — true at the first depth, false at the third.
@@ -191,7 +191,7 @@ Two design choices worth naming.
 
 ## Transfer: what comes with you
 
-The most over-claimed sentence in this territory is "the method is general". The chapter turns it into a count: `cbg/` is 3,927 lines, of which **199 (5.1%) name a domain field directly** (LEI, OFAC, jurisdiction, renewal date…).
+The most over-claimed sentence in this territory is "the method is general". The chapter turns it into a count: `cbg/` is 5,021 lines, of which **288 (5.7%) name a domain field directly** (LEI, OFAC, jurisdiction, renewal date…). The count is taken over every module in `cbg/`, so it moves as the code grows — read it from `runs/20-exit`, do not copy it.
 
 | Kind | Modules | Travels? |
 |---|---|---|
@@ -212,7 +212,7 @@ And three things inside "how you prove it" must never be dropped: **the two deno
 python3 -m cbg.exit_criteria --out runs/20-exit   # six signals, the verdict, and where each threshold flips
 ```
 
-Artefacts in `runs/20-exit/`: `metrics.json` and `report.md` (six signals, the verdict, four flip points, and a transfer verdict for 37 modules).
+Artefacts in `runs/20-exit/`: `metrics.json` and `report.md` (six signals, the verdict, four flip points, and a transfer verdict for 28 modules).
 
 Porting it to your project, the only thing to change is where each signal's value comes from and its threshold — **the actions and the priority order stay**.
 

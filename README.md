@@ -33,7 +33,7 @@ mdBook 没有内建的多语言内容支持（`book.language` 只管界面文案
 
 ```bash
 nix develop                       # mdBook 0.5.4 + python3
-bash scripts/verify.sh            # 门禁自检 + 门禁 + 两版构建 + 构建断言（14 步）
+bash scripts/verify.sh            # 门禁自检 + 门禁 + 两版构建 + 构建断言（29 步）
 bash scripts/serve.sh             # http://localhost:8080/zh/ 与 /en/，顶栏可切语言
 ```
 
@@ -67,7 +67,7 @@ scripts/check-licences.py   许可声明 vs 实际文件
 ## 状态
 
 - **书**：27 页（前言 + 20 章 + 6 附录）。**27 页全部已有正文**（`status: draft`）：前言、第 1–20 章、附录 A–F。字数带只在 `draft` 及以后生效。
-- **底座**：`data/case/` 两个公开来源的真实切片（GLEIF CC0 + OFAC 公有领域，400 条法人 / 19,635 条名单 / 20,233 行别名）、`bad_samples/` 30 条逐条断言的坏样本、`cbg/` 13 个模块 1,719 行。
+- **底座**：`data/case/` 两个公开来源的真实切片（GLEIF CC0 + OFAC 公有领域，400 条法人 / 19,635 条名单 / 20,233 行别名）、`bad_samples/` 30 条逐条断言的坏样本、`cbg/` 28 个模块 6,018 行。
 - **第一批数字**：`runs/0-batch0/report.md`——无本体臂 40/40 故障被静默接纳，有本体臂 0/40（24 条被拒、16 条仅标记）。
 - **第 10 章**：`runs/10-workshop/`——18 条能力问题对到 schema：15 条可答、3 条无米下锅（母公司 ×2、地址历史）；18 个字段里 13 个被问到，5 个没人问，其中 4 个仍被约束读、只有 `corroborationLevel` 既没问也没用；6 个阶段 6 个产出物到位。
 - **第 18 章**：`runs/18-operations/`——六条候选补丁：accept 0 / needs_review 3 / reject 3，证据门未过 5 条；坏样本分三桶（420 个形状 / 197 条记录：标记 394、干净 26、拒绝 0）。

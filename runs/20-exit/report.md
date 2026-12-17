@@ -26,7 +26,7 @@
 
 ## 迁移清单：哪些带着走
 
-3927 行代码里，199 行提到本领域字段，2435 行（62.0%）与本领域无关。
+5021 行代码里，288 行提到本领域字段，2966 行（59.1%）与本领域无关。
 
 | 模块 | 行数 | 领域行 | 判定 |
 |---|---|---|---|
@@ -37,7 +37,7 @@
 | `cost.py` | 221 | 1 | generic |
 | `degradation.py` | 127 | 0 | generic |
 | `drift.py` | 207 | 17 | domain-bound |
-| `entity_eval.py` | 213 | 21 | domain-bound |
+| `entity_eval.py` | 229 | 21 | domain-bound |
 | `evallint.py` | 291 | 0 | generic |
 | `exit_criteria.py` | 242 | 10 | generic |
 | `experiments.py` | 137 | 5 | generic |
@@ -49,8 +49,12 @@
 | `ledger.py` | 175 | 1 | generic |
 | `lei.py` | 84 | 8 | domain-bound |
 | `minimal.py` | 214 | 0 | generic |
+| `operations.py` | 273 | 12 | generic |
 | `pipeline.py` | 80 | 2 | generic |
 | `run.py` | 139 | 2 | generic |
 | `schema.py` | 103 | 10 | domain-bound |
+| `standards.py` | 258 | 10 | generic |
 | `store.py` | 77 | 15 | domain-bound |
 | `validate.py` | 50 | 0 | generic |
+| `wiring.py` | 346 | 54 | domain-bound |
+| `workshop.py` | 201 | 13 | domain-bound |

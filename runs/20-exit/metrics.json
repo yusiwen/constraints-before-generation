@@ -169,9 +169,9 @@
       },
       {
         "module": "entity_eval.py",
-        "lines": 213,
+        "lines": 229,
         "domain_lines": 21,
-        "density": 0.099,
+        "density": 0.092,
         "carries": "domain-bound"
       },
       {
@@ -252,6 +252,13 @@
         "carries": "generic"
       },
       {
+        "module": "operations.py",
+        "lines": 273,
+        "domain_lines": 12,
+        "density": 0.044,
+        "carries": "generic"
+      },
+      {
         "module": "pipeline.py",
         "lines": 80,
         "domain_lines": 2,
@@ -273,6 +280,13 @@
         "carries": "domain-bound"
       },
       {
+        "module": "standards.py",
+        "lines": 258,
+        "domain_lines": 10,
+        "density": 0.039,
+        "carries": "generic"
+      },
+      {
         "module": "store.py",
         "lines": 77,
         "domain_lines": 15,
@@ -285,11 +299,25 @@
         "domain_lines": 0,
         "density": 0.0,
         "carries": "generic"
+      },
+      {
+        "module": "wiring.py",
+        "lines": 346,
+        "domain_lines": 54,
+        "density": 0.156,
+        "carries": "domain-bound"
+      },
+      {
+        "module": "workshop.py",
+        "lines": 201,
+        "domain_lines": 13,
+        "density": 0.065,
+        "carries": "domain-bound"
       }
     ],
-    "total_lines": 3927,
-    "domain_lines": 199,
-    "generic_lines": 2435,
-    "generic_share": 0.62
+    "total_lines": 5021,
+    "domain_lines": 288,
+    "generic_lines": 2966,
+    "generic_share": 0.591
   }
 }
